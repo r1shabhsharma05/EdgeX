@@ -20,9 +20,13 @@ Unit 1 (frontend shell + Overview) is built. Data is **mock**, clearly
 labelled, behind a service layer shaped like the planned API contracts.
 Backend (Java 21 edge engine, Spring Boot control plane) comes in later units.
 
-Design: **A + B** — Graphite Ops base (sidebar, dense, emerald = status
-language, mono tabular numbers) with the Edge Command region-map signature
-on Overview only (orange = live traffic pins).
+Design: **A + B, matched panel by panel to the picked reference images** —
+Graphite Ops chrome (workspace/zones sidebar, breadcrumb + time-range
+topbar, 4 KPI cards with sparklines, traffic + cache status panels, top
+locations / origins / recent events) with the Edge Command map panel
+(dotted world map, glowing pins, orange route arcs) and node health rail
+on Overview. Emerald = status language, orange = live traffic/active nav.
+Screenshot: `docs/unit1-overview.png`.
 
 ## Setup
 
