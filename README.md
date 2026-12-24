@@ -53,7 +53,7 @@ npm run build    # typecheck + production build
 ```
 
 Stack: React 19 + Vite + TypeScript + Tailwind CSS v4, React Router,
-Recharts, Lucide icons.
+Apache ECharts (via EvilCharts blocks), Lucide icons.
 
 ## Folder structure (and why)
 
@@ -85,6 +85,16 @@ backend arrives.
 
 Benchmarks will be measured on identical hardware/payloads/traces and
 reported as measured — never invented.
+
+## Charts
+
+Requests over time, latency percentiles and live throughput use
+[EvilCharts](https://evilcharts.com) ECharts blocks (MIT, Copyright
+(c) 2026 Gurbinder) installed through the shadcn registry
+(`@evilcharts/shipments-echarts-line-chart`,
+`@evilcharts/latency-echarts-area-chart`,
+`@evilcharts/payouts-echarts-line-chart`), with EdgeX mock data and
+accent colors. KPI sparklines are small inline SVG.
 
 ## Map data
 

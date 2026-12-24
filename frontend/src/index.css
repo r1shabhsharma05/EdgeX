@@ -1,6 +1,15 @@
 /* Hallmark stamp: EdgeX exact A Graphite Ops + B Edge Command map. Tokens only. */
 @import "tailwindcss";
 
+/* shadcn token names EvilCharts blocks expect, mapped to EdgeX tokens */
+@theme inline {
+  --color-background: var(--panel);
+  --color-foreground: var(--text);
+  --color-primary: var(--text);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+}
+
 :root {
   --bg: #0a0d12;
   --sidebar: #0c0f15;

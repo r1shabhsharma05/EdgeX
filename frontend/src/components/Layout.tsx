@@ -21,7 +21,7 @@ const NAV = [
 
 export default function Layout() {
   return (
-    <div className="flex min-h-screen bg-[var(--bg)]">
+    <div className="dark flex min-h-screen bg-[var(--bg)]">
       <aside className="sticky top-0 hidden h-screen w-[268px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--sidebar)] lg:flex">
         <div className="flex h-[64px] items-center gap-2 border-b border-[var(--border)] px-4">
           <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden>

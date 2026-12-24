@@ -1,5 +1,8 @@
 import { AlertTriangle, ArrowRight, ChevronDown, Info } from "lucide-react";
 import RegionMap from "../components/RegionMap";
+import { EChartsLatencyAreaChart } from "../components/evilcharts/blocks/latency-echarts-area-chart";
+import { EChartsShipmentsLineChart } from "../components/evilcharts/blocks/shipments-echarts-line-chart";
+import { EChartsPayoutsLineChart } from "../components/evilcharts/blocks/payouts-echarts-line-chart";
 
 // Overview matched section-for-section to the B "Edge Command" reference:
 // 4 KPI cards, Global Edge Network map + Node Health, then Requests over
@@ -170,7 +173,7 @@ function NodeHealth() {
 
       {NODES.map((n, i) => (
         <div key={n.city} className={i > 0 ? "border-t border-[var(--border)]" : ""}>
-          <div className="flex items-start gap-3 pb-3 pt-3">
+          <div className="flex items-start gap-3 pb-2.5 pt-2.5">
             <span className={`mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full ${n.status === "Operational" ? "bg-[var(--emerald-bright)]" : "bg-[var(--orange)]"}`} aria-hidden />
             <div className="min-w-0 flex-1">
               <p className="flex items-center text-[18px] font-semibold leading-tight">
@@ -218,15 +221,8 @@ function NodeHealth() {
       ))}
 
       <div className="border-t border-[var(--border)] pt-3">
-        <p className="text-[14px] text-[#c3cad4]">Live Throughput</p>
-        <p className="mt-1 flex items-center gap-2.5 text-[24px] font-semibold leading-none">
-          18.4k <span className="text-[15px] font-normal text-[var(--muted)]">req/s</span>
-          <Delta>+8%</Delta>
-        </p>
-        <svg viewBox="0 0 400 64" className="mt-1 h-[36px] w-full" preserveAspectRatio="none" aria-hidden>
-          <path d="M0 52 L40 48 L80 50 L120 42 L160 44 L200 34 L240 38 L280 22 L320 12 L360 26 L400 30 L400 64 L0 64 Z" fill="#f58220" fillOpacity="0.28" />
-          <path d="M0 52 L40 48 L80 50 L120 42 L160 44 L200 34 L240 38 L280 22 L320 12 L360 26 L400 30" fill="none" stroke="#f58220" strokeWidth="2" />
-        </svg>
+        <p className="text-[14px] text-[#c3cad4]">Live Throughput <span className="text-[12px] text-[var(--muted)]">· mock</span></p>
+        <EChartsPayoutsLineChart />
       </div>
 
       <a href="/nodes" className="mt-auto flex items-center justify-center gap-2 border-t border-[var(--border)] pt-2.5 text-[14px] font-medium hover:text-[var(--orange-soft)]">
@@ -249,30 +245,9 @@ function RequestsChart() {
         </button>
       </div>
 
-      <div className="absolute left-[30%] top-[64px] z-10 flex items-center gap-2 whitespace-nowrap sm:left-[46%] rounded-md border border-[var(--border-strong)] bg-[#0d1016] px-2.5 py-[5px] text-[12px]">
-        <span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden />
-        14:20 <span className="font-semibold">86.2K req/min</span>
+      <div className="mt-1 h-[158px]">
+        <EChartsShipmentsLineChart />
       </div>
-
-      <svg viewBox="0 0 700 150" className="mt-2 h-[124px] w-full" preserveAspectRatio="none" aria-hidden>
-        <defs>
-          <linearGradient id="req-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#f58220" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#f58220" stopOpacity="0.03" />
-          </linearGradient>
-        </defs>
-        <path d="M40 122 L120 116 L200 88 L280 94 L340 46 L400 30 L460 54 L540 80 L620 86 L700 84 L700 138 L40 138 Z" fill="url(#req-area)" />
-        <path d="M40 122 L120 116 L200 88 L280 94 L340 46 L400 30 L460 54 L540 80 L620 86 L700 84" fill="none" stroke="#f58220" strokeWidth="2" />
-        <path d="M40 108 L160 104 L300 100 L460 92 L580 84 L700 82" fill="none" stroke="#3ddc84" strokeWidth="1.6" strokeOpacity="0.8" />
-        <line x1="400" y1="30" x2="400" y2="138" stroke="#f58220" strokeDasharray="3 4" strokeOpacity="0.7" />
-        <circle cx="400" cy="30" r="4" fill="#f58220" />
-      </svg>
-      <div className="flex justify-between pl-10 text-[11.5px] text-[var(--faint)]" aria-hidden>
-        <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Now</span>
-      </div>
-      <span className="absolute left-5 top-[92px] text-[11.5px] text-[var(--faint)]" aria-hidden>1M</span>
-      <span className="absolute left-5 top-[140px] text-[11.5px] text-[var(--faint)]" aria-hidden>500K</span>
-      <span className="absolute bottom-[34px] left-5 text-[11.5px] text-[var(--faint)]" aria-hidden>0</span>
     </section>
   );
 }
@@ -366,24 +341,10 @@ function SectionHead({ title, sub }: { title: string; sub: string }) {
 
 function TrafficChart() {
   return (
-    <section className={`${panel} relative p-[18px_20px]`} aria-label="Traffic">
-      <div className="flex items-start">
-        <SectionHead title="Traffic" sub="Requests vs cache hits · last 24 hours" />
-        <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-[#c3cad4]">
-          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden /> Requests</span>
-          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#3ddc84]" aria-hidden /> Cache hits</span>
-        </div>
-      </div>
-      <svg viewBox="0 0 900 190" className="mt-4 h-[168px] w-full" preserveAspectRatio="none" aria-hidden>
-        {[30, 75, 120, 165].map((y) => (
-          <line key={y} x1="0" y1={y} x2="900" y2={y} stroke="#232a35" strokeWidth="1" />
-        ))}
-        <path d="M0 150 L90 138 L180 144 L270 108 L360 118 L450 74 L540 52 L630 82 L720 96 L810 104 L900 98 L900 180 L0 180 Z" fill="#f58220" fillOpacity="0.18" />
-        <path d="M0 150 L90 138 L180 144 L270 108 L360 118 L450 74 L540 52 L630 82 L720 96 L810 104 L900 98" fill="none" stroke="#f58220" strokeWidth="2.2" />
-        <path d="M0 158 L120 150 L240 140 L360 126 L480 96 L600 104 L720 112 L900 110" fill="none" stroke="#3ddc84" strokeWidth="1.8" strokeOpacity="0.85" />
-      </svg>
-      <div className="flex justify-between text-[11.5px] text-[var(--faint)]" aria-hidden>
-        <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Now</span>
+    <section className={`${panel} p-[18px_20px]`} aria-label="Latency percentiles">
+      <SectionHead title="Latency percentiles" sub="Edge response time · mock data" />
+      <div className="mt-2 h-[300px]">
+        <EChartsLatencyAreaChart />
       </div>
     </section>
   );
