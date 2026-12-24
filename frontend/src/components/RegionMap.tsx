@@ -97,22 +97,22 @@ function Label({ left, top, flag, name, ms, msColor }: {
 
 export default function RegionMap() {
   return (
-    <section className="relative flex min-h-[440px] flex-col overflow-hidden xl:min-h-0 rounded-[14px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
-      <div className="flex flex-col gap-3 px-[22px] pt-[18px] min-[1600px]:flex-row min-[1600px]:items-start min-[1600px]:gap-4">
+    <section className="relative flex min-h-[400px] flex-col overflow-hidden xl:min-h-0 rounded-[14px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
+      <div className="flex flex-col gap-3 px-[22px] pt-[16px] min-[1400px]:flex-row min-[1400px]:items-start min-[1400px]:gap-4">
         <div>
           <h2 className="whitespace-nowrap text-[21px] font-semibold leading-tight">Global Edge Network</h2>
-          <p className="mt-1 text-[13.5px] text-[var(--muted)]">Live traffic distribution · 142 PoPs · anycast routing</p>
+          <p className="mt-1 text-[13.5px] sm:whitespace-nowrap text-[var(--muted)]">Live traffic distribution · 142 PoPs · anycast routing</p>
         </div>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 min-[1600px]:ml-auto">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 min-[1400px]:ml-auto">
           <div className="flex items-center gap-1 text-[14px]" role="group" aria-label="Map metric">
             <button type="button" aria-pressed="true" className="rounded-md border border-[var(--orange)] px-3 py-[5px] font-medium text-[var(--orange-soft)]">Traffic</button>
             <button type="button" className="px-3 py-[5px] text-[#c3cad4] hover:text-[var(--text)]">Latency</button>
             <button type="button" className="px-3 py-[5px] text-[#c3cad4] hover:text-[var(--text)]">Errors</button>
           </div>
-          <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4]">
+          <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4] xl:hidden min-[1600px]:flex">
             <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" aria-hidden /> Healthy
           </span>
-          <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4]">
+          <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4] xl:hidden min-[1600px]:flex">
             <span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden /> High load
           </span>
           <button type="button" className="flex items-center gap-2 rounded-[9px] border border-[var(--border-strong)] px-3 py-[7px] text-[13.5px] hover:bg-[var(--panel-2)]">
@@ -173,9 +173,9 @@ export default function RegionMap() {
           <GreenPin x={india[0]} y={india[1]} />
         </svg>
 
-        <Label left="24.5%" top="57%" flag="us" name="USA" ms="88ms" msColor="#fb923c" />
-        <Label left="49%" top="47%" flag="eu" name="Europe" ms="41ms" msColor="#3ddc84" />
-        <Label left="67.5%" top="68%" flag="in" name="India" ms="12ms" msColor="#3ddc84" />
+        <Label left="22%" top="52%" flag="us" name="USA" ms="88ms" msColor="#fb923c" />
+        <Label left="46%" top="40%" flag="eu" name="Europe" ms="41ms" msColor="#3ddc84" />
+        <Label left="65%" top="60%" flag="in" name="India" ms="12ms" msColor="#3ddc84" />
 
         <div className="absolute right-4 top-1 z-10 flex items-center gap-2">
           <button type="button" aria-label="Zoom in" className="grid h-[34px] w-[34px] place-items-center rounded-md border border-[var(--border)] bg-[#12161e]/90 text-[var(--muted)] hover:text-[var(--text)]"><Plus size={16} aria-hidden /></button>

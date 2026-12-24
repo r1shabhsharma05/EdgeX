@@ -61,12 +61,6 @@ const P95_GREEN: Array<[number, number]> = [
 const P95_ORANGE: Array<[number, number]> = [
   [0, 30], [10, 38], [20, 44], [30, 50], [42, 58], [54, 66], [66, 72], [78, 80], [90, 84], [100, 88],
 ];
-const NODE_SPARK_A: Array<[number, number]> = [
-  [0, 58], [14, 48], [28, 54], [42, 42], [56, 50], [70, 40], [84, 46], [100, 36],
-];
-const NODE_SPARK_B: Array<[number, number]> = [
-  [0, 62], [14, 42], [28, 56], [42, 36], [56, 52], [70, 34], [84, 48], [100, 40],
-];
 
 function Delta({ children }: { children: string }) {
   return (
@@ -77,25 +71,25 @@ function Delta({ children }: { children: string }) {
 function Kpis() {
   return (
     <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-2 xl:grid-cols-4">
-      <section className={`${panel} flex h-[150px] flex-col p-[18px_20px]`} aria-label="Requests">
+      <section className={`${panel} flex h-[140px] flex-col p-[16px_20px]`} aria-label="Requests">
         <p className="flex items-center gap-1.5 text-[15px] text-[#c3cad4]">
           Requests <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto"><Delta>+12.4%</Delta></span>
         </p>
-        <p className="mt-2 text-[32px] font-semibold xl:text-[38px] 2xl:text-[44px] leading-none tracking-tight">1.24M</p>
+        <p className="mt-2 text-[32px] font-semibold xl:text-[38px] 2xl:text-[40px] leading-none tracking-tight">1.24M</p>
         <div className="mt-auto flex items-end justify-between gap-3">
           <p className="whitespace-nowrap pb-1 text-[13.5px] text-[#a7b0bc]">vs 1.10M yesterday</p>
-          <span className="hidden min-[1700px]:block"><Spark points={REQ_SPARK} color="#f58220" w={176} h={52} /></span>
+          <span className="hidden min-[1700px]:block"><Spark points={REQ_SPARK} color="#f58220" w={168} h={44} /></span>
         </div>
       </section>
 
-      <section className={`${panel} flex h-[150px] flex-col p-[18px_20px]`} aria-label="Cache hit ratio">
+      <section className={`${panel} flex h-[140px] flex-col p-[16px_20px]`} aria-label="Cache hit ratio">
         <p className="flex items-center gap-1.5 text-[15px] text-[#c3cad4]">
           Cache HIT <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto"><Delta>+2.1%</Delta></span>
         </p>
-        <p className="mt-2 text-[32px] font-semibold xl:text-[38px] 2xl:text-[44px] leading-none tracking-tight">94.2%</p>
-        <div className="mt-2.5 flex items-center gap-2" aria-hidden>
+        <p className="mt-2 text-[32px] font-semibold xl:text-[38px] 2xl:text-[40px] leading-none tracking-tight">94.2%</p>
+        <div className="mt-2 flex items-center gap-2" aria-hidden>
           <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
             <div className="h-full w-[94%] rounded-full bg-[var(--orange)]" />
           </div>
@@ -107,12 +101,12 @@ function Kpis() {
         </div>
       </section>
 
-      <section className={`${panel} flex h-[150px] flex-col p-[18px_20px]`} aria-label="Nodes">
+      <section className={`${panel} flex h-[140px] flex-col p-[16px_20px]`} aria-label="Nodes">
         <p className="flex items-center gap-1.5 text-[15px] text-[#c3cad4]">
           Nodes <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto rounded-[7px] bg-[#3a2410] px-2.5 py-[4px] text-[13px] font-medium text-[#fb923c]">1 degraded</span>
         </p>
-        <p className="mt-2 flex items-center gap-3 text-[32px] font-semibold xl:text-[38px] 2xl:text-[44px] leading-none tracking-tight">
+        <p className="mt-2 flex items-center gap-3 text-[32px] font-semibold xl:text-[38px] 2xl:text-[40px] leading-none tracking-tight">
           2/3
           <span className="flex gap-2 pt-2.5" aria-hidden>
             <span className="h-[9px] w-[9px] rounded-full bg-[var(--emerald-bright)]" />
@@ -130,18 +124,18 @@ function Kpis() {
         </div>
       </section>
 
-      <section className={`${panel} flex h-[150px] flex-col p-[18px_20px]`} aria-label="P95 latency">
+      <section className={`${panel} flex h-[140px] flex-col p-[16px_20px]`} aria-label="P95 latency">
         <p className="flex items-center gap-1.5 text-[15px] text-[#c3cad4]">
           P95 Latency <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto"><Delta>-18ms</Delta></span>
         </p>
-        <p className="mt-2 text-[32px] font-semibold xl:text-[38px] 2xl:text-[44px] leading-none tracking-tight">38ms</p>
+        <p className="mt-2 text-[32px] font-semibold xl:text-[38px] 2xl:text-[40px] leading-none tracking-tight">38ms</p>
         <div className="mt-auto flex items-end justify-between gap-3">
           <p className="whitespace-nowrap pb-1 text-[13.5px] text-[#a7b0bc]">TTFB · edge response</p>
           <span className="relative hidden shrink min-[1700px]:block">
-            <Spark points={P95_GREEN} color="#3ddc84" w={176} h={52} />
+            <Spark points={P95_GREEN} color="#3ddc84" w={168} h={44} />
             <span className="absolute inset-0">
-              <Spark points={P95_ORANGE} color="#f58220" w={176} h={52} fill={false} />
+              <Spark points={P95_ORANGE} color="#f58220" w={168} h={44} fill={false} />
             </span>
           </span>
         </div>
@@ -152,80 +146,65 @@ function Kpis() {
 
 type Node = {
   city: string; sub: string; status: "Operational" | "Degraded";
-  latency: string; requests: string; uptime: string; spark?: Array<[number, number]>; cpu?: number;
+  latency: string; requests: string; uptime: string; cpu?: number;
 };
 const NODES: Node[] = [
-  { city: "Mumbai", sub: "India · ap-south-1", status: "Operational", latency: "12ms", requests: "486K", uptime: "99.99%", spark: NODE_SPARK_A },
-  { city: "Frankfurt", sub: "Europe · eu-central-1", status: "Operational", latency: "41ms", requests: "312K", uptime: "99.98%", spark: NODE_SPARK_B },
+  { city: "Mumbai", sub: "India · ap-south-1", status: "Operational", latency: "12ms", requests: "486K", uptime: "99.99%" },
+  { city: "Frankfurt", sub: "Europe · eu-central-1", status: "Operational", latency: "41ms", requests: "312K", uptime: "99.98%" },
   { city: "Virginia", sub: "USA · us-east-1", status: "Degraded", latency: "88ms", requests: "442K", uptime: "99.92%", cpu: 78 },
 ];
 
 function NodeHealth() {
   return (
-    <section className={`${panel} flex min-h-0 flex-col p-[20px_22px]`} aria-label="Node health">
-      <div className="flex items-start">
-        <div>
-          <h2 className="text-[20px] font-semibold leading-tight">Node Health</h2>
-          <p className="mt-1 text-[13px] text-[var(--muted)]">Real-time status</p>
-        </div>
+    <section className={`${panel} flex min-h-0 flex-col overflow-hidden p-[16px_20px]`} aria-label="Node health">
+      <div className="flex items-baseline gap-2.5">
+        <h2 className="text-[19px] font-semibold leading-tight">Node Health</h2>
+        <p className="text-[12.5px] text-[var(--muted)]">Real-time status</p>
         <span className="ml-auto text-[18px] font-bold leading-none tracking-widest text-[#aeb6c2]" aria-hidden>···</span>
       </div>
 
       {NODES.map((n, i) => (
         <div key={n.city} className={i > 0 ? "border-t border-[var(--border)]" : ""}>
-          <div className="flex items-start gap-3 pb-2.5 pt-2.5">
-            <span className={`mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full ${n.status === "Operational" ? "bg-[var(--emerald-bright)]" : "bg-[var(--orange)]"}`} aria-hidden />
+          <div className="flex items-start gap-3 py-2.5">
+            <span className={`mt-[6px] h-2.5 w-2.5 shrink-0 rounded-full ${n.status === "Operational" ? "bg-[var(--emerald-bright)]" : "bg-[var(--orange)]"}`} aria-hidden />
             <div className="min-w-0 flex-1">
-              <p className="flex items-center text-[18px] font-semibold leading-tight">
+              <p className="flex items-center gap-2 text-[17px] font-semibold leading-tight">
                 {n.city}
-                <span className={`ml-auto rounded-md px-2.5 py-[4px] text-[12px] font-medium ${n.status === "Operational" ? "bg-[#123524] text-[#4ade80]" : "bg-[#3a2410] text-[#fb923c]"}`}>
+                <span className="truncate text-[12px] font-normal text-[var(--muted)]">{n.sub}</span>
+                <span className={`ml-auto shrink-0 rounded-md px-2.5 py-[3px] text-[12px] font-medium ${n.status === "Operational" ? "bg-[#123524] text-[#4ade80]" : "bg-[#3a2410] text-[#fb923c]"}`}>
                   {n.status}
                 </span>
               </p>
-              <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">{n.sub}</p>
-              <div className="mt-2.5 flex flex-wrap items-end gap-x-6 gap-y-2">
-                <p className="leading-tight">
-                  <span className="block text-[17px] font-semibold">{n.latency}</span>
-                  <span className="text-[12px] text-[var(--muted)]">Latency</span>
-                </p>
-                <p className="leading-tight">
-                  <span className="block text-[17px] font-semibold">{n.requests}</span>
-                  <span className="text-[12px] text-[var(--muted)]">Requests</span>
-                </p>
-                <p className="leading-tight">
-                  <span className="block text-[17px] font-semibold">{n.uptime}</span>
-                  <span className="text-[12px] text-[var(--muted)]">Uptime</span>
-                </p>
-                {n.spark && (
-                  <span className="ml-auto hidden pb-1 min-[420px]:block">
-                    <Spark points={n.spark} color="#3ddc84" w={98} h={24} fill={false} />
-                  </span>
-                )}
-                {n.cpu && (
-                  <span className="w-full pb-0.5 min-[420px]:ml-auto min-[420px]:w-[118px]">
-                    <span className="flex items-center gap-2" aria-hidden>
-                      <span className="h-[6px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
-                        <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${n.cpu}%` }} />
-                      </span>
-                      <span className="text-[12px] text-[#c3cad4]">{n.cpu}%</span>
-                    </span>
-                    <span className="mt-1.5 flex items-center gap-1 whitespace-nowrap text-[12px] font-medium text-[#fb923c]">
-                      <AlertTriangle size={12} aria-hidden /> High CPU · {n.cpu}%
-                    </span>
-                  </span>
-                )}
+              <div className="mt-2 grid grid-cols-3 items-end gap-x-3">
+                {[[n.latency, "Latency"], [n.requests, "Requests"], [n.uptime, "Uptime"]].map(([v, l]) => (
+                  <p key={l} className="leading-none">
+                    <span className="block text-[16px] font-semibold">{v}</span>
+                    <span className="mt-1 block text-[11.5px] text-[var(--muted)]">{l}</span>
+                  </p>
+                ))}
               </div>
+              {n.cpu && (
+                <div className="mt-2.5 flex items-center gap-2.5">
+                  <span className="flex items-center gap-1 whitespace-nowrap text-[12px] font-medium text-[#fb923c]">
+                    <AlertTriangle size={12} aria-hidden /> High CPU
+                  </span>
+                  <span className="h-[6px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
+                    <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${n.cpu}%` }} />
+                  </span>
+                  <span className="text-[12px] text-[#c3cad4]">{n.cpu}%</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
       ))}
 
-      <div className="border-t border-[var(--border)] pt-3">
+      <div className="mt-auto border-t border-[var(--border)] pt-2.5">
         <p className="text-[14px] text-[#c3cad4]">Live Throughput <span className="text-[12px] text-[var(--muted)]">· mock</span></p>
         <EChartsPayoutsLineChart />
       </div>
 
-      <a href="/nodes" className="mt-auto flex items-center justify-center gap-2 border-t border-[var(--border)] pt-2.5 text-[14px] font-medium hover:text-[var(--orange-soft)]">
+      <a href="/nodes" className="mt-2.5 flex items-center justify-center gap-2 border-t border-[var(--border)] pt-2.5 text-[14px] font-medium hover:text-[var(--orange-soft)]">
         View all nodes <ArrowRight size={15} aria-hidden />
       </a>
     </section>
@@ -245,7 +224,7 @@ function RequestsChart() {
         </button>
       </div>
 
-      <div className="mt-1 h-[158px]">
+      <div className="mt-1 h-[136px]">
         <EChartsShipmentsLineChart />
       </div>
     </section>
@@ -261,9 +240,9 @@ function CachePerformance() {
     <section className={`${panel} p-[18px_20px]`} aria-label="Cache performance">
       <h2 className="text-[18px] font-semibold leading-tight">Cache Performance</h2>
       <p className="mt-1 text-[13px] text-[var(--muted)]">Breakdown</p>
-      <div className="mt-2 flex flex-col items-center gap-4 min-[420px]:flex-row">
+      <div className="mt-2 flex items-center gap-4">
         <div className="relative shrink-0">
-          <svg width="136" height="136" viewBox="0 0 128 128" aria-hidden>
+          <svg width="104" height="104" className="h-[96px] w-[96px] min-[420px]:h-[104px] min-[420px]:w-[104px]" viewBox="0 0 128 128" aria-hidden>
             <circle cx="64" cy="64" r={r} fill="none" stroke="#454c57" strokeWidth="17" strokeDasharray={seg(4.8)} transform="rotate(-90 64 64)" />
             <circle cx="64" cy="64" r={r} fill="none" stroke="#8b939e" strokeWidth="17" strokeDasharray={seg(1.0)} strokeDashoffset={-(4.8 / 100) * c} transform="rotate(-90 64 64)" />
             <circle cx="64" cy="64" r={r} fill="none" stroke="#f58220" strokeWidth="17" strokeDasharray={seg(94.2)} strokeDashoffset={-(5.8 / 100) * c} transform="rotate(-90 64 64)" />
@@ -279,19 +258,23 @@ function CachePerformance() {
             ["#454c57", "MISS", "4.8%"],
             ["#8b939e", "BYPASSED", "1.0%"],
           ].map(([color, label, value]) => (
-            <p key={label} className="flex items-center gap-2.5 py-[4px]">
+            <p key={label} className="flex items-center gap-2.5 py-[3px]">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} aria-hidden />
               <span className="text-[#c3cad4]">{label}</span>
               <span className="ml-auto font-medium">{value}</span>
             </p>
           ))}
-          <div className="mt-2 flex justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[12.5px] text-[#a7b0bc]">
-            <span className="whitespace-nowrap">1.17M hits<br />60K misses</span>
-            <span className="whitespace-nowrap text-right">Bypassed 12K<br />of 1.24M total</span>
-          </div>
         </div>
       </div>
-      <p className="mt-1.5 text-center text-[13px] text-[#c3cad4]">Cache rules</p>
+      <div className="mt-2.5 grid grid-cols-4 gap-2 border-t border-[var(--border)] pt-2.5 text-center">
+        {[["1.17M", "hits"], ["60K", "misses"], ["12K", "bypassed"], ["1.24M", "total"]].map(([v, l]) => (
+          <p key={l} className="leading-tight">
+            <span className="block text-[14px] font-semibold">{v}</span>
+            <span className="text-[11.5px] text-[var(--muted)]">{l}</span>
+          </p>
+        ))}
+      </div>
+      <p className="mt-2 text-center text-[13px] text-[#c3cad4]">Cache rules</p>
     </section>
   );
 }
@@ -312,7 +295,7 @@ function TopRegions() {
       </div>
       <div className="mt-2">
         {REGIONS.map(([name, pct]) => (
-          <div key={name} className="flex items-center gap-4 py-[6px] text-[14px]">
+          <div key={name} className="flex items-center gap-4 py-[4px] text-[14px]">
             <span className="w-[76px] shrink-0 text-[#c3cad4]">{name}</span>
             <span className="h-[7px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
               <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${(pct / 38.9) * 100}%` }} />
@@ -343,7 +326,7 @@ function TrafficChart() {
   return (
     <section className={`${panel} p-[18px_20px]`} aria-label="Latency percentiles">
       <SectionHead title="Latency percentiles" sub="Edge response time · mock data" />
-      <div className="mt-2 h-[300px]">
+      <div className="mt-2 h-[276px]">
         <EChartsLatencyAreaChart />
       </div>
     </section>
@@ -359,11 +342,11 @@ const CACHE_ROWS: Array<[string, string, number, string]> = [
 
 function CacheStatus() {
   return (
-    <section className={`${panel} p-[18px_20px]`} aria-label="Cache status">
+    <section className={`${panel} flex flex-col p-[18px_20px]`} aria-label="Cache status">
       <SectionHead title="Cache status" sub="Stored at edge by content type" />
       <div className="mt-3">
         {CACHE_ROWS.map(([name, size, pct, color]) => (
-          <div key={name} className="py-[7px]">
+          <div key={name} className="py-[9px]">
             <p className="flex items-center text-[14px]">
               <span className="text-[#c3cad4]">{name}</span>
               <span className="ml-auto font-medium">{size}</span>
@@ -374,7 +357,7 @@ function CacheStatus() {
           </div>
         ))}
       </div>
-      <p className="mt-3 flex justify-between border-t border-[var(--border)] pt-3 text-[12.5px] text-[var(--muted)]">
+      <p className="mt-auto flex justify-between border-t border-[var(--border)] pt-3 text-[12.5px] text-[var(--muted)]">
         <span>Default TTL 24h</span>
         <span>932 GB / 1.2 TB edge storage</span>
       </p>
@@ -422,7 +405,7 @@ const ORIGINS: Array<[string, string, number, boolean]> = [
 
 function Origins() {
   return (
-    <section className={`${panel} p-[18px_20px]`} aria-label="Origins">
+    <section className={`${panel} flex flex-col p-[18px_20px]`} aria-label="Origins">
       <SectionHead title="Origins" sub="Health and offload by origin" />
       <div className="mt-3">
         {ORIGINS.map(([host, sub, pct, healthy]) => (
@@ -474,23 +457,23 @@ function RecentEvents() {
 
 export default function Overview() {
   return (
-    <div className="flex flex-col gap-[14px]">
+    <div className="flex flex-col gap-[12px]">
       <Kpis />
-      <div className="grid grid-cols-1 gap-[14px] xl:h-[580px] xl:grid-cols-[minmax(0,1fr)_438px]">
+      <div className="grid grid-cols-1 gap-[12px] xl:h-[clamp(510px,calc(100dvh-410px),540px)] xl:grid-cols-[minmax(0,1fr)_400px]">
         <RegionMap />
         <NodeHealth />
       </div>
-      <div className="grid grid-cols-1 gap-[14px] lg:grid-cols-2 xl:h-[234px] xl:grid-cols-[1.62fr_1fr_1fr]">
+      <div className="grid grid-cols-1 gap-[12px] lg:grid-cols-2 xl:grid-cols-[1.62fr_1fr_1fr]">
         <RequestsChart />
         <CachePerformance />
         <TopRegions />
       </div>
       {/* A sections below the B-exact first screen */}
-      <div className="grid grid-cols-1 gap-[14px] xl:grid-cols-[1.62fr_1fr]">
+      <div className="grid grid-cols-1 gap-[12px] xl:grid-cols-[1.62fr_1fr]">
         <TrafficChart />
         <CacheStatus />
       </div>
-      <div className="grid grid-cols-1 gap-[14px] lg:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-[12px] lg:grid-cols-2 xl:grid-cols-3">
         <TopLocations />
         <Origins />
         <RecentEvents />

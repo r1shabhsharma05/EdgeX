@@ -32,14 +32,18 @@ Screenshots: `docs/unit1-overview.png` (first screen) and
 `docs/unit1-overview-full.png` (full page).
 
 Panel sizes, corner radius (14px cards, 9px controls), typography
-(Inter system stack, tabular numbers, 44px KPI figures at 1920px) and
-KPI sparklines (thin smooth lines with gradient fill, bottom-right of
-each card) are matched to the reference proportions. The Overview is
-responsive: the 1920px layout matches the reference, and
-below that panels stack instead of crushing — KPI cards go 4 → 2 → 1
-columns, the map header controls wrap onto their own row, search collapses
-to an icon under 1280px, and node health moves below the map. Verified by
-screenshot at 1920 / 1440 / 1280 / 1024 / 768 / 390px. Live on AWS
+(Inter system stack, tabular numbers) and KPI sparklines (thin smooth
+lines with gradient fill, bottom-right of each card) follow the
+reference proportions. The Global Edge Network map is wide in its row
+and viewport-height aware (510–540px on desktop), so the whole map and
+node health rail are visible without scrolling on a laptop screen; at
+1920×1080 the full first screen including requests / cache / regions
+fits in one viewport. Spacing was audited as a real user at
+1920 / 1536 / 1440 / 1280 / 1024 / 768 / 390px: no horizontal overflow,
+no panel content overflowing its card, and no row overlapping the next.
+Below desktop the panels stack instead of crushing — KPI cards go
+4 → 2 → 1 columns, search collapses to an icon under 1280px, and node
+health moves below the map. Live on AWS
 Amplify (app root `frontend`, build `npm run build`, output `dist`);
 pushes to `main` redeploy automatically.
 

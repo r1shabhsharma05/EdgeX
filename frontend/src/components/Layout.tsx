@@ -23,7 +23,7 @@ export default function Layout() {
   return (
     <div className="dark flex min-h-screen bg-[var(--bg)]">
       <aside className="sticky top-0 hidden h-screen w-[268px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--sidebar)] lg:flex">
-        <div className="flex h-[64px] items-center gap-2 border-b border-[var(--border)] px-4">
+        <div className="flex h-[60px] items-center gap-2 border-b border-[var(--border)] px-4">
           <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden>
             <path d="M13 1 L25 22 L18.5 22 L13 11.5 L7.5 22 L1 22 Z" fill="var(--orange)" />
             <path d="M13 11.5 L18.5 22 L7.5 22 Z" fill="#0b0e13" opacity="0.35" />
@@ -87,7 +87,7 @@ export default function Layout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-[64px] flex-nowrap items-center gap-2 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)] px-3 sm:gap-3 sm:px-[18px]">
+        <header className="sticky top-0 z-10 flex h-[60px] flex-nowrap items-center gap-2 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)] px-3 sm:gap-3 sm:px-[18px]">
           <span className="text-[15px]">
             <span className="font-medium">Overview</span>
             <span className="mx-2 hidden text-[var(--faint)] sm:inline">/</span>
@@ -124,7 +124,7 @@ export default function Layout() {
             <span className="grid h-[36px] w-[36px] place-items-center rounded-full bg-gradient-to-br from-[#3b4a63] to-[#1c2431] text-[12px] font-semibold" aria-hidden>RS</span>
           </div>
         </header>
-        <main className="min-w-0 flex-1 p-3 pt-3 sm:p-[18px] sm:pt-[13px] sm:pb-[12px]">
+        <main className="min-w-0 flex-1 p-3 pt-3 sm:p-[16px] sm:pt-[10px] sm:pb-[10px]">
           <Outlet />
         </main>
       </div>

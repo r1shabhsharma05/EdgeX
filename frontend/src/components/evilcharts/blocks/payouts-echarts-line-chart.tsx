@@ -44,7 +44,7 @@ const STATS = [
 export function EChartsPayoutsLineChart() {
   return (
     <div className="flex h-full w-full flex-col">
-      <div className="h-[34px] w-full shrink-0">
+      <div className="h-[54px] w-full shrink-0">
         <EChartsLineChart
           data={chartData}
           config={chartConfig}
@@ -64,7 +64,7 @@ export function EChartsPayoutsLineChart() {
         </EChartsLineChart>
       </div>
 
-      <div className="mt-1.5 grid shrink-0 grid-cols-2 gap-3">
+      <div className="mt-2 grid shrink-0 grid-cols-2 gap-3">
         {STATS.map(({ key, label, value, delta, sub, swatch }) => (
           <div key={key} className="flex flex-col gap-0.5">
             <span className="text-primary flex items-center gap-1.5 text-[10px] leading-3.5 font-medium sm:text-[11px] sm:leading-normal">
