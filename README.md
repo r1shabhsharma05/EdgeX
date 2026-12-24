@@ -20,13 +20,16 @@ Unit 1 (frontend shell + Overview) is built. Data is **mock**, clearly
 labelled, behind a service layer shaped like the planned API contracts.
 Backend (Java 21 edge engine, Spring Boot control plane) comes in later units.
 
-Design: **A + B, matched panel by panel to the picked reference images** —
-Graphite Ops chrome (workspace/zones sidebar, breadcrumb + time-range
-topbar, 4 KPI cards with sparklines, traffic + cache status panels, top
-locations / origins / recent events) with the Edge Command map panel
-(dotted world map, glowing pins, orange route arcs) and node health rail
-on Overview. Emerald = status language, orange = live traffic/active nav.
-Screenshot: `docs/unit1-overview.png`.
+Design: **A + B, matched panel by panel to the picked reference images.**
+The first screen follows the Edge Command reference: sidebar with usage
+card, Production topbar with Deploy action, 4 KPI cards, real-geography
+dotted world map with glowing lat/lng pins and orange route arcs, node
+health rail with live throughput, and requests / cache performance / top
+regions panels. Below it, the Graphite Ops sections continue on scroll:
+traffic chart, cache status, top edge locations, origins, recent events.
+Emerald = status language, orange = live traffic/active nav.
+Screenshots: `docs/unit1-overview.png` (first screen) and
+`docs/unit1-overview-full.png` (full page).
 
 ## Setup
 
@@ -70,3 +73,19 @@ backend arrives.
 
 Benchmarks will be measured on identical hardware/payloads/traces and
 reported as measured — never invented.
+
+## Map data
+
+World map dots are generated from real geography with
+[dotted-map](https://github.com/NTag/dotted-map) (MIT) by
+`frontend/scripts/generate-world-dots.mjs`; pin positions are lat/lng
+projections. Regenerate with `node scripts/generate-world-dots.mjs`
+from `frontend/`.
+
+## Security
+
+No secrets in the frontend. Anything prefixed `VITE_` is shipped to the
+browser and is public by design, so API keys and tokens never go in
+frontend env vars — they live only on the backend (control plane /
+edge server) when it lands. `.env` files are gitignored and never
+committed.

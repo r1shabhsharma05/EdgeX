@@ -1,425 +1,479 @@
-import { useEffect, useState } from "react";
-import {
-  Area, AreaChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis,
-} from "recharts";
-import {
-  ArrowRight, ArrowUpRight, ChevronDown, Ellipsis, Expand, Info, RefreshCw,
-  TriangleAlert,
-} from "lucide-react";
+import { AlertTriangle, ArrowRight, ChevronDown, Info } from "lucide-react";
 import RegionMap from "../components/RegionMap";
-import {
-  getCacheStatus, getNodes, getOrigins, getOverview, getRecentEvents,
-  getTopLocations, getTraffic,
-} from "../services/api";
-import type {
-  CacheStatus, EdgeNode, Origin, OverviewKpis, RecentEvent, TopLocation, TrafficPoint,
-} from "../lib/types";
 
-// Overview matched panel-by-panel to the picked references:
-// A Graphite Ops (title row, 4 KPI cards with sparklines, traffic +
-// cache status, top locations / origins / recent events) with the
-// B Edge Command map panel + node health rail in the middle.
-// Charts: Recharts, the EvilCharts Recharts-provider pattern.
+// Overview matched section-for-section to the B "Edge Command" reference:
+// 4 KPI cards, Global Edge Network map + Node Health, then Requests over
+// time / Cache Performance / Top Regions. Values are mock data for now
+// (service layer wiring returns with the backend unit); shapes match the
+// planned /api/v1 contracts.
 
-const fmtK = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : `${(n / 1e3).toFixed(1)}K`);
-const fmtPct = (r: number) => `${(r * 100).toFixed(1)}%`;
-const PANEL = "rounded-[10px] border border-[var(--border)] bg-[var(--panel)]";
+const panel = "rounded-[10px] border border-[var(--border)] bg-[var(--panel)]";
 
-function Sparkline({ data, color }: { data: number[]; color: string }) {
-  const max = Math.max(...data), min = Math.min(...data);
-  const pts = data.map((v, i) =>
-    `${(i / (data.length - 1)) * 110},${30 - ((v - min) / (max - min || 1)) * 26}`).join(" ");
+function Spark({ points, color, w = 150, h = 40 }: { points: string; color: string; w?: number; h?: number }) {
   return (
-    <svg viewBox="0 0 110 32" className="h-8 w-[110px]" aria-hidden>
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="1.8" />
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="shrink-0" aria-hidden>
+      <polyline points={points} fill="none" stroke={color} strokeWidth="1.8" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function Kpi({ label, value, unit, delta, spark }: {
-  label: string; value: string; unit?: string; delta: string; spark: number[];
-}) {
+function Delta({ children }: { children: string }) {
   return (
-    <div className={`${PANEL} pop-in relative p-4`}>
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-[var(--muted)]">
-        {label} <Info size={12} className="text-[var(--faint)]" aria-hidden />
-      </p>
-      <p className="mt-1.5 text-[34px] font-semibold leading-none tracking-tight">
-        {value}{unit && <span className="text-[22px] text-[var(--muted)]">{unit}</span>}
-      </p>
-      <p className="mt-2 text-[12.5px]">
-        <span className="font-medium text-[var(--emerald-bright)]">{delta}</span>{" "}
-        <span className="text-[var(--muted)]">vs prev. 24h</span>
-      </p>
-      <div className="absolute bottom-4 right-3 hidden 2xl:block">
-        <Sparkline data={spark} color="var(--emerald)" />
-      </div>
+    <span className="rounded-md bg-[#123524] px-2 py-[3px] text-[12.5px] font-medium text-[#4ade80]">{children}</span>
+  );
+}
+
+function Kpis() {
+  return (
+    <div className="grid grid-cols-4 gap-[14px]">
+      <section className={`${panel} h-[138px] p-[18px]`} aria-label="Requests">
+        <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
+          Requests <Info size={14} className="text-[var(--faint)]" aria-hidden />
+          <span className="ml-auto"><Delta>+12.4%</Delta></span>
+        </p>
+        <p className="mt-1.5 text-[42px] font-semibold leading-none tracking-tight">1.24M</p>
+        <div className="mt-2 flex items-end justify-between">
+          <p className="text-[13px] text-[var(--muted)]">vs 1.10M yesterday</p>
+          <Spark points="0,34 18,30 34,33 52,24 70,28 88,18 106,22 124,12 150,8" color="#f58220" />
+        </div>
+      </section>
+
+      <section className={`${panel} relative h-[138px] p-[18px]`} aria-label="Cache hit ratio">
+        <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
+          Cache HIT <Info size={14} className="text-[var(--faint)]" aria-hidden />
+          <span className="ml-auto"><Delta>+2.1%</Delta></span>
+        </p>
+        <p className="mt-1.5 text-[42px] font-semibold leading-none tracking-tight">94.2%</p>
+        <div className="mt-3 flex items-center gap-2" aria-hidden>
+          <div className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
+            <div className="h-full w-[94%] rounded-full bg-[var(--orange)]" />
+          </div>
+          <span className="text-[12.5px] text-[var(--muted)]">94%</span>
+        </div>
+        <div className="mt-1.5 flex items-end justify-between">
+          <p className="text-[13px] text-[var(--muted)]">1.17M hits · 72K misses</p>
+          <span className="absolute bottom-[12px] right-[18px]"><Spark points="0,13 16,11 32,14 48,9 64,12 80,7 96,10" color="#f58220" w={96} h={16} /></span>
+        </div>
+      </section>
+
+      <section className={`${panel} h-[138px] p-[18px]`} aria-label="Nodes">
+        <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
+          Nodes <Info size={14} className="text-[var(--faint)]" aria-hidden />
+          <span className="ml-auto"><Delta>All healthy</Delta></span>
+        </p>
+        <p className="mt-1.5 flex items-center gap-3 text-[42px] font-semibold leading-none tracking-tight">
+          3/3
+          <span className="flex gap-1.5 pt-2" aria-hidden>
+            <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" />
+            <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" />
+            <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" />
+          </span>
+        </p>
+        <p className="mt-2.5 text-[13.5px] text-[var(--muted)]">Mumbai · Frankfurt · Virginia</p>
+        <div className="mt-2.5 flex gap-4" aria-hidden>
+          {[92, 84, 76].map((w, i) => (
+            <div key={i} className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
+              <div className="h-full rounded-full bg-[var(--emerald-bright)]" style={{ width: `${w}%` }} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={`${panel} h-[138px] p-[18px]`} aria-label="P95 latency">
+        <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
+          P95 Latency <Info size={14} className="text-[var(--faint)]" aria-hidden />
+          <span className="ml-auto"><Delta>-18ms</Delta></span>
+        </p>
+        <p className="mt-1.5 text-[42px] font-semibold leading-none tracking-tight">38ms</p>
+        <div className="mt-2 flex items-end justify-between">
+          <p className="text-[13px] text-[var(--muted)]">TTFB · edge response</p>
+          <Spark points="0,8 22,12 44,16 66,20 88,24 110,27 132,30 150,31" color="#3ddc84" />
+        </div>
+      </section>
     </div>
   );
 }
 
-function Bar({ ratio, color = "var(--emerald)" }: { ratio: number; color?: string }) {
+type Node = {
+  city: string; sub: string; status: "Operational" | "Degraded";
+  latency: string; requests: string; uptime: string; spark?: string; cpu?: number;
+};
+const NODES: Node[] = [
+  { city: "Mumbai", sub: "India · ap-south-1", status: "Operational", latency: "12ms", requests: "486K", uptime: "99.99%", spark: "0,14 14,11 28,13 42,9 56,12 70,8 84,10 98,7" },
+  { city: "Frankfurt", sub: "Europe · eu-central-1", status: "Operational", latency: "41ms", requests: "312K", uptime: "99.98%", spark: "0,15 14,9 28,14 42,7 56,12 70,6 84,11 98,8" },
+  { city: "Virginia", sub: "USA · us-east-1", status: "Degraded", latency: "88ms", requests: "442K", uptime: "99.92%", cpu: 78 },
+];
+
+function NodeHealth() {
   return (
-    <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
-      <span className="block h-full rounded-full" style={{ width: `${ratio * 100}%`, background: color }} />
-    </span>
+    <section className={`${panel} flex min-h-0 flex-col p-5`} aria-label="Node health">
+      <div className="flex items-start">
+        <div>
+          <h2 className="text-[19px] font-semibold leading-tight">Node Health</h2>
+          <p className="mt-1 text-[13px] text-[var(--muted)]">Real-time status</p>
+        </div>
+        <span className="ml-auto tracking-widest text-[var(--faint)]" aria-hidden>···</span>
+      </div>
+
+      {NODES.map((n, i) => (
+        <div key={n.city} className={i > 0 ? "border-t border-[var(--border)]" : ""}>
+          <div className="flex items-start gap-3 pb-3 pt-3">
+            <span className={`mt-[7px] h-2.5 w-2.5 shrink-0 rounded-full ${n.status === "Operational" ? "bg-[var(--emerald-bright)]" : "bg-[var(--orange)]"}`} aria-hidden />
+            <div className="min-w-0 flex-1">
+              <p className="flex items-center text-[16.5px] font-semibold leading-tight">
+                {n.city}
+                <span className={`ml-auto rounded-md px-2.5 py-[4px] text-[12px] font-medium ${n.status === "Operational" ? "bg-[#123524] text-[#4ade80]" : "bg-[#3a2410] text-[#fb923c]"}`}>
+                  {n.status}
+                </span>
+              </p>
+              <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">{n.sub}</p>
+              <div className="mt-2.5 flex items-end gap-7">
+                <p className="leading-tight">
+                  <span className="block text-[16px] font-semibold">{n.latency}</span>
+                  <span className="text-[11.5px] text-[var(--muted)]">Latency</span>
+                </p>
+                <p className="leading-tight">
+                  <span className="block text-[16px] font-semibold">{n.requests}</span>
+                  <span className="text-[11.5px] text-[var(--muted)]">Requests</span>
+                </p>
+                <p className="leading-tight">
+                  <span className="block text-[16px] font-semibold">{n.uptime}</span>
+                  <span className="text-[11.5px] text-[var(--muted)]">Uptime</span>
+                </p>
+                {n.spark && (
+                  <span className="ml-auto pb-1">
+                    <Spark points={n.spark} color="#3ddc84" w={98} h={22} />
+                  </span>
+                )}
+                {n.cpu && (
+                  <span className="ml-auto w-[118px] pb-0.5">
+                    <span className="flex items-center gap-2" aria-hidden>
+                      <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
+                        <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${n.cpu}%` }} />
+                      </span>
+                      <span className="text-[12px] text-[#c3cad4]">{n.cpu}%</span>
+                    </span>
+                    <span className="mt-1.5 flex items-center gap-1 text-[11.5px] text-[#fb923c]">
+                      <AlertTriangle size={12} aria-hidden /> High CPU · {n.cpu}%
+                    </span>
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <div className="border-t border-[var(--border)] pt-3">
+        <p className="text-[14px] text-[#c3cad4]">Live Throughput</p>
+        <p className="mt-1 flex items-center gap-2.5 text-[24px] font-semibold leading-none">
+          18.4k <span className="text-[15px] font-normal text-[var(--muted)]">req/s</span>
+          <Delta>+8%</Delta>
+        </p>
+        <svg viewBox="0 0 400 64" className="mt-1 h-[36px] w-full" preserveAspectRatio="none" aria-hidden>
+          <path d="M0 52 L40 48 L80 50 L120 42 L160 44 L200 34 L240 38 L280 22 L320 12 L360 26 L400 30 L400 64 L0 64 Z" fill="#f58220" fillOpacity="0.28" />
+          <path d="M0 52 L40 48 L80 50 L120 42 L160 44 L200 34 L240 38 L280 22 L320 12 L360 26 L400 30" fill="none" stroke="#f58220" strokeWidth="2" />
+        </svg>
+      </div>
+
+      <a href="/nodes" className="mt-auto flex items-center justify-center gap-2 border-t border-[var(--border)] pt-2.5 text-[14px] font-medium hover:text-[var(--orange-soft)]">
+        View all nodes <ArrowRight size={15} aria-hidden />
+      </a>
+    </section>
   );
 }
 
-function PanelHead({ title, sub, action }: { title: string; sub?: string; action?: string }) {
+function RequestsChart() {
   return (
-    <div className="mb-3 flex items-start gap-3">
-      <div>
-        <h2 className="text-[15px] font-semibold">{title}</h2>
-        {sub && <p className="text-[12px] text-[var(--muted)]">{sub}</p>}
-      </div>
-      {action && (
-        <button type="button" className="ml-auto flex items-center gap-1 text-[12.5px] text-[var(--muted)] hover:text-[var(--text)]">
-          {action} <ArrowRight size={13} aria-hidden />
+    <section className={`${panel} relative p-5`} aria-label="Requests over time">
+      <div className="flex items-start">
+        <div>
+          <h2 className="text-[17px] font-semibold leading-tight">Requests over time</h2>
+          <p className="mt-1 text-[12.5px] text-[var(--muted)]">All zones · per minute</p>
+        </div>
+        <button type="button" className="ml-auto flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-2.5 py-[5px] text-[12.5px] text-[#c3cad4]">
+          Last 24h <ChevronDown size={13} aria-hidden />
         </button>
-      )}
+      </div>
+
+      <div className="absolute left-[46%] top-[64px] z-10 flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[#0d1016] px-2.5 py-[5px] text-[12px]">
+        <span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden />
+        14:20 <span className="font-semibold">86.2K req/min</span>
+      </div>
+
+      <svg viewBox="0 0 700 150" className="mt-3 h-[132px] w-full" preserveAspectRatio="none" aria-hidden>
+        <path d="M40 122 L120 116 L200 88 L280 94 L340 46 L400 30 L460 54 L540 80 L620 86 L700 84 L700 138 L40 138 Z" fill="#f58220" fillOpacity="0.22" />
+        <path d="M40 122 L120 116 L200 88 L280 94 L340 46 L400 30 L460 54 L540 80 L620 86 L700 84" fill="none" stroke="#f58220" strokeWidth="2" />
+        <path d="M40 108 L160 104 L300 100 L460 92 L580 84 L700 82" fill="none" stroke="#3ddc84" strokeWidth="1.6" strokeOpacity="0.8" />
+        <line x1="400" y1="30" x2="400" y2="138" stroke="#f58220" strokeDasharray="3 4" strokeOpacity="0.7" />
+        <circle cx="400" cy="30" r="4" fill="#f58220" />
+      </svg>
+      <div className="flex justify-between pl-10 text-[11.5px] text-[var(--faint)]" aria-hidden>
+        <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Now</span>
+      </div>
+      <span className="absolute left-5 top-[92px] text-[11.5px] text-[var(--faint)]" aria-hidden>1M</span>
+      <span className="absolute left-5 top-[140px] text-[11.5px] text-[var(--faint)]" aria-hidden>500K</span>
+      <span className="absolute bottom-[34px] left-5 text-[11.5px] text-[var(--faint)]" aria-hidden>0</span>
+    </section>
+  );
+}
+
+function CachePerformance() {
+  // Donut: HIT 94.2% orange, MISS 4.1% dark grey, REVALIDATED 1.7% light grey.
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  const seg = (pct: number) => `${(pct / 100) * c} ${c}`;
+  return (
+    <section className={`${panel} p-5`} aria-label="Cache performance">
+      <h2 className="text-[17px] font-semibold leading-tight">Cache Performance</h2>
+      <p className="mt-1 text-[12.5px] text-[var(--muted)]">Breakdown</p>
+      <div className="mt-3 flex items-center gap-5">
+        <div className="relative shrink-0">
+          <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden>
+            <circle cx="64" cy="64" r={r} fill="none" stroke="#454c57" strokeWidth="18" strokeDasharray={seg(4.1)} transform="rotate(-90 64 64)" />
+            <circle cx="64" cy="64" r={r} fill="none" stroke="#8b939e" strokeWidth="18" strokeDasharray={seg(1.7)} strokeDashoffset={-(4.1 / 100) * c} transform="rotate(-90 64 64)" />
+            <circle cx="64" cy="64" r={r} fill="none" stroke="#f58220" strokeWidth="18" strokeDasharray={seg(94.2)} strokeDashoffset={-(5.8 / 100) * c} transform="rotate(-90 64 64)" />
+          </svg>
+          <p className="absolute inset-0 grid place-content-center text-center leading-tight">
+            <span className="text-[21px] font-semibold">94.2%</span>
+            <span className="text-[11px] tracking-wider text-[var(--muted)]">HIT</span>
+          </p>
+        </div>
+        <div className="min-w-0 flex-1 text-[13.5px]">
+          {[
+            ["#f58220", "HIT", "94.2%"],
+            ["#454c57", "MISS", "4.1%"],
+            ["#8b939e", "REVALIDATED", "1.7%"],
+          ].map(([color, label, value]) => (
+            <p key={label} className="flex items-center gap-2.5 py-[5px]">
+              <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} aria-hidden />
+              <span className="text-[#c3cad4]">{label}</span>
+              <span className="ml-auto font-medium">{value}</span>
+            </p>
+          ))}
+          <div className="mt-2 flex justify-between border-t border-[var(--border)] pt-2.5 text-[12px] text-[var(--muted)]">
+            <span>1.17M hits<br />72K misses</span>
+            <span className="text-right">72K misses<br />Bypassed 12K</span>
+          </div>
+        </div>
+      </div>
+      <p className="mt-2 text-center text-[13px] text-[#c3cad4]">Cache rules</p>
+    </section>
+  );
+}
+
+const REGIONS: Array<[string, number]> = [
+  ["India", 38.9], ["USA", 35.6], ["Europe", 18.2], ["Singapore", 4.1], ["Others", 3.2],
+];
+
+function TopRegions() {
+  return (
+    <section className={`${panel} p-5`} aria-label="Top regions">
+      <div className="flex items-start">
+        <div>
+          <h2 className="text-[17px] font-semibold leading-tight">Top Regions</h2>
+          <p className="mt-1 text-[12.5px] text-[var(--muted)]">By requests</p>
+        </div>
+        <span className="ml-auto tracking-widest text-[var(--faint)]" aria-hidden>···</span>
+      </div>
+      <div className="mt-3">
+        {REGIONS.map(([name, pct]) => (
+          <div key={name} className="flex items-center gap-4 py-[7px] text-[14px]">
+            <span className="w-[76px] shrink-0 text-[#c3cad4]">{name}</span>
+            <span className="h-[7px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
+              <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${(pct / 38.9) * 100}%` }} />
+            </span>
+            <span className="w-[48px] shrink-0 text-right font-medium">{pct.toFixed(1)}%</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+// ---- A "Graphite Ops" sections, below the B-exact first screen ----
+// Same panel style/tokens so the page reads as one console. Mock values
+// in the planned /api/v1 shapes until the backend unit wires services.
+
+function SectionHead({ title, sub }: { title: string; sub: string }) {
+  return (
+    <div>
+      <h2 className="text-[17px] font-semibold leading-tight">{title}</h2>
+      <p className="mt-1 text-[12.5px] text-[var(--muted)]">{sub}</p>
     </div>
   );
 }
 
-interface Data {
-  kpis: OverviewKpis; nodes: EdgeNode[]; traffic: TrafficPoint[];
-  cache: CacheStatus; locations: TopLocation[]; origins: Origin[]; events: RecentEvent[];
+function TrafficChart() {
+  return (
+    <section className={`${panel} relative p-5`} aria-label="Traffic">
+      <div className="flex items-start">
+        <SectionHead title="Traffic" sub="Requests vs cache hits · last 24 hours" />
+        <div className="ml-auto flex items-center gap-4 text-[12.5px] text-[#c3cad4]">
+          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden /> Requests</span>
+          <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#3ddc84]" aria-hidden /> Cache hits</span>
+        </div>
+      </div>
+      <svg viewBox="0 0 900 190" className="mt-4 h-[168px] w-full" preserveAspectRatio="none" aria-hidden>
+        {[30, 75, 120, 165].map((y) => (
+          <line key={y} x1="0" y1={y} x2="900" y2={y} stroke="#232a35" strokeWidth="1" />
+        ))}
+        <path d="M0 150 L90 138 L180 144 L270 108 L360 118 L450 74 L540 52 L630 82 L720 96 L810 104 L900 98 L900 180 L0 180 Z" fill="#f58220" fillOpacity="0.18" />
+        <path d="M0 150 L90 138 L180 144 L270 108 L360 118 L450 74 L540 52 L630 82 L720 96 L810 104 L900 98" fill="none" stroke="#f58220" strokeWidth="2.2" />
+        <path d="M0 158 L120 150 L240 140 L360 126 L480 96 L600 104 L720 112 L900 110" fill="none" stroke="#3ddc84" strokeWidth="1.8" strokeOpacity="0.85" />
+      </svg>
+      <div className="flex justify-between text-[11.5px] text-[var(--faint)]" aria-hidden>
+        <span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>Now</span>
+      </div>
+    </section>
+  );
 }
+
+const CACHE_ROWS: Array<[string, string, number, string]> = [
+  ["Images", "412 GB", 86, "#f58220"],
+  ["Video segments", "298 GB", 72, "#fb923c"],
+  ["Static assets", "164 GB", 54, "#3ddc84"],
+  ["API responses", "58 GB", 31, "#8b939e"],
+];
+
+function CacheStatus() {
+  return (
+    <section className={`${panel} p-5`} aria-label="Cache status">
+      <SectionHead title="Cache status" sub="Stored at edge by content type" />
+      <div className="mt-3">
+        {CACHE_ROWS.map(([name, size, pct, color]) => (
+          <div key={name} className="py-[7px]">
+            <p className="flex items-center text-[14px]">
+              <span className="text-[#c3cad4]">{name}</span>
+              <span className="ml-auto font-medium">{size}</span>
+            </p>
+            <span className="mt-1.5 block h-[7px] overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
+              <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
+            </span>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 flex justify-between border-t border-[var(--border)] pt-3 text-[12.5px] text-[var(--muted)]">
+        <span>Default TTL 24h</span>
+        <span>932 GB / 1.2 TB edge storage</span>
+      </p>
+    </section>
+  );
+}
+
+const LOCATIONS: Array<[string, string, string, string]> = [
+  ["Mumbai", "India · ap-south-1", "486K", "12ms"],
+  ["Frankfurt", "Europe · eu-central-1", "312K", "41ms"],
+  ["Virginia", "USA · us-east-1", "442K", "88ms"],
+  ["Singapore", "Asia · ap-southeast-1", "51K", "46ms"],
+  ["São Paulo", "Brazil · sa-east-1", "38K", "132ms"],
+];
+
+function TopLocations() {
+  return (
+    <section className={`${panel} p-5`} aria-label="Top edge locations">
+      <SectionHead title="Top edge locations" sub="By requests served" />
+      <div className="mt-2">
+        {LOCATIONS.map(([city, sub, req, ms], i) => (
+          <div key={city} className={`flex items-center gap-3 py-[9px] text-[14px] ${i > 0 ? "border-t border-[var(--border)]" : ""}`}>
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--emerald-bright)]" aria-hidden />
+            <span className="min-w-0">
+              <span className="block font-medium leading-tight">{city}</span>
+              <span className="block text-[12px] text-[var(--muted)]">{sub}</span>
+            </span>
+            <span className="ml-auto text-right leading-tight">
+              <span className="block font-medium">{req}</span>
+              <span className="block text-[12px] text-[var(--muted)]">{ms} avg</span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const ORIGINS: Array<[string, string, number, boolean]> = [
+  ["api.edgex.dev", "Primary API origin", 96, true],
+  ["assets.edgex.dev", "Static assets bucket", 88, true],
+  ["media.edgex.dev", "Video origin", 74, true],
+  ["legacy.edgex.dev", "Legacy origin", 41, false],
+];
+
+function Origins() {
+  return (
+    <section className={`${panel} p-5`} aria-label="Origins">
+      <SectionHead title="Origins" sub="Health and offload by origin" />
+      <div className="mt-3">
+        {ORIGINS.map(([host, sub, pct, healthy]) => (
+          <div key={host} className="py-[7px]">
+            <p className="flex items-center gap-2.5 text-[14px]">
+              <span className={`h-2 w-2 rounded-full ${healthy ? "bg-[var(--emerald-bright)]" : "bg-[var(--orange)]"}`} aria-hidden />
+              <span className="font-medium">{host}</span>
+              <span className="text-[12.5px] text-[var(--muted)]">{sub}</span>
+              <span className="ml-auto font-medium">{pct}% offload</span>
+            </p>
+            <span className="mt-1.5 block h-[7px] overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
+              <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${pct}%` }} />
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const EVENTS: Array<[string, string, string, string]> = [
+  ["#3ddc84", "Cache purge completed", "assets.edgex.dev · 1,204 objects", "2m ago"],
+  ["#fb923c", "Virginia node high CPU", "us-east-1 · 78% for 10 minutes", "14m ago"],
+  ["#3ddc84", "Config deployed", "Routing rules v18 · all zones", "38m ago"],
+  ["#8b939e", "Origin revalidation spike", "media.edgex.dev · TTL expiry window", "1h ago"],
+  ["#3ddc84", "New PoP reporting", "Singapore · ap-southeast-1", "3h ago"],
+];
+
+function RecentEvents() {
+  return (
+    <section className={`${panel} p-5`} aria-label="Recent events">
+      <SectionHead title="Recent events" sub="Deploys, purges and alerts" />
+      <div className="mt-2">
+        {EVENTS.map(([color, title, sub, when], i) => (
+          <div key={title} className={`flex items-start gap-3 py-[9px] ${i > 0 ? "border-t border-[var(--border)]" : ""}`}>
+            <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full" style={{ background: color }} aria-hidden />
+            <span className="min-w-0">
+              <span className="block text-[14px] font-medium leading-tight">{title}</span>
+              <span className="block text-[12.5px] text-[var(--muted)]">{sub}</span>
+            </span>
+            <span className="ml-auto shrink-0 text-[12.5px] text-[var(--faint)]">{when}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 
 export default function Overview() {
-  const [data, setData] = useState<Data | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    // One load, service calls in parallel. UI never touches mock data.
-    Promise.all([
-      getOverview(), getNodes(), getTraffic(), getCacheStatus(),
-      getTopLocations(), getOrigins(), getRecentEvents(),
-    ])
-      .then(([kpis, nodes, traffic, cache, locations, origins, events]) =>
-        setData({ kpis, nodes, traffic, cache, locations, origins, events }))
-      .catch(() => setError("Could not load overview data."));
-  }, []);
-
-  if (error) return <p role="alert" className="text-sm text-[var(--red)]">{error}</p>;
-  if (!data) return <p className="text-sm text-[var(--muted)]">Loading overview…</p>;
-  const { kpis, nodes, traffic, cache, locations, origins, events } = data;
-
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end gap-3 px-1 pt-1">
-        <div>
-          <h1 className="text-[22px] font-semibold tracking-tight">Overview</h1>
-          <p className="text-[13px] text-[var(--muted)]">cdn.edgex.dev — Global edge network</p>
-        </div>
-        <p className="ml-auto flex items-center gap-2 text-[12.5px] text-[var(--muted)]">
-          Updated 12s ago <RefreshCw size={13} aria-hidden />
-          <span className="text-[var(--border-strong)]">|</span>
-          <button type="button" className="flex items-center gap-1 text-[var(--text)] hover:underline">
-            View documentation <ArrowUpRight size={13} aria-hidden />
-          </button>
-        </p>
+    <div className="flex flex-col gap-[14px]">
+      <Kpis />
+      <div className="grid h-[566px] grid-cols-[minmax(0,1fr)_452px] gap-[14px]">
+        <RegionMap />
+        <NodeHealth />
       </div>
-
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <Kpi label="REQUESTS" value={fmtK(kpis.totalRequests)} delta={`▲ ${kpis.requestsDeltaPct}%`} spark={kpis.sparkline} />
-        <Kpi label="CACHE HIT" value={fmtPct(kpis.cacheHitRatio)} delta={`▲ ${kpis.cacheHitDeltaPct}%`} spark={[70, 72, 71, 74, 73, 75, 74, 76]} />
-        <Kpi label="BANDWIDTH SAVED" value={`${(kpis.bandwidthSavedBytes / 1e9).toFixed(0)} GB`} delta={`▲ ${kpis.bandwidthDeltaPct}%`} spark={[40, 58, 50, 55, 52, 54, 53, 56]} />
-        <Kpi label="P95 LATENCY" value={`${kpis.p95LatencyMs}`} unit="ms" delta={`▼ ${kpis.p95DeltaMs}ms`} spark={[88, 80, 84, 72, 66, 60, 52, 44]} />
+      <div className="grid h-[236px] grid-cols-[1.62fr_1fr_1fr] gap-[14px]">
+        <RequestsChart />
+        <CachePerformance />
+        <TopRegions />
       </div>
-
-      <div className="grid gap-3 xl:grid-cols-[1fr_380px]">
-        <RegionMap nodes={nodes} totalRequests={kpis.totalRequests} />
-
-        <section aria-label="Node health" className={`${PANEL} p-4`}>
-          <div className="mb-1 flex items-start">
-            <div>
-              <h2 className="text-[15px] font-semibold">Node Health</h2>
-              <p className="text-[12px] text-[var(--muted)]">Real-time status</p>
-            </div>
-            <Ellipsis size={16} className="ml-auto text-[var(--faint)]" aria-hidden />
-          </div>
-          <ul className="divide-y divide-[var(--border)]">
-            {nodes.map((n) => (
-              <li key={n.id} className="py-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full" aria-hidden
-                    style={{ background: n.status === "healthy" ? "var(--emerald-bright)" : "var(--orange)" }} />
-                  <span className="text-[14px] font-semibold">{n.city}</span>
-                  <span className={`ml-auto rounded-md px-2 py-[3px] text-[11px] font-medium ${
-                    n.status === "healthy"
-                      ? "bg-[rgba(47,191,113,0.14)] text-[var(--emerald-bright)]"
-                      : "bg-[rgba(249,115,22,0.16)] text-[var(--orange-soft)]"}`}>
-                    {n.status === "healthy" ? "Operational" : "Degraded"}
-                  </span>
-                </div>
-                <p className="mt-0.5 pl-4 text-[12px] text-[var(--muted)]">{n.region} · {n.code}</p>
-                <div className="mt-2 flex items-end gap-5 pl-4">
-                  <span><span className="block text-[15px] font-semibold">{n.latencyMs}ms</span>
-                    <span className="text-[11px] text-[var(--faint)]">Latency</span></span>
-                  <span><span className="block text-[15px] font-semibold">{fmtK(n.requests)}</span>
-                    <span className="text-[11px] text-[var(--faint)]">Requests</span></span>
-                  <span><span className="block text-[15px] font-semibold">{n.uptimePct}%</span>
-                    <span className="text-[11px] text-[var(--faint)]">Uptime</span></span>
-                  <span className="ml-auto">
-                    {n.status === "healthy"
-                      ? <Sparkline data={n.sparkline} color="var(--emerald)" />
-                      : <span className="flex items-center gap-2 text-[11.5px] text-[var(--orange-soft)]">
-                          <TriangleAlert size={13} aria-hidden /> High CPU · {n.cpuPercent}%
-                        </span>}
-                  </span>
-                </div>
-                {n.status !== "healthy" && (
-                  <div className="mt-2 flex items-center gap-2 pl-4">
-                    <Bar ratio={n.cpuPercent / 100} color="var(--orange)" />
-                    <span className="text-[11.5px] text-[var(--muted)]">{n.cpuPercent}%</span>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="border-t border-[var(--border)] pt-3">
-            <p className="text-[12.5px] text-[var(--muted)]">Live Throughput</p>
-            <p className="mt-0.5 text-[22px] font-semibold">
-              18.4k <span className="text-[13px] font-normal text-[var(--muted)]">req/s</span>
-              <span className="ml-2 rounded bg-[rgba(47,191,113,0.14)] px-1.5 py-0.5 align-middle text-[11px] font-medium text-[var(--emerald-bright)]">+8%</span>
-            </p>
-            <ResponsiveContainer width="100%" height={64}>
-              <AreaChart data={traffic} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
-                <Area type="monotone" dataKey="requests" stroke="#f97316" fill="rgba(249,115,22,0.35)" strokeWidth={1.8} isAnimationActive={false} />
-              </AreaChart>
-            </ResponsiveContainer>
-            <button type="button" className="mt-1 flex w-full items-center justify-center gap-1.5 text-[12.5px] text-[var(--muted)] hover:text-[var(--text)]">
-              View all nodes <ArrowRight size={13} aria-hidden />
-            </button>
-          </div>
-        </section>
+      {/* A sections below the B-exact first screen */}
+      <div className="grid grid-cols-[1.62fr_1fr] gap-[14px]">
+        <TrafficChart />
+        <CacheStatus />
       </div>
-
-      <div className="grid gap-3 xl:grid-cols-[1fr_380px]">
-        <section aria-label="Traffic" className={`${PANEL} p-4`}>
-          <div className="mb-2 flex flex-wrap items-start gap-4">
-            <div>
-              <h2 className="text-[15px] font-semibold">Traffic</h2>
-              <p className="text-[12px] text-[var(--muted)]">Requests per second · all edge locations</p>
-            </div>
-            <div className="ml-auto flex items-center gap-6 text-[12.5px]">
-              <span><span className="text-[var(--muted)]">⌁ Total requests</span>
-                <span className="block font-semibold">{fmtK(kpis.totalRequests)}</span></span>
-              <span><span className="text-[var(--muted)]">— Cache hits</span>
-                <span className="block font-semibold">{fmtK(kpis.totalRequests * kpis.cacheHitRatio)}</span></span>
-              <span><span className="text-[var(--muted)]">- - Cache misses</span>
-                <span className="block font-semibold">{fmtK(kpis.totalRequests * cache.missRatio)}</span></span>
-              <button type="button" className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5">
-                Requests <ChevronDown size={13} aria-hidden />
-              </button>
-              <Expand size={15} className="text-[var(--faint)]" aria-hidden />
-            </div>
-          </div>
-          <ResponsiveContainer width="100%" height={260}>
-            <AreaChart data={traffic} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
-              <defs>
-                <linearGradient id="trafficFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(47,191,113,0.35)" />
-                  <stop offset="100%" stopColor="rgba(47,191,113,0.02)" />
-                </linearGradient>
-              </defs>
-              <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
-              <XAxis dataKey="time" tick={{ fill: "#8b939e", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#8b939e", fontSize: 11 }} axisLine={false} tickLine={false}
-                tickFormatter={(v: number) => (v >= 1000 ? `${(v / 1000).toFixed(1)}K` : `${v}`)} width={38} />
-              <Tooltip contentStyle={{ background: "#14181e", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 8, fontSize: 12 }}
-                formatter={(v: number, name: string) => [`${v.toLocaleString()} req/s`, name]} />
-              <Area type="monotone" dataKey="requests" name="Total" stroke="#2fbf71" fill="url(#trafficFill)" strokeWidth={2} isAnimationActive={false} />
-              <Line type="monotone" dataKey="cacheHits" name="Cache hits" stroke="rgba(255,255,255,0.35)" strokeWidth={1.4} dot={false} isAnimationActive={false} />
-            </AreaChart>
-          </ResponsiveContainer>
-        </section>
-
-        <section aria-label="Cache status" className={`${PANEL} p-4`}>
-          <PanelHead title="Cache status" action="View details" />
-          <div className="flex h-2 overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
-            <span className="bg-[var(--emerald)]" style={{ width: `${cache.hitRatio * 100}%` }} />
-          </div>
-          <p className="mt-2 flex gap-5 text-[12.5px]">
-            <span><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[var(--emerald)]" aria-hidden />
-              HIT <b>{fmtPct(cache.hitRatio)}</b></span>
-            <span className="text-[var(--muted)]"><span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-[var(--faint)]" aria-hidden />
-              MISS <b className="text-[var(--text)]">{fmtPct(cache.missRatio)}</b></span>
-          </p>
-          <ul className="mt-3 flex flex-col gap-3.5">
-            {cache.byType.map((t) => (
-              <li key={t.label} className="flex items-center gap-3 text-[13px]">
-                <span className="w-16">{t.label}</span>
-                <Bar ratio={t.hitRatio} color={t.hitRatio > 0.6 ? "var(--emerald)" : "var(--faint)"} />
-                <span className="w-12 text-right font-medium">{fmtPct(t.hitRatio)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3 text-[12.5px] text-[var(--muted)]">
-            <span>TTL: {cache.ttlSeconds}s</span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full border border-[var(--emerald-bright)]" aria-hidden />
-              Purge: {cache.purgePending ? "Pending" : "No pending"}
-            </span>
-          </p>
-        </section>
-      </div>
-
-      <div className="grid gap-3 xl:grid-cols-3">
-        <section aria-label="Top edge locations" className={`${PANEL} p-4`}>
-          <PanelHead title="Top edge locations" action="See all" />
-          <table className="w-full text-[13px]">
-            <thead>
-              <tr className="text-left text-[10.5px] font-semibold tracking-[0.06em] text-[var(--faint)]">
-                <th className="pb-2 font-semibold">LOCATION</th>
-                <th className="pb-2 text-right font-semibold">REQUESTS</th>
-                <th className="pb-2 text-right font-semibold">HIT %</th>
-                <th className="pb-2 text-right font-semibold">P95</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)]">
-              {locations.map((l) => (
-                <tr key={l.code}>
-                  <td className="py-2.5">
-                    <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--emerald-bright)] align-middle" aria-hidden />
-                    <span className="mono mr-2 rounded bg-[var(--panel-3)] px-1 py-px text-[9.5px] text-[var(--muted)]">{l.code}</span>
-                    {l.label}
-                  </td>
-                  <td className="py-2.5 text-right">{fmtK(l.requests)}</td>
-                  <td className="py-2.5 text-right">{fmtPct(l.hitRatio)}</td>
-                  <td className="py-2.5 text-right">{l.p95Ms}ms</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </section>
-
-        <section aria-label="Origins" className={`${PANEL} p-4`}>
-          <PanelHead title="Origins" action="Manage" />
-          <ul className="divide-y divide-[var(--border)]">
-            {origins.map((o) => (
-              <li key={o.host} className="grid grid-cols-[6px_minmax(0,1fr)_auto_40px_48px] items-center gap-2 py-3 text-[12.5px]">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden
-                  style={{ background: o.status === "healthy" ? "var(--emerald-bright)" : "var(--amber)" }} />
-                <span className="min-w-0 flex-1 truncate">{o.host}</span>
-                <span style={{ color: o.status === "healthy" ? "var(--emerald-bright)" : "var(--amber)" }}>
-                  {o.status === "healthy" ? "Healthy" : "Degraded"}
-                </span>
-                <span className="flex items-center"><Bar ratio={o.uptimePct / 100}
-                  color={o.status === "healthy" ? "var(--emerald)" : "var(--amber)"} /></span>
-                <span className="text-right">
-                  <span className="block font-medium">{o.uptimePct}%</span>
-                  <span className="block text-[11px] text-[var(--faint)]">{o.latencyMs}ms</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="flex items-center justify-between pt-3 text-[12.5px] text-[var(--muted)]">
-            <span>Total origin bandwidth <b className="text-[var(--text)]">1.1 TB</b></span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald-bright)]" aria-hidden /> Failover: Active
-            </span>
-          </p>
-        </section>
-
-        <section aria-label="Recent events" className={`${PANEL} p-4`}>
-          <PanelHead title="Recent events" action="All activity" />
-          <ul className="divide-y divide-[var(--border)]">
-            {events.map((e) => (
-              <li key={e.title} className="flex gap-2.5 py-2.5 text-[13px]">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden
-                  style={{ background: e.ok ? "var(--emerald-bright)" : "var(--faint)" }} />
-                <span className="min-w-0 flex-1">
-                  <span className="block font-medium">{e.title}</span>
-                  <span className="block truncate text-[12px] text-[var(--muted)]">{e.detail}</span>
-                </span>
-                <span className="text-[12px] text-[var(--faint)]">{e.ago}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      {/* B bottom row: requests over time, cache performance donut, top regions */}
-      <div className="grid gap-3 xl:grid-cols-[1.4fr_1fr_1fr]">
-        <section aria-label="Requests over time" className={`${PANEL} p-4`}>
-          <div className="mb-2 flex items-start">
-            <div>
-              <h2 className="text-[15px] font-semibold">Requests over time</h2>
-              <p className="text-[12px] text-[var(--muted)]">All zones · per minute</p>
-            </div>
-            <button type="button" className="ml-auto flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12.5px]">
-              Last 24h <ChevronDown size={13} aria-hidden />
-            </button>
-          </div>
-          <ResponsiveContainer width="100%" height={190}>
-            <AreaChart data={traffic} margin={{ top: 6, right: 6, bottom: 0, left: 0 }}>
-              <defs>
-                <linearGradient id="reqFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="rgba(249,115,22,0.4)" />
-                  <stop offset="100%" stopColor="rgba(249,115,22,0.03)" />
-                </linearGradient>
-              </defs>
-              <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
-              <XAxis dataKey="time" tick={{ fill: "#8b939e", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: "#8b939e", fontSize: 11 }} axisLine={false} tickLine={false} width={38}
-                tickFormatter={(v: number) => (v >= 1000 ? `${(v / 1000).toFixed(0)}K` : `${v}`)} />
-              <Tooltip contentStyle={{ background: "#14181e", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 8, fontSize: 12 }}
-                formatter={(v: number, name: string) => [`${v.toLocaleString()} req/s`, name]} />
-              <Area type="monotone" dataKey="requests" name="Requests" stroke="#f97316" fill="url(#reqFill)" strokeWidth={2} isAnimationActive={false} />
-              <Line type="monotone" dataKey="cacheHits" name="Cache hits" stroke="#2fbf71" strokeWidth={1.6} dot={false} isAnimationActive={false} />
-            </AreaChart>
-          </ResponsiveContainer>
-        </section>
-
-        <section aria-label="Cache performance" className={`${PANEL} p-4`}>
-          <PanelHead title="Cache Performance" sub="Breakdown" />
-          <div className="flex items-center gap-5">
-            <div className="relative h-[118px] w-[118px] shrink-0">
-              <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" role="img" aria-label={`Cache hit ${fmtPct(cache.hitRatio)}`}>
-                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--panel-3)" strokeWidth="15" />
-                <circle cx="60" cy="60" r="48" fill="none" stroke="var(--orange)" strokeWidth="15"
-                  strokeDasharray={`${cache.hitRatio * 301.6} 301.6`} />
-              </svg>
-              <span className="absolute inset-0 grid place-items-center text-center">
-                <span>
-                  <span className="block text-[20px] font-semibold leading-none">{fmtPct(cache.hitRatio)}</span>
-                  <span className="text-[11px] text-[var(--muted)]">HIT</span>
-                </span>
-              </span>
-            </div>
-            <ul className="min-w-0 flex-1 space-y-2 text-[12px]">
-              <li className="flex justify-between"><span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden />HIT</span><b>{fmtPct(cache.hitRatio)}</b></li>
-              <li className="flex justify-between text-[var(--muted)]"><span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--faint)]" aria-hidden />MISS</span><b className="text-[var(--text)]">4.1%</b></li>
-              <li className="flex justify-between text-[var(--muted)]"><span><span className="mr-2 inline-block h-2 w-2 rounded-full bg-[var(--muted)]" aria-hidden />REVALIDATED</span><b className="text-[var(--text)]">1.7%</b></li>
-            </ul>
-          </div>
-          <p className="mt-3 flex justify-between border-t border-[var(--border)] pt-3 text-[12px] text-[var(--muted)]">
-            <span>{fmtK(kpis.totalRequests * cache.hitRatio)} hits<br />{fmtK(kpis.totalRequests * cache.missRatio)} misses</span>
-            <span className="text-right">{fmtK(kpis.totalRequests * cache.missRatio)} misses<br />Bypassed 12K</span>
-          </p>
-        </section>
-
-        <section aria-label="Top regions" className={`${PANEL} p-4`}>
-          <div className="mb-3 flex items-start">
-            <div>
-              <h2 className="text-[15px] font-semibold">Top Regions</h2>
-              <p className="text-[12px] text-[var(--muted)]">By requests</p>
-            </div>
-            <Ellipsis size={16} className="ml-auto text-[var(--faint)]" aria-hidden />
-          </div>
-          <ul className="flex flex-col gap-3.5">
-            {[["India", 38.9], ["USA", 35.6], ["Europe", 18.2], ["Singapore", 4.1], ["Others", 3.2]].map(([label, pct]) => (
-              <li key={label} className="flex items-center gap-3 text-[13px]">
-                <span className="w-[74px]">{label}</span>
-                <Bar ratio={(pct as number) / 100} color="var(--orange)" />
-                <span className="w-12 text-right font-medium">{pct}%</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      <div className="grid grid-cols-3 gap-[14px]">
+        <TopLocations />
+        <Origins />
+        <RecentEvents />
       </div>
     </div>
   );

@@ -1,132 +1,203 @@
-import { Expand, Layers, MapPin, Minus, Plus } from "lucide-react";
-import type { EdgeNode } from "../lib/types";
+import { Expand, Layers, Minus, Plus } from "lucide-react";
+import { DOTS, MAP_H, MAP_W, PINS, POPS } from "../data/worldDots";
 
-// Direction B signature panel, matched to the reference: dotted world map,
-// glowing pins with label cards, orange route arcs, tabs + legend header.
-// Simple SVG instead of Leaflet: no tile server, no extra dependency,
-// renders offline, and 3 fixed regions do not need pan/zoom. Leaflet
-// earns its place when nodes become dynamic and numerous.
+// B "Edge Command" signature panel, matched to the reference image.
+// Land dots and pin positions come from real geography: dots were
+// generated with dotted-map (MIT) by scripts/generate-world-dots.mjs,
+// pins are lat/lng projections (Virginia, Frankfurt, Mumbai).
+// viewBox crops the poles like the reference framing.
+const VIEW = { x: 0, y: 4.7, w: MAP_W, h: 80 };
 
-const CONTINENTS = [
-  // North America
-  "M60 130 L150 70 L300 55 L370 95 L350 150 L300 175 L285 220 L240 250 L215 300 L185 285 L170 230 L120 215 L70 185 Z",
-  // South America
-  "M215 320 L275 300 L320 340 L300 430 L260 520 L235 500 L225 410 Z",
-  // Europe
-  "M455 95 L520 60 L590 70 L600 120 L555 150 L520 135 L500 165 L465 150 L445 120 Z",
-  // Africa
-  "M455 205 L545 185 L600 225 L585 330 L535 420 L495 400 L460 300 Z",
-  // Asia
-  "M600 70 L780 45 L920 80 L950 150 L880 190 L830 175 L800 240 L745 300 L715 250 L660 230 L620 160 Z",
-  // Australia
-  "M800 360 L900 340 L945 390 L905 445 L815 430 Z",
-];
+const ORANGE = "#f58220";
+const GREEN = "#3ddc84";
 
-function pinColor(n: EdgeNode) {
-  return n.status === "healthy" ? "var(--emerald-bright)" : "var(--orange)";
+type Pt = readonly [number, number, ...unknown[]];
+
+// Curved route arc between two points, bowed upward like the reference.
+function arc(a: Pt, b: Pt, bow = 0.32) {
+  const [x1, y1] = a; const [x2, y2] = b;
+  const mx = (x1 + x2) / 2;
+  const my = Math.min(y1, y2) - Math.abs(x2 - x1) * bow;
+  return `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`;
 }
 
-export default function RegionMap({ nodes, totalRequests }: { nodes: EdgeNode[]; totalRequests: number }) {
-  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
-  const arcs: [string, string][] = [["us-1", "eu-1"], ["eu-1", "in-1"], ["us-1", "in-1"]];
-  const W = 1000, H = 470;
+const { usa, europe, india } = PINS;
+const ARCS = [
+  arc(usa, europe, 0.3),
+  arc(usa, europe, 0.18),
+  arc(europe, india, 0.34),
+  arc(europe, india, 0.2),
+  arc(usa, india, 0.16),
+  arc(usa, POPS[5], 0.1),
+  arc(europe, POPS[13], 0.12),
+  arc(india, POPS[18], 0.25),
+  arc(india, POPS[21], 0.3),
+  arc(europe, POPS[22], 0.2),
+  arc(usa, POPS[0], 0.35),
+  arc(india, POPS[12], 0.15),
+  arc(usa, POPS[4], 0.2),
+  arc(europe, POPS[7], 0.3),
+  arc(europe, POPS[16], 0.22),
+  arc(india, POPS[19], 0.28),
+  arc(usa, POPS[2], 0.3),
+  arc(europe, POPS[14], 0.18),
+];
 
+function GreenPin({ x, y }: { x: number; y: number }) {
   return (
-    <section aria-label="Global edge network map" className="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--panel)]">
-      <div className="flex flex-wrap items-start gap-3 px-4 pt-3.5">
+    <g>
+      <circle cx={x} cy={y} r="8" fill="url(#glow-green)" />
+      <circle cx={x} cy={y} r="4.6" fill="none" stroke={GREEN} strokeOpacity="0.35" strokeWidth="0.35" />
+      <circle cx={x} cy={y} r="3" fill="none" stroke={GREEN} strokeOpacity="0.55" strokeWidth="0.35" />
+      <path
+        d={`M${x} ${y + 2.5} C ${x - 2} ${y + 0.3} ${x - 2} ${y - 1.25} ${x - 2} ${y - 2} a2 2 0 1 1 4 0 c0 0.75 0 2.3 ${-2} 4.5 Z`}
+        fill={GREEN}
+      />
+      <circle cx={x} cy={y - 2} r="0.85" fill="#0b0e13" />
+    </g>
+  );
+}
+
+function Flag({ kind }: { kind: "us" | "eu" | "in" }) {
+  if (kind === "us")
+    return (
+      <span className="relative inline-block h-[13px] w-[19px] shrink-0 overflow-hidden rounded-[2px]" aria-hidden>
+        <span className="absolute inset-0" style={{ background: "repeating-linear-gradient(#b22234 0 2px,#fff 2px 4px)" }} />
+        <span className="absolute left-0 top-0 h-[7px] w-[9px] bg-[#3c3b6e]" />
+      </span>
+    );
+  if (kind === "eu")
+    return (
+      <span className="grid h-[13px] w-[19px] shrink-0 place-items-center rounded-[2px] bg-[#1d3fae] text-[8px] leading-none text-[#ffd617]" aria-hidden>★</span>
+    );
+  return (
+    <span className="relative inline-block h-[13px] w-[19px] shrink-0 overflow-hidden rounded-[2px]" aria-hidden>
+      <span className="absolute inset-x-0 top-0 h-1/3 bg-[#f58220]" />
+      <span className="absolute inset-x-0 top-1/3 h-1/3 bg-[#f5f5f5]" />
+      <span className="absolute inset-x-0 bottom-0 h-1/3 bg-[#1a9e4b]" />
+    </span>
+  );
+}
+
+function Label({ left, top, flag, name, ms, msColor }: {
+  left: string; top: string; flag: "us" | "eu" | "in"; name: string; ms: string; msColor: string;
+}) {
+  return (
+    <div
+      className="absolute z-10 rounded-lg border border-[var(--border-strong)] bg-[#0d1016]/95 px-3 py-2 shadow-lg"
+      style={{ left, top }}
+    >
+      <p className="flex items-center gap-2 text-[14.5px] font-medium leading-tight">
+        <Flag kind={flag} /> {name}
+      </p>
+      <p className="mt-0.5 text-[14px] font-medium leading-tight" style={{ color: msColor }}>{ms}</p>
+    </div>
+  );
+}
+
+export default function RegionMap() {
+  return (
+    <section className="relative flex min-h-0 flex-col overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
+      <div className="flex items-start gap-4 px-5 pt-4">
         <div>
-          <h2 className="text-[15px] font-semibold">Global Edge Network</h2>
-          <p className="text-[12px] text-[var(--muted)]">Live traffic distribution · {nodes.length} PoPs · anycast routing</p>
+          <h2 className="text-[20px] font-semibold leading-tight">Global Edge Network</h2>
+          <p className="mt-1 text-[13.5px] text-[var(--muted)]">Live traffic distribution · 142 PoPs · anycast routing</p>
         </div>
-        <div className="ml-auto flex items-center gap-4">
-          <div className="flex items-center rounded-lg border border-[var(--border)] p-0.5" role="group" aria-label="Map metric">
-            {["Traffic", "Latency", "Errors"].map((t) => (
-              <button key={t} type="button" aria-pressed={t === "Traffic"}
-                className={`rounded-md px-3 py-1 text-[12.5px] ${t === "Traffic" ? "border border-[var(--orange)] font-medium text-[var(--orange-soft)]" : "text-[var(--muted)] hover:text-[var(--text)]"}`}>
-                {t}
-              </button>
-            ))}
+        <div className="ml-auto flex items-center gap-5 pt-1">
+          <div className="flex items-center gap-1 text-[14px]" role="group" aria-label="Map metric">
+            <button type="button" aria-pressed="true" className="rounded-md border border-[var(--orange)] px-3 py-[5px] font-medium text-[var(--orange-soft)]">Traffic</button>
+            <button type="button" className="px-3 py-[5px] text-[#c3cad4] hover:text-[var(--text)]">Latency</button>
+            <button type="button" className="px-3 py-[5px] text-[#c3cad4] hover:text-[var(--text)]">Errors</button>
           </div>
-          <span className="hidden items-center gap-1.5 text-[12px] text-[var(--muted)] xl:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald-bright)]" aria-hidden /> Healthy
+          <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4]">
+            <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" aria-hidden /> Healthy
           </span>
-          <span className="hidden items-center gap-1.5 text-[12px] text-[var(--muted)] xl:flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--orange)]" aria-hidden /> High load
+          <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4]">
+            <span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden /> High load
           </span>
-          <button type="button" className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12.5px]">
-            <Expand size={13} aria-hidden /> View map
+          <button type="button" className="flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-3 py-[7px] text-[13.5px] hover:bg-[var(--panel-2)]">
+            <Expand size={14} aria-hidden /> View map
           </button>
         </div>
       </div>
 
-      <div className="relative">
-        <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" role="img" aria-label="World map with edge node locations">
+      <div className="relative min-h-0 flex-1">
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`}
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden
+        >
           <defs>
-            <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1.5" fill="rgba(255,255,255,0.32)" />
-            </pattern>
-            <radialGradient id="glow-green">
-              <stop offset="0%" stopColor="rgba(61,220,132,0.5)" />
-              <stop offset="100%" stopColor="rgba(61,220,132,0)" />
-            </radialGradient>
             <radialGradient id="glow-orange">
-              <stop offset="0%" stopColor="rgba(249,115,22,0.55)" />
-              <stop offset="100%" stopColor="rgba(249,115,22,0)" />
+              <stop offset="0%" stopColor={ORANGE} stopOpacity="0.65" />
+              <stop offset="45%" stopColor={ORANGE} stopOpacity="0.22" />
+              <stop offset="100%" stopColor={ORANGE} stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="glow-green">
+              <stop offset="0%" stopColor={GREEN} stopOpacity="0.55" />
+              <stop offset="45%" stopColor={GREEN} stopOpacity="0.18" />
+              <stop offset="100%" stopColor={GREEN} stopOpacity="0" />
             </radialGradient>
           </defs>
-          <g transform="translate(-30,-18) scale(1.06,0.94)">{CONTINENTS.map((d) => <path key={d.slice(0, 12)} d={d} fill="url(#dots)" />)}</g>
-          {arcs.map(([a, b]) => {
-            const p = byId[a], q = byId[b];
-            if (!p || !q) return null;
-            const x1 = (p.mapX / 100) * W, y1 = (p.mapY / 100) * H;
-            const x2 = (q.mapX / 100) * W, y2 = (q.mapY / 100) * H;
-            const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - Math.abs(x2 - x1) * 0.28;
+
+          {/* Real land dots */}
+          <g fill="#465262">
+            {DOTS.map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r="0.17" />
+            ))}
+          </g>
+
+          {ARCS.map((d, i) => (
+            <path key={i} d={d} fill="none" stroke={ORANGE} strokeWidth="0.17" strokeOpacity="0.6" />
+          ))}
+
+          {POPS.map(([x, y, c], i) => {
+            const color = c === "g" ? GREEN : ORANGE;
             return (
-              <path key={a + b} d={`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`} fill="none"
-                stroke="rgba(249,115,22,0.55)" strokeWidth="1.4" />
+              <g key={i}>
+                <circle cx={x} cy={y} r="1.25" fill={color} opacity="0.16" />
+                <circle cx={x} cy={y} r="0.45" fill={color} />
+              </g>
             );
           })}
-          {nodes.map((n) => (
-            <circle key={n.id} cx={(n.mapX / 100) * W} cy={(n.mapY / 100) * H} r="58"
-              fill={n.status === "healthy" ? "url(#glow-green)" : "url(#glow-orange)"} />
-          ))}
+
+          {/* USA — big orange glow orb with rings, like the reference */}
+          <circle cx={usa[0]} cy={usa[1]} r="12.5" fill="url(#glow-orange)" />
+          <circle cx={usa[0]} cy={usa[1]} r="7" fill="none" stroke={ORANGE} strokeOpacity="0.4" strokeWidth="0.35" />
+          <circle cx={usa[0]} cy={usa[1]} r="4.4" fill="none" stroke={ORANGE} strokeOpacity="0.55" strokeWidth="0.35" />
+          <circle cx={usa[0]} cy={usa[1]} r="2" fill="#ffb066" />
+          <circle cx={usa[0]} cy={usa[1]} r="1.1" fill="#ffe3c2" />
+
+          <GreenPin x={europe[0]} y={europe[1]} />
+          <GreenPin x={india[0]} y={india[1]} />
         </svg>
 
-        <div className="absolute right-3 top-3 flex flex-col gap-1.5">
-          {[Plus, Minus, Layers].map((Icon, i) => (
-            <button key={i} type="button" aria-label={["Zoom in", "Zoom out", "Layers"][i]}
-              className="grid h-7 w-7 place-items-center rounded-md border border-[var(--border)] bg-[var(--panel-2)] text-[var(--muted)] hover:text-[var(--text)]">
-              <Icon size={14} aria-hidden />
-            </button>
-          ))}
+        <Label left="24.5%" top="57%" flag="us" name="USA" ms="88ms" msColor="#fb923c" />
+        <Label left="49%" top="47%" flag="eu" name="Europe" ms="41ms" msColor="#3ddc84" />
+        <Label left="67.5%" top="68%" flag="in" name="India" ms="12ms" msColor="#3ddc84" />
+
+        <div className="absolute right-4 top-1 z-10 flex items-center gap-2">
+          <button type="button" aria-label="Zoom in" className="grid h-[34px] w-[34px] place-items-center rounded-md border border-[var(--border)] bg-[#12161e]/90 text-[var(--muted)] hover:text-[var(--text)]"><Plus size={16} aria-hidden /></button>
+          <button type="button" aria-label="Zoom out" className="grid h-[34px] w-[34px] place-items-center rounded-md border border-[var(--border)] bg-[#12161e]/90 text-[var(--muted)] hover:text-[var(--text)]"><Minus size={16} aria-hidden /></button>
+          <button type="button" aria-label="Map layers" className="grid h-[34px] w-[34px] place-items-center rounded-md border border-[var(--border)] bg-[#12161e]/90 text-[var(--muted)] hover:text-[var(--text)]"><Layers size={16} aria-hidden /></button>
         </div>
 
-        {nodes.map((n) => (
-          <div key={n.id} className="absolute -translate-x-1/2" style={{ left: `${n.mapX}%`, top: `${n.mapY}%` }}>
-            <span className="pin-pulse mx-auto -mt-3 grid h-7 w-7 place-items-center rounded-full border-2"
-              style={{ borderColor: pinColor(n), background: "rgba(10,12,15,0.75)", color: pinColor(n) }} aria-hidden>
-              <MapPin size={14} fill="currentColor" />
-            </span>
-            <span className="mt-1.5 block whitespace-nowrap rounded-md border border-[var(--border-strong)] bg-[rgba(10,12,15,0.92)] px-2.5 py-1.5 text-center leading-tight">
-              <span className="block text-[12px] font-medium">
-                <span className="mono mr-1.5 rounded bg-[var(--panel-3)] px-1 py-px text-[9px] text-[var(--muted)]">
-                  {n.region === "USA" ? "US" : n.region === "India" ? "IN" : "EU"}
-                </span>
-                {n.region}
-              </span>
-              <span className="block text-[12px] font-semibold" style={{ color: pinColor(n) }}>{n.latencyMs}ms</span>
-            </span>
-          </div>
-        ))}
-
-        <div className="absolute bottom-3 left-4 text-[12px] text-[var(--muted)]">
-          <p><span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[var(--muted)] align-middle" aria-hidden />
-            Edge requests <span className="ml-3 text-[var(--text)]">{(totalRequests / 1e6).toFixed(2)}M</span></p>
-          <p className="mt-1"><span className="mr-2 inline-block h-px w-3 bg-[var(--orange)] align-middle" aria-hidden />Primary routes</p>
+        <div className="absolute bottom-4 left-5 z-10 text-[13.5px] text-[#c3cad4]">
+          <p className="flex items-center gap-2.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--muted)]" aria-hidden />
+            Edge requests <span className="ml-6 text-[var(--text)]">1.24M</span>
+          </p>
+          <p className="mt-1.5 flex items-center gap-2.5">
+            <span className="h-px w-3 bg-[var(--muted)]" aria-hidden />
+            Primary routes
+          </p>
         </div>
-        <p className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[rgba(10,12,15,0.85)] px-2 py-1 text-[11.5px] text-[var(--muted)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--emerald-bright)]" aria-hidden /> Updated 12s ago
-        </p>
+
+        <span className="absolute bottom-4 right-4 z-10 flex items-center gap-2 rounded-full border border-[var(--border)] bg-[#12161e]/95 px-3 py-[6px] text-[12.5px] text-[#c3cad4]">
+          <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" aria-hidden />
+          Updated 12s ago
+        </span>
       </div>
     </section>
   );
