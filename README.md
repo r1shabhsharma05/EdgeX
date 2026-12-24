@@ -29,10 +29,14 @@ Overview fits the first screen without scrolling on laptop heights: the
 Requests, Cache HIT, Nodes and P95 Latency KPI cards, Global Edge Network
 (map zoomed to 115% by default), Node Health, Requests over time, Cache
 Performance and Top Regions are all fully visible at 1366x700 and larger
-laptop sizes, with the sidebar narrowed and no detail overlap or clipping. Sidebar navigation between the two screens uses the
+laptop sizes, with the sidebar narrowed and no detail overlap or clipping.
+The first screen fills the viewport height exactly, so the sections below
+(Latency percentiles, Cache status and the rest) start below the fold and
+never peek in half-cut; scrolling brings them in whole. Sidebar navigation between the two screens uses the
 link paths already present in the supplied designs. On load or refresh the
 page animates in smoothly: sidebar and topbar first, then each section one
-by one (fade and slide), headings reveal, chart lines draw, and the big KPI
+by one (fade and slide), headings reveal, chart lines draw (including Requests over time and
+Latency percentiles, like Live Throughput), and the big KPI
 numbers count up to their final values. Hovering any chart shows a dark
 detail tooltip that follows the mouse: Requests over time (crosshair),
 Live Throughput, Cache Performance donut segments, KPI sparklines, latency

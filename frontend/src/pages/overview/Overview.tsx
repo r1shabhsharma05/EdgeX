@@ -290,6 +290,7 @@ export default function Overview() {
 
       
       <main className="overview-main p-gutter-lg flex flex-col gap-gutter-md">
+        <div className="overview-first-screen">
 
         
         <section aria-label="Key telemetry metrics" className="overview-kpi-row grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
@@ -797,12 +798,12 @@ export default function Overview() {
                 <text id="req-y-bot" x="30" y="125" textAnchor="end" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">0</text>
 
                 
-                <path id="req-green-area" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75 L452 122 L38 122 Z" fill="url(#req-time-green-area)" />
-                <path id="req-green-line" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75" fill="none" stroke="#22C55E" strokeWidth="1.5" strokeOpacity="0.85" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                <path id="req-green-area" className="chart-area-fade" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75 L452 122 L38 122 Z" fill="url(#req-time-green-area)" />
+                <path id="req-green-line" pathLength="100" className="chart-line-draw" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75" fill="none" stroke="#22C55E" strokeWidth="1.5" strokeOpacity="0.85" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
 
                 
-                <path id="req-orange-area" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91 L452 122 L38 122 Z" fill="url(#req-time-area)" />
-                <path id="req-orange-line" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91" fill="none" stroke="#E87A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path id="req-orange-area" className="chart-area-fade" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91 L452 122 L38 122 Z" fill="url(#req-time-area)" />
+                <path id="req-orange-line" pathLength="100" className="chart-line-draw" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91" fill="none" stroke="#E87A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
 
                 
                 <line id="req-crosshair" x1="222" y1="26" x2="222" y2="122" stroke="#E87A3E" strokeWidth="1.1" strokeDasharray="3 3" strokeOpacity="0.8" />
@@ -941,6 +942,8 @@ export default function Overview() {
         </section>
 
         
+        </div>
+
         <section aria-label="Latency percentiles and cache status" className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
 
           
@@ -1012,15 +1015,15 @@ export default function Overview() {
                 <text x="30" y="127" textAnchor="end" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">0</text>
 
                 
-                <path d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37 L512 124 L36 124 Z" fill="url(#lat-p99-grad)" />
-                <path d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37" fill="none" stroke="#F97316" strokeWidth="1.6" strokeDasharray="4 3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                <path className="chart-area-fade" d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37 L512 124 L36 124 Z" fill="url(#lat-p99-grad)" />
+                <path pathLength="100" className="lat-p99-draw" d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37" fill="none" stroke="#F97316" strokeWidth="1.6" strokeDasharray="4 3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
 
                 
-                <path d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73 L512 124 L36 124 Z" fill="url(#lat-p95-grad)" />
-                <path d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73" fill="none" stroke="#E87A3E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path className="chart-area-fade" d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73 L512 124 L36 124 Z" fill="url(#lat-p95-grad)" />
+                <path pathLength="100" className="chart-line-draw" d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73" fill="none" stroke="#E87A3E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
 
                 
-                <path d="M36 105 L95 104 L154 102 L213 100 L272 99 L331 103 L390 104 L449 102 L512 103" fill="none" stroke="#22C55E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path pathLength="100" className="chart-line-draw" d="M36 105 L95 104 L154 102 L213 100 L272 99 L331 103 L390 104 L449 102 L512 103" fill="none" stroke="#22C55E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
 
                 
                 <text x="36" y="142" textAnchor="start" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">00:00</text>

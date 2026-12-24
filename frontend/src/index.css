@@ -24,6 +24,17 @@
       opacity: 0;
       animation: fadeArea 0.9s ease-out 0.25s forwards;
     }
+    /* Latency P99 dashed line: pehle draw ho, end me wapas dashed */
+    .lat-p99-draw {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawP99 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+    @keyframes drawP99 {
+      0% { stroke-dasharray: 100; stroke-dashoffset: 100; }
+      99% { stroke-dasharray: 100; stroke-dashoffset: 0; }
+      100% { stroke-dasharray: 4 3; stroke-dashoffset: 0; }
+    }
     @keyframes drawLine {
       to { stroke-dashoffset: 0; }
     }
@@ -73,7 +84,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .chart-line-draw, .chart-area-fade, .bar-fill-animate, .hub-pulse-ring, .hub-pulse-ring-delayed, .route-arc-flow {
+      .chart-line-draw, .chart-area-fade, .lat-p99-draw, .bar-fill-animate, .hub-pulse-ring, .hub-pulse-ring-delayed, .route-arc-flow {
         animation: none !important;
         stroke-dashoffset: 0 !important;
         opacity: 1 !important;
@@ -122,22 +133,23 @@
     }
     /* Har section ek ek karke: KPI row, map row, bottom row, neeche wale */
     #root main > section,
-    #root main > div {
+    #root main > div,
+    .overview-first-screen > section {
       animation: edgexRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    #root main > :nth-child(1) { animation-delay: 0.14s; }
-    #root main > :nth-child(2) { animation-delay: 0.30s; }
-    #root main > :nth-child(3) { animation-delay: 0.46s; }
-    #root main > :nth-child(4) { animation-delay: 0.60s; }
-    #root main > :nth-child(5) { animation-delay: 0.72s; }
+    .overview-first-screen > :nth-child(1) { animation-delay: 0.14s; }
+    .overview-first-screen > :nth-child(2) { animation-delay: 0.30s; }
+    .overview-first-screen > :nth-child(3) { animation-delay: 0.46s; }
+    #root main > :nth-child(2) { animation-delay: 0.60s; }
+    #root main > :nth-child(3) { animation-delay: 0.72s; }
     /* KPI cards apne andar bhi stagger, bade number count up ke saath */
-    #root main > section:first-child > article {
+    .overview-kpi-row > article {
       animation: edgexRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    #root main > section:first-child > article:nth-child(1) { animation-delay: 0.16s; }
-    #root main > section:first-child > article:nth-child(2) { animation-delay: 0.25s; }
-    #root main > section:first-child > article:nth-child(3) { animation-delay: 0.34s; }
-    #root main > section:first-child > article:nth-child(4) { animation-delay: 0.43s; }
+    .overview-kpi-row > article:nth-child(1) { animation-delay: 0.16s; }
+    .overview-kpi-row > article:nth-child(2) { animation-delay: 0.25s; }
+    .overview-kpi-row > article:nth-child(3) { animation-delay: 0.34s; }
+    .overview-kpi-row > article:nth-child(4) { animation-delay: 0.43s; }
     /* Bottom teen panels bhi ek ek karke */
     .overview-bottom-row > article {
       animation: edgexRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -162,7 +174,8 @@
       #root > div:first-child > aside nav a,
       #root > div:first-child > div > header,
       #root main > section, #root main > div,
-      #root main > section:first-child > article,
+      .overview-first-screen > section,
+      .overview-kpi-row > article,
       .overview-bottom-row > article,
       #root main h1, #root main h2, #root main .count-up {
         animation: none !important;
@@ -186,6 +199,18 @@
   .overview-topbar { height: 48px; padding-left: 12px; padding-right: 12px; }
   .overview-main { padding: 10px 12px; gap: 9px; }
   .overview-main > section { gap: 9px; }
+  /* First screen saaf khatam: wrapper exactly viewport bhar, bottom row
+     ke baad neeche wala section fold ke neeche se shuru ho, aadha na
+     jhanke. Scroll karne pe pura aaye (Lenis Reveal ke saath). */
+  .overview-first-screen {
+    display: flex; flex-direction: column; gap: 9px;
+    height: calc(100dvh - 65px); min-height: 0;
+  }
+  .overview-first-screen > section { gap: 9px; min-height: 0; }
+  .overview-kpi-row { flex: none; }
+  .overview-map-row { flex: 1.5 1 0; }
+  .overview-bottom-row { flex: 1 1 0; }
+  .overview-map-row > article, .overview-bottom-row > article { min-height: 0; }
   .overview-kpi-row > article { padding: 9px 12px; gap: 3px; }
   .overview-kpi-row .text-display-lg { font-size: 23px; line-height: 26px; }
   .overview-kpi-row .kpi-sparkline { height: 20px; }
@@ -196,11 +221,8 @@
   #global-edge-network-card > header p { font-size: 11px; line-height: 14px; white-space: nowrap; }
   #global-edge-network-card > header > div:last-child { gap: 8px; flex-wrap: nowrap; }
   #global-edge-network-card .map-tab-btn { padding: 3px 8px; }
-  #map-container-box { flex: none; }
-  #map-container-box, #map-pan-zoom-stage, #edge-world-map {
-    min-height: 0;
-    height: clamp(215px, calc(100dvh - 515px), 335px);
-  }
+  #map-container-box { flex: 1 1 auto; min-height: 0; }
+  #map-pan-zoom-stage, #edge-world-map { min-height: 0; height: 100%; }
   .overview-map-row > article:last-child { padding: 9px 12px; gap: 5px; }
   .overview-map-row > article:last-child > header h2 { font-size: 15px; line-height: 18px; }
   .overview-map-row > article:last-child > header p { font-size: 11px; line-height: 13px; }
@@ -217,21 +239,21 @@
   }
   .overview-map-row > article:last-child .text-title-md { font-size: 13px; line-height: 16px; }
   .overview-map-row > article:last-child .text-body-sm { font-size: 11px; line-height: 14px; }
-  #live-throughput-chart { height: clamp(22px, calc(100dvh - 690px), 38px); }
+  #live-throughput-chart { height: clamp(22px, calc(100dvh - 660px), 52px); }
   .overview-map-row > article:last-child footer { padding-top: 4px; }
   .overview-bottom-row > article { padding: 9px 12px; gap: 5px; }
   .overview-bottom-row > article > header h2 { font-size: 15px; line-height: 18px; }
   .overview-bottom-row > article > header p { font-size: 11px; line-height: 13px; }
-  #req-chart-wrap { height: clamp(72px, calc(100dvh - 680px), 140px); }
+  #req-chart-wrap { flex: 1 1 auto; min-height: 0; height: auto; }
   #requests-time-svg { height: 100% !important; }
   .overview-bottom-row > article:nth-child(2) .w-28 {
-    width: clamp(68px, calc(100dvh - 690px), 100px);
-    height: clamp(68px, calc(100dvh - 690px), 100px);
+    width: clamp(68px, calc(100dvh - 660px), 118px);
+    height: clamp(68px, calc(100dvh - 660px), 118px);
   }
   .overview-bottom-row > article:nth-child(2) .w-28 svg { width: 100% !important; height: 100% !important; }
   .overview-bottom-row > article:nth-child(2) .gap-2 { gap: 4px; }
   .overview-bottom-row > article:nth-child(2) footer { padding-top: 4px; }
-  #top-regions-list { gap: clamp(5px, calc(100dvh - 705px), 10px); }
+  #top-regions-list { flex: 1 1 auto; justify-content: space-evenly; gap: clamp(5px, calc(100dvh - 705px), 12px); }
   #top-regions-list > div { line-height: 15px; }
   .overview-bottom-row > article:nth-child(2) .text-body-sm { line-height: 14px; }
 }
@@ -355,3 +377,21 @@
         transition: none !important;
       }
     }
+
+/* Chhoti screen height pe first screen ke andar detail clip na ho */
+@media (min-width: 1024px) and (max-height: 720px) {
+  .overview-kpi-row > article { padding: 7px 12px; }
+  .overview-kpi-row .text-display-lg { font-size: 20px; line-height: 23px; }
+  .overview-kpi-row .kpi-sparkline { height: 14px; }
+  .overview-map-row > article:last-child { padding: 7px 12px; gap: 3px; }
+  .overview-map-row > article:last-child > div { gap: 3px; }
+  .overview-map-row > article:last-child .pb-3 { padding-bottom: 3px; gap: 2px; }
+  .overview-map-row > article:last-child .text-title-md { font-size: 12px; line-height: 14px; }
+  .overview-map-row > article:last-child .text-body-sm { font-size: 10px; line-height: 12px; }
+  #live-throughput-chart { height: 16px; }
+  .overview-map-row > article:last-child footer { padding-top: 2px; }
+  .overview-bottom-row > article { padding: 7px 12px; gap: 3px; }
+  .overview-bottom-row > article:nth-child(2) .w-28 { width: 60px; height: 60px; }
+  #top-regions-list { gap: 3px; }
+  #top-regions-list > div { line-height: 13px; }
+}
