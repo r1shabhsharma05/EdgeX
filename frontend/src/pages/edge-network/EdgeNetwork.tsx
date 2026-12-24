@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { initEdgeNetwork } from './edge-network-interactions';
+import { initEdgeNetwork } from './interactions';
 import { useQuery } from '@tanstack/react-query';
-import { getEdgeNetwork } from '../services/api';
-import { useUiStore } from '../store/ui';
+import { getEdgeNetwork } from '../../services/api';
+import { useUiStore } from '../../store/ui';
 
 function Sidebar() {
   return (
@@ -100,7 +100,7 @@ function Sidebar() {
           </div>
         </a>
 
-        <div className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
+        <a href="../edgex-account-settings/EdgeXAccountSettings.html" aria-label="Open profile and account settings" className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
               <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">RS</span>
@@ -113,7 +113,7 @@ function Sidebar() {
           <button type="button" aria-label="Account options" className="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
           </button>
-        </div>
+        </a>
 
         <div className="flex items-center justify-between px-1">
           <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant">v2.4.1</span>

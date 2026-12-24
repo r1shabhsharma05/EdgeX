@@ -81,6 +81,97 @@
       }
     }
   
+/* Smooth page load (Rishabh order): site khulte/refresh pe har section
+       ek ek karke smooth aaye, text reveal ho, charts draw hon, bade number
+       count up hon (count-up JS interactions me). Layout/size/spacing same,
+       sirf opacity/transform/filter animation, isliye first screen fit aur
+       map 115% zoom bilkul same rehte hain. */
+    @keyframes edgexRise {
+      from { opacity: 0; transform: translateY(16px) scale(0.995); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes edgexSlideLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes edgexFadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes edgexTextReveal {
+      from { opacity: 0; transform: translateY(7px); filter: blur(5px); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+    #root > div:first-child > aside {
+      animation: edgexSlideLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #root > div:first-child > aside nav a {
+      animation: edgexTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #root > div:first-child > aside nav a:nth-child(1) { animation-delay: 0.10s; }
+    #root > div:first-child > aside nav a:nth-child(2) { animation-delay: 0.16s; }
+    #root > div:first-child > aside nav a:nth-child(3) { animation-delay: 0.22s; }
+    #root > div:first-child > aside nav a:nth-child(4) { animation-delay: 0.28s; }
+    #root > div:first-child > aside nav a:nth-child(5) { animation-delay: 0.34s; }
+    #root > div:first-child > aside nav a:nth-child(6) { animation-delay: 0.40s; }
+    #root > div:first-child > aside nav a:nth-child(7) { animation-delay: 0.46s; }
+    #root > div:first-child > aside nav a:nth-child(8) { animation-delay: 0.52s; }
+    #root > div:first-child > aside nav a:nth-child(9) { animation-delay: 0.58s; }
+    #root > div:first-child > div > header {
+      animation: edgexFadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+    /* Har section ek ek karke: KPI row, map row, bottom row, neeche wale */
+    #root main > section,
+    #root main > div {
+      animation: edgexRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #root main > :nth-child(1) { animation-delay: 0.14s; }
+    #root main > :nth-child(2) { animation-delay: 0.30s; }
+    #root main > :nth-child(3) { animation-delay: 0.46s; }
+    #root main > :nth-child(4) { animation-delay: 0.60s; }
+    #root main > :nth-child(5) { animation-delay: 0.72s; }
+    /* KPI cards apne andar bhi stagger, bade number count up ke saath */
+    #root main > section:first-child > article {
+      animation: edgexRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #root main > section:first-child > article:nth-child(1) { animation-delay: 0.16s; }
+    #root main > section:first-child > article:nth-child(2) { animation-delay: 0.25s; }
+    #root main > section:first-child > article:nth-child(3) { animation-delay: 0.34s; }
+    #root main > section:first-child > article:nth-child(4) { animation-delay: 0.43s; }
+    /* Bottom teen panels bhi ek ek karke */
+    .overview-bottom-row > article {
+      animation: edgexRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .overview-bottom-row > article:nth-child(1) { animation-delay: 0.50s; }
+    .overview-bottom-row > article:nth-child(2) { animation-delay: 0.60s; }
+    .overview-bottom-row > article:nth-child(3) { animation-delay: 0.70s; }
+    /* Text animation se aaye: headings aur bade number */
+    #root main h1, #root main h2 {
+      animation: edgexTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+    #root main .count-up {
+      animation: edgexTextReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    /* Chart graph line section ke baad draw ho, area/bar uske peeche fade */
+    .chart-line-draw { animation-delay: 0.55s; animation-duration: 1.4s; }
+    .chart-area-fade { animation-delay: 0.75s; animation-duration: 1.1s; }
+    .bar-fill-animate { animation-delay: 0.45s; animation-duration: 1.2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #root > div:first-child > aside,
+      #root > div:first-child > aside nav a,
+      #root > div:first-child > div > header,
+      #root main > section, #root main > div,
+      #root main > section:first-child > article,
+      .overview-bottom-row > article,
+      #root main h1, #root main h2, #root main .count-up {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
 /* First screen fit (Rishabh order): site khulte hi bina scroll KPI divs,
    Global Edge Network, Node Health, Requests over time, Cache Performance
    aur Top Regions sab pure dikhen. Design same, sirf size/spacing compact:
@@ -165,3 +256,102 @@
   .overview-map-row > article:last-child .text-body-sm { line-height: 12px; }
   #live-throughput-chart { height: 18px; }
 }
+
+    /* Chart hover tooltip: design se match dark premium, mouse follow smooth */
+    .edgex-chart-tooltip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 90;
+      min-width: 148px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(23, 27, 36, 0.96);
+      border: 1px solid #2c3342;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      color: #e8ebf1;
+      font-size: 12px;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.18s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .edgex-chart-tooltip.is-visible { opacity: 1; }
+    .edgex-tt-head {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #a7b0bc;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+    .edgex-tt-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .edgex-tt-dot { width: 7px; height: 7px; border-radius: 999px; flex: none; }
+    .edgex-tt-label { color: #c6ccd6; }
+    .edgex-tt-value {
+      margin-left: auto;
+      padding-left: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+    .edgex-chart-marker {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: 2px solid #13161c;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+    .edgex-chart-marker.is-visible { opacity: 1; }
+    /* Requests tooltip hover pe hi dikhe, smooth */
+    #req-chart-tooltip {
+      opacity: 0;
+      transition: opacity 0.2s ease, left 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #req-chart-wrap:hover #req-chart-tooltip { opacity: 1; }
+    #req-crosshair, #req-active-dot {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    #req-chart-wrap:hover #req-crosshair,
+    #req-chart-wrap:hover #req-active-dot { opacity: 1; }
+
+    /* Lenis Reveal (sirf Smooth + Reveal select hue): fold ke neeche wale
+       section scroll pe fade slide se aayen. Class JS lagata hai, isliye
+       JS na chale to content chhupa nahi rehta. */
+    .edgex-reveal {
+      animation: none !important;
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .edgex-reveal.is-revealed {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .edgex-chart-tooltip, .edgex-chart-marker,
+      #req-chart-tooltip, #req-crosshair, #req-active-dot {
+        transition: none !important;
+      }
+      .edgex-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }

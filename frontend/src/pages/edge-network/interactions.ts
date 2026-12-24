@@ -1,22 +1,42 @@
 // @ts-nocheck
 // Interaction behaviour converted from the supplied design, unchanged.
+import { attachChartHover } from '../../lib/chart-hover';
 export function initEdgeNetwork(): void {
+
+      // CPU + Latency chart hover detail (values path ke y se, axis 0-100%)
+      var nodeSvg = document.querySelector('svg[aria-label="CPU and Latency telemetry chart"]');
+      if (nodeSvg) {
+        var labels = [];
+        for (var li = 0; li < 11; li++) labels.push(li === 10 ? 'Now' : '-' + Math.round(24 - li * 2.4) + 'h');
+        attachChartHover(nodeSvg, {
+          title: 'us-east-1 telemetry', xLabels: labels,
+          series: [
+            { label: 'CPU load', color: '#E87A3E', values: [138,134,126,114,98,76,62,54,58,52,48].map(function (y) { return Math.round((164 - y) / 140 * 100); }), format: function (v) { return v + '%'; } },
+            { label: 'P95 latency', color: '#22C55E', values: [132,128,124,118,108,96,88,84,78,72,68].map(function (y) { return Math.round((164 - y) * 0.92); }), format: function (v) { return v + 'ms'; } }
+          ]
+        });
+      }
+
 
       // Count-up animation
       var els = document.querySelectorAll('.count-up');
-      var duration = 900;
+      var duration = 1400;
+      var stagger = 110;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var start = performance.now();
       function step(now) {
-        var progress = Math.min((now - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
+        var allDone = true;
         for (var i = 0; i < els.length; i++) {
           var el = els[i];
           var target = parseFloat(el.getAttribute('data-target') || '0');
           var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
           var suffix = el.getAttribute('data-suffix') || '';
+          var progress = reduced ? 1 : Math.min(Math.max((now - start - i * stagger) / duration, 0), 1);
+          var eased = progress >= 1 ? 1 : 1 - Math.pow(2, -10 * progress);
           el.textContent = (target * eased).toFixed(decimals) + suffix;
+          if (progress < 1) allDone = false;
         }
-        if (progress < 1) requestAnimationFrame(step);
+        if (!allDone) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
 

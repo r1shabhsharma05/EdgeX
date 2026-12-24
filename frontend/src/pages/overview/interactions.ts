@@ -1,5 +1,6 @@
 // @ts-nocheck
 // Interaction behaviour converted from the supplied design, unchanged.
+import { attachChartHover, attachSegmentHover, hideChartTooltip, segmentHtml, showChartTooltip } from '../../lib/chart-hover';
 export function initOverview(): void {
 
       // 1. Render geographically accurate Natural Earth 1:50m world map via d3-geo
@@ -426,22 +427,25 @@ export function initOverview(): void {
       // 2. Number count-up animation
       function animateNumbers() {
         var els = document.querySelectorAll('.count-up');
-        var duration = 1100;
+        var duration = 1500;
+        var stagger = 110;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var start = performance.now();
 
         function step(now) {
-          var progress = Math.min((now - start) / duration, 1);
-          // Ease out cubic
-          var eased = 1 - Math.pow(1 - progress, 3);
+          var allDone = true;
           for (var i = 0; i < els.length; i++) {
             var el = els[i];
             var target = parseFloat(el.getAttribute('data-target') || '0');
             var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
             var suffix = el.getAttribute('data-suffix') || '';
-            var val = (target * eased).toFixed(decimals);
-            el.textContent = val + suffix;
+            // Har number apni baari pe count up, easeOutExpo smooth end
+            var progress = reduced ? 1 : Math.min(Math.max((now - start - i * stagger) / duration, 0), 1);
+            var eased = progress >= 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (progress < 1) allDone = false;
           }
-          if (progress < 1) {
+          if (!allDone) {
             requestAnimationFrame(step);
           }
         }
@@ -1193,7 +1197,7 @@ export function initOverview(): void {
         var profileBtn = document.getElementById('profile-btn');
         if (profileBtn) {
           profileBtn.addEventListener('click', function () {
-            showToast('Signed in as Aarav Shah (Pro Plan)');
+            window.location.href = '../edgex-account-settings/EdgeXAccountSettings.html';
           });
         }
 
@@ -1409,8 +1413,109 @@ export function initOverview(): void {
         });
       })();
 
+
+      // Chart hover detail: har chart pe tooltip (Requests chart ka apna
+      // crosshair tooltip pehle se hai, ab hover pe hi dikhta hai)
+      function initChartHovers() {
+        function timeLabels(count) {
+          var labels = [];
+          for (var i = 0; i < count; i++) {
+            if (i === count - 1) labels.push('Now');
+            else labels.push('-' + Math.round(24 - (i * 24) / (count - 1)) + 'h');
+          }
+          return labels;
+        }
+        var sparkMeta = {
+          'requests': { title: 'Requests', label: 'Requests', color: '#E87A3E', format: function (v) { return (v / 58 * 1.24).toFixed(2) + 'M'; } },
+          'cache-hit': { title: 'Cache HIT', label: 'Hit ratio', color: '#E87A3E', format: function (v) { return (v / 42 * 94.2).toFixed(1) + '%'; } },
+          'p95-latency': { title: 'P95 Latency', label: 'P95', color: '#22C55E', format: function (v) { return Math.round(v * 38 / 22) + 'ms'; } }
+        };
+        var sparks = document.querySelectorAll('.kpi-sparkline');
+        for (var i = 0; i < sparks.length; i++) {
+          var meta = sparkMeta[sparks[i].getAttribute('data-sparkline')];
+          if (!meta) continue;
+          var pts = (sparks[i].getAttribute('data-points') || '').split(',').map(Number).filter(function (n) { return !isNaN(n); });
+          attachChartHover(sparks[i], {
+            title: meta.title, xLabels: timeLabels(pts.length), marker: true,
+            series: [{ label: meta.label, color: meta.color, values: pts, format: meta.format }]
+          });
+        }
+        // Cache Performance donut: poore donut pe hover, angle se segment
+        var donutHit = document.getElementById('cache-donut-hit');
+        var donutBox = donutHit && donutHit.closest('svg') ? donutHit.closest('svg').parentElement : null;
+        if (donutBox) {
+          donutBox.addEventListener('mousemove', function (e) {
+            var rect = donutBox.getBoundingClientRect();
+            var dx = e.clientX - (rect.left + rect.width / 2);
+            var dy = e.clientY - (rect.top + rect.height / 2);
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < rect.width * 0.28 || dist > rect.width * 0.55) { hideChartTooltip(); return; }
+            var pct = ((Math.atan2(dx, -dy) * 180 / Math.PI) + 360) % 360 / 3.6;
+            var row = pct < 94.2
+              ? ['#E87A3E', 'HIT', '94.2% · 1.17M hits']
+              : pct < 98.3
+                ? ['#6B7280', 'MISS', '4.1% · 72K misses']
+                : ['#4B5563', 'REVALIDATED', '1.7% · 21K reval'];
+            showChartTooltip(segmentHtml('Cache Performance', [row]), e.clientX, e.clientY);
+          });
+          donutBox.addEventListener('mouseleave', hideChartTooltip);
+        }
+        // Latency percentiles chart (values path ke y se, axis 0-80ms)
+        var latSvg = document.querySelector('svg[aria-label="Latency percentiles chart"]');
+        if (latSvg) {
+          var toMs = function (ys) { return ys.map(function (y) { return Math.round((124 - y) * 80 / 102); }); };
+          attachChartHover(latSvg, {
+            title: 'Latency', xLabels: timeLabels(9),
+            series: [
+              { label: 'P99', color: '#F97316', values: toMs([42,45,38,31,24,35,40,33,37]), format: function (v) { return v + 'ms'; } },
+              { label: 'P95', color: '#E87A3E', values: toMs([74,72,68,60,56,64,69,71,73]), format: function (v) { return v + 'ms'; } },
+              { label: 'P50', color: '#22C55E', values: toMs([105,104,102,100,99,103,104,102,103]), format: function (v) { return v + 'ms'; } }
+            ]
+          });
+        }
+        // Cache status bars (hit/miss % bar height se)
+        var cacheSvg = document.querySelector('svg[aria-label="Cache status breakdown chart"]');
+        if (cacheSvg) {
+          var toPct = function (hs) { return hs.map(function (h) { return Math.round(h / 104 * 1000) / 10; }); };
+          attachChartHover(cacheSvg, {
+            title: 'Cache status', xLabels: timeLabels(12),
+            series: [
+              { label: 'HIT', color: '#E87A3E', values: toPct([90,92,88,94,96,93,89,94,97,95,96,98]), format: function (v) { return v.toFixed(1) + '%'; } },
+              { label: 'MISS', color: '#6B7280', values: toPct([6,5,7,4,4,5,7,4,3,4,4,3]), format: function (v) { return v.toFixed(1) + '%'; } }
+            ]
+          });
+        }
+        // Top Regions bars
+        var regionRows = [
+          ['#E87A3E', 'India', '38.9% · 482K requests'],
+          ['#E87A3E', 'USA', '35.6% · 441K requests'],
+          ['#E87A3E', 'Europe', '18.2% · 226K requests'],
+          ['#E87A3E', 'Singapore', '4.1% · 51K requests'],
+          ['#E87A3E', 'Others', '3.2% · 40K requests']
+        ];
+        var regionEls = document.querySelectorAll('#top-regions-list > div');
+        for (var r = 0; r < regionEls.length && r < regionRows.length; r++) {
+          attachSegmentHover(regionEls[r], segmentHtml('Top Regions', [regionRows[r]]));
+        }
+        // Node Health mini latency sparklines
+        var miniSvgs = document.querySelectorAll('svg[width="64"]');
+        for (var m = 0; m < miniSvgs.length; m++) {
+          var path = miniSvgs[m].querySelector('path');
+          if (!path) continue;
+          var ys = [];
+          var nums = (path.getAttribute('d') || '').match(/-?\d+\.?\d*/g) || [];
+          for (var n = 1; n < nums.length; n += 2) ys.push(Number(nums[n]));
+          if (ys.length < 2) continue;
+          attachChartHover(miniSvgs[m], {
+            title: 'Node latency', xLabels: timeLabels(ys.length),
+            series: [{ label: 'Latency', color: '#22C55E', values: ys.map(function (y) { return Math.round((22 - y) * 1.2); }), format: function (v) { return v + 'ms'; } }]
+          });
+        }
+      }
+
       // Start animations and render KPI sparklines on load
       initKpiSparklines();
+      initChartHovers();
       animateNumbers();
     
 }

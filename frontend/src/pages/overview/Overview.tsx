@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { initOverview } from './overview-interactions';
+import { initOverview } from './interactions';
 import { useQuery } from '@tanstack/react-query';
-import { getOverview } from '../services/api';
-import LiveThroughputChart from '../components/LiveThroughputChart';
-import SearchForm from '../components/SearchForm';
-import { useUiStore } from '../store/ui';
+import { getOverview } from '../../services/api';
+import LiveThroughputChart from '../../components/LiveThroughputChart';
+import SearchForm from '../../components/SearchForm';
+import { useUiStore } from '../../store/ui';
 
 function Sidebar() {
   return (
@@ -104,20 +104,20 @@ function Sidebar() {
         </a>
 
         
-        <div className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
+        <a href="../edgex-account-settings/EdgeXAccountSettings.html" aria-label="Open profile and account settings" className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
-              <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">AS</span>
+              <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">RS</span>
             </div>
             <div className="min-w-0">
-              <p data-design-text-token="label-md" className="font-label text-label-md text-on-surface truncate">Aarav Shah</p>
-              <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant truncate">arav@acme.io</p>
+              <p data-design-text-token="label-md" className="font-label text-label-md text-on-surface truncate">Rishabh Sharma</p>
+              <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant truncate">rishabh@acme.io</p>
             </div>
           </div>
           <button type="button" aria-label="Account options" className="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
           </button>
-        </div>
+        </a>
 
         <div className="flex items-center justify-between px-1">
           <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant">v2.4.1</span>
@@ -140,7 +140,7 @@ export default function Overview() {
     if (!data || started.current) return;
     started.current = true;
     void (async () => {
-      await import('../vendor/map-bundle.js');
+      await import('../../vendor/map-bundle.js');
       initOverview();
       (['traffic', 'latency', 'errors'] as const).forEach((tab) => {
         document.getElementById(`tab-${tab}`)?.addEventListener('click', () => setMapTab(tab));
@@ -283,7 +283,7 @@ export default function Overview() {
           </button>
 
           <button id="profile-btn" type="button" aria-label="User profile" className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center ml-1 hover:border-accent/50 transition-colors duration-state-change">
-            <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface">AS</span>
+            <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface">RS</span>
           </button>
         </div>
       </header>
@@ -837,7 +837,7 @@ export default function Overview() {
                   
                   <circle id="cache-donut-hit" cx="50" cy="50" r="38" fill="none" stroke="#E87A3E" strokeWidth="11" strokeLinecap="round" strokeDasharray="224.91 238.76" strokeDashoffset="0" />
                 </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                   <span id="cache-center-pct" data-design-text-token="title-md" className="font-title text-title-md text-on-surface tabular-nums">94.2%</span>
                   <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">HIT</span>
                 </div>

@@ -15,3 +15,10 @@ export const mockEdgeNetwork = {
 };
 
 export const mockThroughputPoints = [12.1,12.8,12.4,13.0,13.5,13.2,14.1,14.6,14.2,15.0,15.4,14.9,15.8,16.2,16.9,16.4,17.3,17.8,18.9,18.1,17.6,18.0,18.2,18.4];
+
+export const mockSettingsProfile = {
+  source: 'mock' as const,
+  name: 'Rishabh Sharma',
+  initials: 'RS',
+  email: 'rishabh@acme.io',
+};

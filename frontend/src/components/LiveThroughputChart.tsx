@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts';
+import { Area, AreaChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 import { getThroughputPoint } from '../services/api';
 import { useUiStore } from '../store/ui';
 
@@ -13,6 +13,13 @@ export default function LiveThroughputChart() {
     queryFn: getThroughputPoint,
     refetchInterval: 5000,
   });
+
+  // Pehle load pe chart smooth draw ho, live update pe animation band (jank nahi)
+  const [introAnimating, setIntroAnimating] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setIntroAnimating(false), 1800);
+    return () => clearTimeout(timer);
+  }, []);
 
   const firstPoint = useRef(true);
   useEffect(() => {
@@ -37,7 +44,22 @@ export default function LiveThroughputChart() {
             </linearGradient>
           </defs>
           <YAxis hide domain={['dataMin - 1', 'dataMax + 1']} />
-          <Area type="monotone" dataKey="value" stroke="#E87A3E" strokeWidth={1.85} fill="url(#throughput-fill)" dot={false} isAnimationActive={false} />
+          <Tooltip
+            cursor={{ stroke: '#E87A3E', strokeOpacity: 0.45, strokeDasharray: '3 3' }}
+            content={({ active, payload }) =>
+              active && payload?.length ? (
+                <div className="edgex-chart-tooltip is-visible" style={{ position: 'static', transform: 'none' }}>
+                  <div className="edgex-tt-head">Live Throughput</div>
+                  <div className="edgex-tt-row">
+                    <span className="edgex-tt-dot" style={{ background: '#E87A3E' }} />
+                    <span className="edgex-tt-label">Throughput</span>
+                    <span className="edgex-tt-value">{Number(payload[0].value).toFixed(1)}k req/s</span>
+                  </div>
+                </div>
+              ) : null
+            }
+          />
+          <Area type="monotone" dataKey="value" stroke="#E87A3E" strokeWidth={1.85} fill="url(#throughput-fill)" dot={false} isAnimationActive={introAnimating} animationDuration={1400} animationEasing="ease-out" />
         </AreaChart>
       </ResponsiveContainer>
     </div>

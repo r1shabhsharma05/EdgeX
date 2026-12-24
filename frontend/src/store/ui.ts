@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { mockThroughputPoints } from '../services/mock';
 
 interface UiState {
-  screen: 'overview' | 'edge-network';
+  screen: 'overview' | 'edge-network' | 'settings';
   mapTab: 'traffic' | 'latency' | 'errors';
   searchQuery: string;
   throughputPoints: number[];
