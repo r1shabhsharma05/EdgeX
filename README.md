@@ -27,7 +27,7 @@ form validation). Every library is wired where it fits, none is dead.
 Design, fonts and colours are unchanged; sizes are compacted so the whole
 Overview fits the first screen without scrolling on laptop heights: the
 Requests, Cache HIT, Nodes and P95 Latency KPI cards, Global Edge Network
-(map zoomed to 130% by default), Node Health, Requests over time, Cache
+(map zoomed to 115% by default), Node Health, Requests over time, Cache
 Performance and Top Regions are all fully visible at 1366x700 and larger
 laptop sizes, with the sidebar narrowed and no detail overlap or clipping. Sidebar navigation between the two screens uses the
 link paths already present in the supplied designs. Data shown is
@@ -38,7 +38,7 @@ plane) comes in later units.
 
 Screenshots: `docs/unit1-overview.png`, `docs/edge-network.png`, and
 `docs/first-screen-1366x700.png` (all Overview sections fully visible on
-the first screen at laptop height, map at 130% zoom).
+the first screen at laptop height, map at 115% zoom).
 
 Live on AWS Amplify (app root `frontend`, build `npm run build`, output
 `dist`); pushes to `main` redeploy automatically.

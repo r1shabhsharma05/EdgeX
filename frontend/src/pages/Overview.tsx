@@ -546,7 +546,7 @@ export default function Overview() {
 
               
               <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
-                <span id="map-zoom-badge" data-design-text-token="mono-sm" className="font-mono text-mono-sm px-2 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant tabular-nums">130%</span>
+                <span id="map-zoom-badge" data-design-text-token="mono-sm" className="font-mono text-mono-sm px-2 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant tabular-nums">115%</span>
                 <button id="map-zoom-in" type="button" aria-label="Zoom in map" title="Zoom in" className="w-7 h-7 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest flex items-center justify-center transition-colors duration-state-change">
                   <span className="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
                 </button>

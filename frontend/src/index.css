@@ -84,7 +84,7 @@
 /* First screen fit (Rishabh order): site khulte hi bina scroll KPI divs,
    Global Edge Network, Node Health, Requests over time, Cache Performance
    aur Top Regions sab pure dikhen. Design same, sirf size/spacing compact:
-   sidebar patla, KPI chote, map 130% zoom (interactions), panels ki height
+   sidebar patla, KPI chote, map 115% zoom (interactions), panels ki height
    viewport ke hisaab se. Detail overlap/clip nahi, spacing proper. */
 @media (min-width: 1024px) {
   .overview-sidebar { width: 192px; }

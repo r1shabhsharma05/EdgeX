@@ -260,7 +260,7 @@ export function initOverview(): void {
 
         if (!box || !stage) return;
 
-        var DEFAULT_ZOOM = 1.3;
+        var DEFAULT_ZOOM = 1.15;
         var zoom = DEFAULT_ZOOM;
         var MIN_ZOOM = 0.8;
         var MAX_ZOOM = 2.6;
