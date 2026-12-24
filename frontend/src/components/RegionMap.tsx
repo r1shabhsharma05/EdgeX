@@ -84,7 +84,7 @@ function Label({ left, top, flag, name, ms, msColor }: {
 }) {
   return (
     <div
-      className="absolute z-10 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[#0d1016]/95 px-2 py-1.5 shadow-lg sm:px-3 sm:py-2"
+      className="absolute z-10 whitespace-nowrap rounded-[10px] border border-[var(--border-strong)] bg-[#0d1016]/95 px-2 py-1.5 shadow-lg sm:px-3 sm:py-2"
       style={{ left, top }}
     >
       <p className="flex items-center gap-2 text-[14.5px] font-medium leading-tight">
@@ -97,10 +97,10 @@ function Label({ left, top, flag, name, ms, msColor }: {
 
 export default function RegionMap() {
   return (
-    <section className="relative flex min-h-[440px] flex-col overflow-hidden xl:min-h-0 rounded-[10px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
-      <div className="flex flex-col gap-3 px-5 pt-4 min-[1600px]:flex-row min-[1600px]:items-start min-[1600px]:gap-4">
+    <section className="relative flex min-h-[440px] flex-col overflow-hidden xl:min-h-0 rounded-[14px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
+      <div className="flex flex-col gap-3 px-[22px] pt-[18px] min-[1600px]:flex-row min-[1600px]:items-start min-[1600px]:gap-4">
         <div>
-          <h2 className="whitespace-nowrap text-[20px] font-semibold leading-tight">Global Edge Network</h2>
+          <h2 className="whitespace-nowrap text-[21px] font-semibold leading-tight">Global Edge Network</h2>
           <p className="mt-1 text-[13.5px] text-[var(--muted)]">Live traffic distribution · 142 PoPs · anycast routing</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 min-[1600px]:ml-auto">
@@ -115,7 +115,7 @@ export default function RegionMap() {
           <span className="flex items-center gap-2 text-[13.5px] text-[#c3cad4]">
             <span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden /> High load
           </span>
-          <button type="button" className="flex items-center gap-2 rounded-lg border border-[var(--border-strong)] px-3 py-[7px] text-[13.5px] hover:bg-[var(--panel-2)]">
+          <button type="button" className="flex items-center gap-2 rounded-[9px] border border-[var(--border-strong)] px-3 py-[7px] text-[13.5px] hover:bg-[var(--panel-2)]">
             <Expand size={14} aria-hidden /> View map
           </button>
         </div>

@@ -31,7 +31,11 @@ Emerald = status language, orange = live traffic/active nav.
 Screenshots: `docs/unit1-overview.png` (first screen) and
 `docs/unit1-overview-full.png` (full page).
 
-The Overview is responsive: the 1920px layout matches the reference, and
+Panel sizes, corner radius (14px cards, 9px controls), typography
+(Inter system stack, tabular numbers, 44px KPI figures at 1920px) and
+KPI sparklines (thin smooth lines with gradient fill, bottom-right of
+each card) are matched to the reference proportions. The Overview is
+responsive: the 1920px layout matches the reference, and
 below that panels stack instead of crushing — KPI cards go 4 → 2 → 1
 columns, the map header controls wrap onto their own row, search collapses
 to an icon under 1280px, and node health moves below the map. Verified by
