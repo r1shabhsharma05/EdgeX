@@ -31,6 +31,14 @@ Emerald = status language, orange = live traffic/active nav.
 Screenshots: `docs/unit1-overview.png` (first screen) and
 `docs/unit1-overview-full.png` (full page).
 
+The Overview is responsive: the 1920px layout matches the reference, and
+below that panels stack instead of crushing — KPI cards go 4 → 2 → 1
+columns, the map header controls wrap onto their own row, search collapses
+to an icon under 1280px, and node health moves below the map. Verified by
+screenshot at 1920 / 1440 / 1280 / 1024 / 768 / 390px. Live on AWS
+Amplify (app root `frontend`, build `npm run build`, output `dist`);
+pushes to `main` redeploy automatically.
+
 ## Setup
 
 ```bash

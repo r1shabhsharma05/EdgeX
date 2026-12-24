@@ -87,43 +87,44 @@ export default function Layout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-10 flex h-[60px] flex-nowrap items-center gap-3 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)] px-[18px]">
+        <header className="sticky top-0 z-10 flex h-[60px] flex-nowrap items-center gap-2 whitespace-nowrap border-b border-[var(--border)] bg-[var(--bg)] px-3 sm:gap-3 sm:px-[18px]">
           <span className="text-[15px]">
             <span className="font-medium">Overview</span>
-            <span className="mx-2 text-[var(--faint)]">/</span>
-            <span className="text-[#c3cad4]">All Zones</span>
+            <span className="mx-2 hidden text-[var(--faint)] sm:inline">/</span>
+            <span className="hidden text-[#c3cad4] sm:inline">All Zones</span>
             <ChevronDown size={14} className="ml-1 inline text-[var(--faint)]" aria-hidden />
           </span>
-          <button type="button" className="ml-2 flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-[7px] text-[13.5px]">
+          <button type="button" className="ml-2 hidden shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-[7px] text-[13.5px] md:flex">
             <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" aria-hidden />
             Production
             <ChevronDown size={14} className="text-[var(--faint)]" aria-hidden />
           </button>
 
-          <label className="mx-auto flex w-[470px] min-w-0 shrink items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3.5 py-[9px] text-[14px] text-[var(--muted)]">
+          <button type="button" aria-label="Search" className="ml-auto grid h-[38px] w-[38px] shrink-0 place-items-center rounded-lg border border-[var(--border)] bg-[var(--panel)] text-[var(--muted)] xl:hidden"><Search size={16} aria-hidden /></button>
+          <label className="mx-auto hidden w-full max-w-[470px] min-w-0 flex-1 items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3.5 py-[9px] text-[14px] text-[var(--muted)] xl:flex">
             <Search size={16} aria-hidden />
             <input className="w-full bg-transparent outline-none placeholder:text-[var(--faint)]" placeholder="Search domains, nodes, rules…" aria-label="Search domains" />
             <kbd className="mono rounded bg-[var(--panel-3)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">⌘K</kbd>
           </label>
 
-          <div className="flex items-center gap-4">
-            <button type="button" className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3.5 py-[8px] text-[13.5px]">
+          <div className="flex shrink-0 items-center gap-3 xl:gap-4">
+            <button type="button" className="hidden items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3.5 py-[8px] text-[13.5px] 2xl:flex">
               <Calendar size={15} className="text-[var(--muted)]" aria-hidden /> Last 24 hours
               <ChevronDown size={14} className="text-[var(--faint)]" aria-hidden />
             </button>
-            <button type="button" aria-label="History" className="text-[var(--muted)] hover:text-[var(--text)]"><History size={18} aria-hidden /></button>
+            <button type="button" aria-label="History" className="hidden text-[var(--muted)] hover:text-[var(--text)] xl:block"><History size={18} aria-hidden /></button>
             <button type="button" aria-label="Notifications" className="relative text-[var(--muted)] hover:text-[var(--text)]">
               <Bell size={18} aria-hidden />
               <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden />
             </button>
-            <button type="button" aria-label="Help" className="text-[var(--muted)] hover:text-[var(--text)]"><CircleHelp size={18} aria-hidden /></button>
+            <button type="button" aria-label="Help" className="hidden text-[var(--muted)] hover:text-[var(--text)] sm:block"><CircleHelp size={18} aria-hidden /></button>
             <button type="button" className="flex items-center gap-1.5 rounded-lg bg-[#8a4a16] px-4 py-[9px] text-[14px] font-semibold text-[#ffd9b8] hover:bg-[#9c551c]">
               <Plus size={16} aria-hidden /> Deploy
             </button>
             <span className="grid h-[36px] w-[36px] place-items-center rounded-full bg-gradient-to-br from-[#3b4a63] to-[#1c2431] text-[12px] font-semibold" aria-hidden>RS</span>
           </div>
         </header>
-        <main className="min-w-0 flex-1 p-[18px] pt-[16px]">
+        <main className="min-w-0 flex-1 p-3 pt-3 sm:p-[18px] sm:pt-[16px]">
           <Outlet />
         </main>
       </div>

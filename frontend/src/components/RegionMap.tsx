@@ -84,7 +84,7 @@ function Label({ left, top, flag, name, ms, msColor }: {
 }) {
   return (
     <div
-      className="absolute z-10 rounded-lg border border-[var(--border-strong)] bg-[#0d1016]/95 px-3 py-2 shadow-lg"
+      className="absolute z-10 whitespace-nowrap rounded-lg border border-[var(--border-strong)] bg-[#0d1016]/95 px-2 py-1.5 shadow-lg sm:px-3 sm:py-2"
       style={{ left, top }}
     >
       <p className="flex items-center gap-2 text-[14.5px] font-medium leading-tight">
@@ -97,13 +97,13 @@ function Label({ left, top, flag, name, ms, msColor }: {
 
 export default function RegionMap() {
   return (
-    <section className="relative flex min-h-0 flex-col overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
-      <div className="flex items-start gap-4 px-5 pt-4">
+    <section className="relative flex min-h-[440px] flex-col overflow-hidden xl:min-h-0 rounded-[10px] border border-[var(--border)] bg-[var(--panel)]" aria-label="Global edge network map">
+      <div className="flex flex-col gap-3 px-5 pt-4 min-[1600px]:flex-row min-[1600px]:items-start min-[1600px]:gap-4">
         <div>
-          <h2 className="text-[20px] font-semibold leading-tight">Global Edge Network</h2>
+          <h2 className="whitespace-nowrap text-[20px] font-semibold leading-tight">Global Edge Network</h2>
           <p className="mt-1 text-[13.5px] text-[var(--muted)]">Live traffic distribution · 142 PoPs · anycast routing</p>
         </div>
-        <div className="ml-auto flex items-center gap-5 pt-1">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 min-[1600px]:ml-auto">
           <div className="flex items-center gap-1 text-[14px]" role="group" aria-label="Map metric">
             <button type="button" aria-pressed="true" className="rounded-md border border-[var(--orange)] px-3 py-[5px] font-medium text-[var(--orange-soft)]">Traffic</button>
             <button type="button" className="px-3 py-[5px] text-[#c3cad4] hover:text-[var(--text)]">Latency</button>
@@ -183,7 +183,7 @@ export default function RegionMap() {
           <button type="button" aria-label="Map layers" className="grid h-[34px] w-[34px] place-items-center rounded-md border border-[var(--border)] bg-[#12161e]/90 text-[var(--muted)] hover:text-[var(--text)]"><Layers size={16} aria-hidden /></button>
         </div>
 
-        <div className="absolute bottom-4 left-5 z-10 text-[13.5px] text-[#c3cad4]">
+        <div className="absolute bottom-4 left-5 z-10 hidden text-[13.5px] text-[#c3cad4] sm:block">
           <p className="flex items-center gap-2.5">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--muted)]" aria-hidden />
             Edge requests <span className="ml-6 text-[var(--text)]">1.24M</span>
@@ -194,7 +194,7 @@ export default function RegionMap() {
           </p>
         </div>
 
-        <span className="absolute bottom-4 right-4 z-10 flex items-center gap-2 rounded-full border border-[var(--border)] bg-[#12161e]/95 px-3 py-[6px] text-[12.5px] text-[#c3cad4]">
+        <span className="absolute bottom-4 right-4 z-10 hidden items-center sm:flex gap-2 rounded-full border border-[var(--border)] bg-[#12161e]/95 px-3 py-[6px] text-[12.5px] text-[#c3cad4]">
           <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" aria-hidden />
           Updated 12s ago
         </span>

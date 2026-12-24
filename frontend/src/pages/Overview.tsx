@@ -11,7 +11,7 @@ const panel = "rounded-[10px] border border-[var(--border)] bg-[var(--panel)]";
 
 function Spark({ points, color, w = 150, h = 40 }: { points: string; color: string; w?: number; h?: number }) {
   return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="shrink-0" aria-hidden>
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="h-auto max-w-full shrink" aria-hidden>
       <polyline points={points} fill="none" stroke={color} strokeWidth="1.8" strokeLinejoin="round" />
     </svg>
   );
@@ -25,68 +25,68 @@ function Delta({ children }: { children: string }) {
 
 function Kpis() {
   return (
-    <div className="grid grid-cols-4 gap-[14px]">
-      <section className={`${panel} h-[138px] p-[18px]`} aria-label="Requests">
+    <div className="grid grid-cols-1 gap-[14px] sm:grid-cols-2 xl:grid-cols-4">
+      <section className={`${panel} min-h-[138px] p-[18px]`} aria-label="Requests">
         <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
           Requests <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto"><Delta>+12.4%</Delta></span>
         </p>
-        <p className="mt-1.5 text-[42px] font-semibold leading-none tracking-tight">1.24M</p>
-        <div className="mt-2 flex items-end justify-between">
-          <p className="text-[13px] text-[var(--muted)]">vs 1.10M yesterday</p>
+        <p className="mt-1.5 text-[32px] font-semibold xl:text-[36px] 2xl:text-[42px] leading-none tracking-tight">1.24M</p>
+        <div className="mt-2 flex items-end justify-between gap-2">
+          <p className="whitespace-nowrap text-[13px] text-[#a7b0bc]">vs 1.10M yesterday</p>
           <Spark points="0,34 18,30 34,33 52,24 70,28 88,18 106,22 124,12 150,8" color="#f58220" />
         </div>
       </section>
 
-      <section className={`${panel} relative h-[138px] p-[18px]`} aria-label="Cache hit ratio">
+      <section className={`${panel} min-h-[138px] p-[18px]`} aria-label="Cache hit ratio">
         <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
           Cache HIT <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto"><Delta>+2.1%</Delta></span>
         </p>
-        <p className="mt-1.5 text-[42px] font-semibold leading-none tracking-tight">94.2%</p>
+        <p className="mt-1.5 text-[32px] font-semibold xl:text-[36px] 2xl:text-[42px] leading-none tracking-tight">94.2%</p>
         <div className="mt-3 flex items-center gap-2" aria-hidden>
           <div className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
             <div className="h-full w-[94%] rounded-full bg-[var(--orange)]" />
           </div>
           <span className="text-[12.5px] text-[var(--muted)]">94%</span>
         </div>
-        <div className="mt-1.5 flex items-end justify-between">
-          <p className="text-[13px] text-[var(--muted)]">1.17M hits · 72K misses</p>
-          <span className="absolute bottom-[12px] right-[18px]"><Spark points="0,13 16,11 32,14 48,9 64,12 80,7 96,10" color="#f58220" w={96} h={16} /></span>
+        <div className="mt-2 flex items-end justify-between gap-2">
+          <p className="whitespace-nowrap text-[13px] text-[#a7b0bc]">1.17M hits · 60K misses</p>
+          <Spark points="0,13 16,11 32,14 48,9 64,12 80,7 96,10" color="#f58220" w={72} h={16} />
         </div>
       </section>
 
-      <section className={`${panel} h-[138px] p-[18px]`} aria-label="Nodes">
+      <section className={`${panel} min-h-[138px] p-[18px]`} aria-label="Nodes">
         <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
           Nodes <Info size={14} className="text-[var(--faint)]" aria-hidden />
-          <span className="ml-auto"><Delta>All healthy</Delta></span>
+          <span className="ml-auto rounded-md bg-[#3a2410] px-2 py-[3px] text-[12.5px] font-medium text-[#fb923c]">1 degraded</span>
         </p>
-        <p className="mt-1.5 flex items-center gap-3 text-[42px] font-semibold leading-none tracking-tight">
-          3/3
+        <p className="mt-1.5 flex items-center gap-3 text-[32px] font-semibold xl:text-[36px] 2xl:text-[42px] leading-none tracking-tight">
+          2/3
           <span className="flex gap-1.5 pt-2" aria-hidden>
             <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" />
             <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" />
-            <span className="h-2 w-2 rounded-full bg-[var(--emerald-bright)]" />
+            <span className="h-2 w-2 rounded-full bg-[var(--orange)]" />
           </span>
         </p>
-        <p className="mt-2.5 text-[13.5px] text-[var(--muted)]">Mumbai · Frankfurt · Virginia</p>
+        <p className="mt-2.5 whitespace-nowrap text-[13.5px] text-[#a7b0bc]">Mumbai · Frankfurt · Virginia</p>
         <div className="mt-2.5 flex gap-4" aria-hidden>
           {[92, 84, 76].map((w, i) => (
             <div key={i} className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
-              <div className="h-full rounded-full bg-[var(--emerald-bright)]" style={{ width: `${w}%` }} />
+              <div className={`h-full rounded-full ${i === 2 ? "bg-[var(--orange)]" : "bg-[var(--emerald-bright)]"}`} style={{ width: `${w}%` }} />
             </div>
           ))}
         </div>
       </section>
 
-      <section className={`${panel} h-[138px] p-[18px]`} aria-label="P95 latency">
+      <section className={`${panel} min-h-[138px] p-[18px]`} aria-label="P95 latency">
         <p className="flex items-center gap-1.5 text-[14.5px] text-[#c3cad4]">
           P95 Latency <Info size={14} className="text-[var(--faint)]" aria-hidden />
           <span className="ml-auto"><Delta>-18ms</Delta></span>
         </p>
-        <p className="mt-1.5 text-[42px] font-semibold leading-none tracking-tight">38ms</p>
-        <div className="mt-2 flex items-end justify-between">
-          <p className="text-[13px] text-[var(--muted)]">TTFB · edge response</p>
+        <p className="mt-1.5 text-[32px] font-semibold xl:text-[36px] 2xl:text-[42px] leading-none tracking-tight">38ms</p>
+        <div className="mt-2 flex items-end justify-between gap-2">
+          <p className="whitespace-nowrap text-[13px] text-[#a7b0bc]">TTFB · edge response</p>
           <Spark points="0,8 22,12 44,16 66,20 88,24 110,27 132,30 150,31" color="#3ddc84" />
         </div>
       </section>
@@ -112,7 +112,7 @@ function NodeHealth() {
           <h2 className="text-[19px] font-semibold leading-tight">Node Health</h2>
           <p className="mt-1 text-[13px] text-[var(--muted)]">Real-time status</p>
         </div>
-        <span className="ml-auto tracking-widest text-[var(--faint)]" aria-hidden>···</span>
+        <span className="ml-auto text-[18px] font-bold leading-none tracking-widest text-[#aeb6c2]" aria-hidden>···</span>
       </div>
 
       {NODES.map((n, i) => (
@@ -127,7 +127,7 @@ function NodeHealth() {
                 </span>
               </p>
               <p className="mt-0.5 text-[12.5px] text-[var(--muted)]">{n.sub}</p>
-              <div className="mt-2.5 flex items-end gap-7">
+              <div className="mt-2.5 flex flex-wrap items-end gap-x-6 gap-y-2">
                 <p className="leading-tight">
                   <span className="block text-[16px] font-semibold">{n.latency}</span>
                   <span className="text-[11.5px] text-[var(--muted)]">Latency</span>
@@ -141,19 +141,19 @@ function NodeHealth() {
                   <span className="text-[11.5px] text-[var(--muted)]">Uptime</span>
                 </p>
                 {n.spark && (
-                  <span className="ml-auto pb-1">
+                  <span className="ml-auto hidden pb-1 min-[420px]:block">
                     <Spark points={n.spark} color="#3ddc84" w={98} h={22} />
                   </span>
                 )}
                 {n.cpu && (
-                  <span className="ml-auto w-[118px] pb-0.5">
+                  <span className="w-full pb-0.5 min-[420px]:ml-auto min-[420px]:w-[118px]">
                     <span className="flex items-center gap-2" aria-hidden>
                       <span className="h-[5px] flex-1 overflow-hidden rounded-full bg-[var(--panel-3)]">
                         <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${n.cpu}%` }} />
                       </span>
                       <span className="text-[12px] text-[#c3cad4]">{n.cpu}%</span>
                     </span>
-                    <span className="mt-1.5 flex items-center gap-1 text-[11.5px] text-[#fb923c]">
+                    <span className="mt-1.5 flex items-center gap-1 whitespace-nowrap text-[12px] font-medium text-[#fb923c]">
                       <AlertTriangle size={12} aria-hidden /> High CPU · {n.cpu}%
                     </span>
                   </span>
@@ -196,7 +196,7 @@ function RequestsChart() {
         </button>
       </div>
 
-      <div className="absolute left-[46%] top-[64px] z-10 flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[#0d1016] px-2.5 py-[5px] text-[12px]">
+      <div className="absolute left-[30%] top-[64px] z-10 flex items-center gap-2 whitespace-nowrap sm:left-[46%] rounded-md border border-[var(--border-strong)] bg-[#0d1016] px-2.5 py-[5px] text-[12px]">
         <span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden />
         14:20 <span className="font-semibold">86.2K req/min</span>
       </div>
@@ -219,7 +219,7 @@ function RequestsChart() {
 }
 
 function CachePerformance() {
-  // Donut: HIT 94.2% orange, MISS 4.1% dark grey, REVALIDATED 1.7% light grey.
+  // Donut: HIT 94.2% (1.17M), MISS 4.8% (60K), BYPASSED 1.0% (12K) of 1.24M total.
   const r = 52;
   const c = 2 * Math.PI * r;
   const seg = (pct: number) => `${(pct / 100) * c} ${c}`;
@@ -227,11 +227,11 @@ function CachePerformance() {
     <section className={`${panel} p-5`} aria-label="Cache performance">
       <h2 className="text-[17px] font-semibold leading-tight">Cache Performance</h2>
       <p className="mt-1 text-[12.5px] text-[var(--muted)]">Breakdown</p>
-      <div className="mt-3 flex items-center gap-5">
+      <div className="mt-3 flex flex-col items-center gap-5 min-[420px]:flex-row">
         <div className="relative shrink-0">
           <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden>
-            <circle cx="64" cy="64" r={r} fill="none" stroke="#454c57" strokeWidth="18" strokeDasharray={seg(4.1)} transform="rotate(-90 64 64)" />
-            <circle cx="64" cy="64" r={r} fill="none" stroke="#8b939e" strokeWidth="18" strokeDasharray={seg(1.7)} strokeDashoffset={-(4.1 / 100) * c} transform="rotate(-90 64 64)" />
+            <circle cx="64" cy="64" r={r} fill="none" stroke="#454c57" strokeWidth="18" strokeDasharray={seg(4.8)} transform="rotate(-90 64 64)" />
+            <circle cx="64" cy="64" r={r} fill="none" stroke="#8b939e" strokeWidth="18" strokeDasharray={seg(1.0)} strokeDashoffset={-(4.8 / 100) * c} transform="rotate(-90 64 64)" />
             <circle cx="64" cy="64" r={r} fill="none" stroke="#f58220" strokeWidth="18" strokeDasharray={seg(94.2)} strokeDashoffset={-(5.8 / 100) * c} transform="rotate(-90 64 64)" />
           </svg>
           <p className="absolute inset-0 grid place-content-center text-center leading-tight">
@@ -242,8 +242,8 @@ function CachePerformance() {
         <div className="min-w-0 flex-1 text-[13.5px]">
           {[
             ["#f58220", "HIT", "94.2%"],
-            ["#454c57", "MISS", "4.1%"],
-            ["#8b939e", "REVALIDATED", "1.7%"],
+            ["#454c57", "MISS", "4.8%"],
+            ["#8b939e", "BYPASSED", "1.0%"],
           ].map(([color, label, value]) => (
             <p key={label} className="flex items-center gap-2.5 py-[5px]">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} aria-hidden />
@@ -251,9 +251,9 @@ function CachePerformance() {
               <span className="ml-auto font-medium">{value}</span>
             </p>
           ))}
-          <div className="mt-2 flex justify-between border-t border-[var(--border)] pt-2.5 text-[12px] text-[var(--muted)]">
-            <span>1.17M hits<br />72K misses</span>
-            <span className="text-right">72K misses<br />Bypassed 12K</span>
+          <div className="mt-2 flex justify-between gap-2 border-t border-[var(--border)] pt-2.5 text-[12.5px] text-[#a7b0bc]">
+            <span className="whitespace-nowrap">1.17M hits<br />60K misses</span>
+            <span className="whitespace-nowrap text-right">Bypassed 12K<br />of 1.24M total</span>
           </div>
         </div>
       </div>
@@ -274,7 +274,7 @@ function TopRegions() {
           <h2 className="text-[17px] font-semibold leading-tight">Top Regions</h2>
           <p className="mt-1 text-[12.5px] text-[var(--muted)]">By requests</p>
         </div>
-        <span className="ml-auto tracking-widest text-[var(--faint)]" aria-hidden>···</span>
+        <span className="ml-auto text-[18px] font-bold leading-none tracking-widest text-[#aeb6c2]" aria-hidden>···</span>
       </div>
       <div className="mt-3">
         {REGIONS.map(([name, pct]) => (
@@ -310,7 +310,7 @@ function TrafficChart() {
     <section className={`${panel} relative p-5`} aria-label="Traffic">
       <div className="flex items-start">
         <SectionHead title="Traffic" sub="Requests vs cache hits · last 24 hours" />
-        <div className="ml-auto flex items-center gap-4 text-[12.5px] text-[#c3cad4]">
+        <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-[#c3cad4]">
           <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[var(--orange)]" aria-hidden /> Requests</span>
           <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#3ddc84]" aria-hidden /> Cache hits</span>
         </div>
@@ -407,11 +407,11 @@ function Origins() {
       <div className="mt-3">
         {ORIGINS.map(([host, sub, pct, healthy]) => (
           <div key={host} className="py-[7px]">
-            <p className="flex items-center gap-2.5 text-[14px]">
+            <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px]">
               <span className={`h-2 w-2 rounded-full ${healthy ? "bg-[var(--emerald-bright)]" : "bg-[var(--orange)]"}`} aria-hidden />
               <span className="font-medium">{host}</span>
-              <span className="text-[12.5px] text-[var(--muted)]">{sub}</span>
-              <span className="ml-auto font-medium">{pct}% offload</span>
+              <span className="hidden text-[12.5px] text-[var(--muted)] 2xl:inline">{sub}</span>
+              <span className="ml-auto whitespace-nowrap font-medium">{pct}% offload</span>
             </p>
             <span className="mt-1.5 block h-[7px] overflow-hidden rounded-full bg-[var(--panel-3)]" aria-hidden>
               <span className="block h-full rounded-full bg-[var(--orange)]" style={{ width: `${pct}%` }} />
@@ -456,21 +456,21 @@ export default function Overview() {
   return (
     <div className="flex flex-col gap-[14px]">
       <Kpis />
-      <div className="grid h-[566px] grid-cols-[minmax(0,1fr)_452px] gap-[14px]">
+      <div className="grid grid-cols-1 gap-[14px] xl:h-[566px] xl:grid-cols-[minmax(0,1fr)_452px]">
         <RegionMap />
         <NodeHealth />
       </div>
-      <div className="grid h-[236px] grid-cols-[1.62fr_1fr_1fr] gap-[14px]">
+      <div className="grid grid-cols-1 gap-[14px] lg:grid-cols-2 xl:h-[236px] xl:grid-cols-[1.62fr_1fr_1fr]">
         <RequestsChart />
         <CachePerformance />
         <TopRegions />
       </div>
       {/* A sections below the B-exact first screen */}
-      <div className="grid grid-cols-[1.62fr_1fr] gap-[14px]">
+      <div className="grid grid-cols-1 gap-[14px] xl:grid-cols-[1.62fr_1fr]">
         <TrafficChart />
         <CacheStatus />
       </div>
-      <div className="grid grid-cols-3 gap-[14px]">
+      <div className="grid grid-cols-1 gap-[14px] lg:grid-cols-2 xl:grid-cols-3">
         <TopLocations />
         <Origins />
         <RecentEvents />
