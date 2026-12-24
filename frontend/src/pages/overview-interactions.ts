@@ -260,7 +260,8 @@ export function initOverview(): void {
 
         if (!box || !stage) return;
 
-        var zoom = 1.5;
+        var DEFAULT_ZOOM = 1.3;
+        var zoom = DEFAULT_ZOOM;
         var MIN_ZOOM = 0.8;
         var MAX_ZOOM = 2.6;
         var STEP = 0.25;
@@ -314,7 +315,7 @@ export function initOverview(): void {
 
         if (zoomResetBtn) {
           zoomResetBtn.addEventListener('click', function () {
-            zoom = 1.5;
+            zoom = DEFAULT_ZOOM;
             panX = 0;
             panY = 0;
             applyTransform();
@@ -323,7 +324,7 @@ export function initOverview(): void {
 
         stage.addEventListener('dblclick', function () {
           if (zoom > 1.6) {
-            zoom = 1.5;
+            zoom = DEFAULT_ZOOM;
             panX = 0;
             panY = 0;
           } else {
