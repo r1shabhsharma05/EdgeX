@@ -4,6 +4,13 @@
 import { attachSegmentHover, segmentHtml } from '../../lib/chart-hover';
 
 export function initSettingsProfile(): void {
+  // Topbar profile (RS) click se Settings & Profile khule
+  var profileBtn = document.getElementById('profile-btn');
+  if (profileBtn) {
+    profileBtn.addEventListener('click', function () {
+      window.location.href = '/settings/';
+    });
+  }
   // Bade number count up (plan price, bandwidth, quota, PoPs)
   var els = document.querySelectorAll('.count-up');
   var duration = 1400;

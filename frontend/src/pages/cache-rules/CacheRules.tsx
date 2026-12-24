@@ -103,7 +103,7 @@ export default function CacheRules() {
       
       <div className="p-3 flex flex-col gap-3">
         
-        <a href="#quota" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" className="rounded-lg bg-surface-container border border-outline-variant p-3 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
+        <a href="/settings/" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" className="rounded-lg bg-surface-container border border-outline-variant p-3 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
           <div className="flex items-center justify-between">
             <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">Usage this month</span>
           </div>
@@ -121,7 +121,7 @@ export default function CacheRules() {
 
         
         <div className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
+          <a href="/settings/" aria-label="Open profile and account settings" className="flex items-center gap-2.5 min-w-0 flex-1">
             <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
               <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">RS</span>
             </div>
@@ -129,7 +129,7 @@ export default function CacheRules() {
               <p data-design-text-token="label-md" className="font-label text-label-md text-on-surface truncate">Rishabh Sharma</p>
               <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant truncate">rishabh@acme.io</p>
             </div>
-          </div>
+          </a>
           <button type="button" aria-label="Account options" className="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
           </button>

@@ -341,7 +341,8 @@ export function initCacheRules(): void {
       document.querySelectorAll('aside a, aside button').forEach((el) => {
         el.addEventListener('click', (e) => {
           const href = el.getAttribute('href');
-          if (href && href.startsWith('#')) e.preventDefault();
+          if (href && !href.startsWith('#')) return;
+          if (href) e.preventDefault();
           const label = (el.textContent || el.getAttribute('aria-label') || 'Action').trim().replace(/\s+/g, ' ');
           showToast('Navigated: ' + label.slice(0, 36));
         });

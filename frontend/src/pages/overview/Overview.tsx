@@ -45,7 +45,7 @@ function Sidebar() {
 
         
         <nav aria-label="Primary navigation" className="px-3 flex flex-col gap-1">
-          <a href="/" className="flex items-center gap-2.5 px-2.5 py-2 rounded bg-nav-active text-on-nav-active border border-accent/20">
+          <a href="/" aria-current="page" className="flex items-center gap-2.5 px-2.5 py-2 rounded bg-nav-active text-on-nav-active border border-accent/20">
             <span className="material-symbols-outlined text-[17px] text-accent" style={{"fontVariationSettings": "'FILL' 1"}} aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Overview</span>
           </a>
@@ -87,7 +87,7 @@ function Sidebar() {
       
       <div className="p-3 flex flex-col gap-3">
         
-        <a href="#quota" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" className="rounded-lg bg-surface-container border border-outline-variant p-3 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
+        <a href="/settings/" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" className="rounded-lg bg-surface-container border border-outline-variant p-3 flex flex-col gap-2 hover:bg-surface-container-high transition-colors duration-state-change">
           <div className="flex items-center justify-between">
             <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">Usage this month</span>
           </div>
@@ -726,7 +726,7 @@ export default function Overview() {
             </div>
 
             <footer className="pt-2 border-t border-outline-variant text-center">
-              <a href="#nodes" className="inline-flex items-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <a href="/edge-network/" className="inline-flex items-center gap-1 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
                 <span data-design-text-token="label-md" className="font-label text-label-md">View all nodes</span>
                 <span className="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
               </a>
@@ -878,7 +878,7 @@ export default function Overview() {
             </div>
 
             <footer className="pt-2 border-t border-outline-variant text-center">
-              <a href="#cache-rules" className="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <a href="/cache-rules/" className="text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
                 <span data-design-text-token="label-md" className="font-label text-label-md">Cache rules</span>
               </a>
             </footer>

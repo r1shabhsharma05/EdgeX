@@ -33,7 +33,9 @@ laptop sizes, with the sidebar narrowed and no detail overlap or clipping.
 The first screen fills the viewport height exactly, so the sections below
 (Latency percentiles, Cache status and the rest) start below the fold and
 never peek in half-cut; scrolling brings them in whole. Sidebar and profile navigation uses clean routes (`/`, `/edge-network/`,
-`/cache-rules/`, `/settings/`); the build copies the app shell to each
+`/cache-rules/`, `/settings/`) and every screen can reach every other
+screen from its sidebar or profile, with the active item highlighted;
+the build copies the app shell to each
 route folder (and the old design `.html` alias paths) so clicks and
 direct refresh work on Amplify static hosting without an SPA rewrite.
 Cache Rules has the rule inspector, toggles, filter tabs, URL simulator,

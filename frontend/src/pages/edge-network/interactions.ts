@@ -90,7 +90,9 @@ export function initEdgeNetwork(): void {
       for (var k = 0; k < navLinks.length; k++) {
         navLinks[k].addEventListener('click', function (e) {
           var href = this.getAttribute('href') || '';
-          if (href.indexOf('EdgeXOverview') > -1 || href.indexOf('EdgeXNodeDetail') > -1) return;
+          // Real screens (Overview, Cache Rules, Settings) pe navigation
+          // hone do, sirf # wale placeholder link roko
+          if (href.charAt(0) !== '#') return;
           e.preventDefault();
           var text = (this.textContent || '').trim().replace(/\s+/g, ' ');
           showToast('Navigating to ' + (text || 'Overview'));
