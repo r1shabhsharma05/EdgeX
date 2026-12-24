@@ -81,18 +81,87 @@
       }
     }
   
-/* First screen fit: chhoti height wali screen pe map + Node Health pure
-   dikhen bina scroll, detail overlap/clip na ho. Badi screen exact design. */
-@media (max-height: 860px) and (min-width: 1024px) {
-  #global-edge-network-card { padding: 12px; gap: 8px; }
+/* First screen fit (Rishabh order): site khulte hi bina scroll KPI divs,
+   Global Edge Network, Node Health, Requests over time, Cache Performance
+   aur Top Regions sab pure dikhen. Design same, sirf size/spacing compact:
+   sidebar patla, KPI chote, map 150% zoom (interactions), panels ki height
+   viewport ke hisaab se. Detail overlap/clip nahi, spacing proper. */
+@media (min-width: 1024px) {
+  .overview-sidebar { width: 192px; }
+  .overview-sidebar > div:first-child > div:first-child { height: 48px; padding-left: 12px; padding-right: 12px; }
+  .overview-sidebar .px-3 { padding-left: 10px; padding-right: 10px; }
+  .overview-sidebar nav a { padding: 6px 8px; gap: 8px; }
+  .overview-sidebar > div:last-child { padding: 10px; gap: 10px; }
+  .overview-topbar { height: 48px; padding-left: 12px; padding-right: 12px; }
+  .overview-main { padding: 10px 12px; gap: 9px; }
+  .overview-main > section { gap: 9px; }
+  .overview-kpi-row > article { padding: 9px 12px; gap: 3px; }
+  .overview-kpi-row .text-display-lg { font-size: 23px; line-height: 26px; }
+  .overview-kpi-row .kpi-sparkline { height: 20px; }
+  .overview-kpi-row .kpi-sparkline svg { width: 100%; height: 100%; display: block; }
+  #global-edge-network-card { padding: 10px 12px; gap: 6px; }
+  #global-edge-network-card > header { gap: 8px; flex-wrap: nowrap; }
+  #global-edge-network-card > header h2 { font-size: 16px; line-height: 20px; white-space: nowrap; }
+  #global-edge-network-card > header p { font-size: 11px; line-height: 14px; white-space: nowrap; }
+  #global-edge-network-card > header > div:last-child { gap: 8px; flex-wrap: nowrap; }
+  #global-edge-network-card .map-tab-btn { padding: 3px 8px; }
+  #map-container-box { flex: none; }
   #map-container-box, #map-pan-zoom-stage, #edge-world-map {
     min-height: 0;
-    height: clamp(205px, calc(100dvh - 500px), 320px);
+    height: clamp(215px, calc(100dvh - 515px), 335px);
   }
-  article:has(#live-throughput-chart) { padding: 12px; gap: 8px; }
-  article:has(#live-throughput-chart) > div { gap: 8px; }
-  article:has(#live-throughput-chart) .pb-3 { padding-bottom: 6px; }
-  article:has(#live-throughput-chart) .gap-2 { gap: 4px; }
-  #live-throughput-chart { height: 28px; }
-  article:has(#live-throughput-chart) footer { padding-top: 4px; }
+  .overview-map-row > article:last-child { padding: 9px 12px; gap: 5px; }
+  .overview-map-row > article:last-child > header h2 { font-size: 15px; line-height: 18px; }
+  .overview-map-row > article:last-child > header p { font-size: 11px; line-height: 13px; }
+  .overview-map-row > article:last-child > div { gap: 5px; }
+  .overview-map-row > article:last-child .w-20 { width: 62px; }
+  .overview-map-row > article:last-child .w-20 span { font-size: 10px; line-height: 12px; white-space: nowrap; }
+  .overview-map-row > article:last-child .pb-3 { padding-bottom: 5px; gap: 4px; }
+  .overview-map-row > article:last-child .pb-3 > div:first-child > div:first-child > div {
+    display: flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  }
+  .overview-map-row > article:last-child .grid-cols-3 { gap: 8px; }
+  .overview-map-row > article:last-child .grid-cols-3 > div {
+    display: flex; align-items: baseline; gap: 4px; white-space: nowrap;
+  }
+  .overview-map-row > article:last-child .text-title-md { font-size: 13px; line-height: 16px; }
+  .overview-map-row > article:last-child .text-body-sm { font-size: 11px; line-height: 14px; }
+  #live-throughput-chart { height: clamp(22px, calc(100dvh - 690px), 38px); }
+  .overview-map-row > article:last-child footer { padding-top: 4px; }
+  .overview-bottom-row > article { padding: 9px 12px; gap: 5px; }
+  .overview-bottom-row > article > header h2 { font-size: 15px; line-height: 18px; }
+  .overview-bottom-row > article > header p { font-size: 11px; line-height: 13px; }
+  #req-chart-wrap { height: clamp(72px, calc(100dvh - 680px), 140px); }
+  #requests-time-svg { height: 100% !important; }
+  .overview-bottom-row > article:nth-child(2) .w-28 {
+    width: clamp(68px, calc(100dvh - 690px), 100px);
+    height: clamp(68px, calc(100dvh - 690px), 100px);
+  }
+  .overview-bottom-row > article:nth-child(2) .w-28 svg { width: 100% !important; height: 100% !important; }
+  .overview-bottom-row > article:nth-child(2) .gap-2 { gap: 4px; }
+  .overview-bottom-row > article:nth-child(2) footer { padding-top: 4px; }
+  #top-regions-list { gap: clamp(5px, calc(100dvh - 705px), 10px); }
+  #top-regions-list > div { line-height: 15px; }
+  .overview-bottom-row > article:nth-child(2) .text-body-sm { line-height: 14px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .overview-sidebar { width: 172px; }
+  .overview-kpi-row > article { padding: 8px 10px; }
+  .overview-kpi-row .text-display-lg { font-size: 20px; line-height: 23px; }
+  .overview-kpi-row .kpi-sparkline { height: 16px; }
+  #global-edge-network-card > header p { display: none; }
+  .overview-map-row > article:last-child .pb-3 > div:first-child > div:first-child > div { display: block; }
+  .overview-map-row > article:last-child .grid-cols-3 { gap: 5px; }
+  .overview-map-row > article:last-child .grid-cols-3 > div { display: block; }
+  .overview-map-row > article:last-child .w-20 { width: 54px; }
+  .overview-bottom-row > article { padding: 8px 10px; }
+  .overview-bottom-row > article:nth-child(2) .text-body-sm { font-size: 11px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .overview-map-row > article:last-child { gap: 4px; }
+  .overview-map-row > article:last-child > div { gap: 4px; }
+  .overview-map-row > article:last-child .pb-3 { padding-bottom: 3px; gap: 2px; }
+  .overview-map-row > article:last-child .text-title-md { line-height: 14px; }
+  .overview-map-row > article:last-child .text-body-sm { line-height: 12px; }
+  #live-throughput-chart { height: 18px; }
 }

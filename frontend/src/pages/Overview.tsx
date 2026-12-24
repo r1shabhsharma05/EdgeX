@@ -8,7 +8,7 @@ import { useUiStore } from '../store/ui';
 
 function Sidebar() {
   return (
-<aside className="w-[228px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<aside className="overview-sidebar w-[228px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div>
         
         <div className="h-14 px-gutter-lg flex items-center justify-between border-b border-outline-variant">
@@ -156,7 +156,7 @@ export default function Overview() {
     
     <div className="flex-1 min-w-0 flex flex-col">
       
-      <header className="h-14 px-gutter-lg bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-4">
+      <header className="overview-topbar h-14 px-gutter-lg bg-surface-container-low border-b border-outline-variant flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
             <span data-design-text-token="title-sm" className="font-title text-title-sm text-on-surface">Overview</span>
@@ -289,10 +289,10 @@ export default function Overview() {
       </header>
 
       
-      <main className="p-gutter-lg flex flex-col gap-gutter-md">
+      <main className="overview-main p-gutter-lg flex flex-col gap-gutter-md">
 
         
-        <section aria-label="Key telemetry metrics" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <section aria-label="Key telemetry metrics" className="overview-kpi-row grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
 
           
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="relative overflow-hidden min-w-0 box-border rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-2">
@@ -389,7 +389,7 @@ export default function Overview() {
         </section>
 
         
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <section className="overview-map-row grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
 
           
           <div id="map-fullscreen-backdrop" className="hidden fixed inset-0 z-40 bg-surface/85 backdrop-blur-sm"></div>
@@ -546,7 +546,7 @@ export default function Overview() {
 
               
               <div className="absolute top-3 right-3 z-10 flex items-center gap-1">
-                <span id="map-zoom-badge" data-design-text-token="mono-sm" className="font-mono text-mono-sm px-2 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant tabular-nums">100%</span>
+                <span id="map-zoom-badge" data-design-text-token="mono-sm" className="font-mono text-mono-sm px-2 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant tabular-nums">150%</span>
                 <button id="map-zoom-in" type="button" aria-label="Zoom in map" title="Zoom in" className="w-7 h-7 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest flex items-center justify-center transition-colors duration-state-change">
                   <span className="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
                 </button>
@@ -734,7 +734,7 @@ export default function Overview() {
         </section>
 
         
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <section className="overview-bottom-row grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
 
           
           <article className="relative overflow-hidden min-w-0 box-border lg:col-span-5 rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-3">

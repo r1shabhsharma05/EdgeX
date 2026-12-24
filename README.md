@@ -24,11 +24,12 @@ TanStack Query (mock service data + throughput polling) + Zustand (shared
 UI state in `frontend/src/store/ui.ts`) + Recharts (Live Throughput
 chart) + Lucide (search icon) + React Hook Form + Zod (global search
 form validation). Every library is wired where it fits, none is dead.
-Design, spacing, sizes, fonts and colours are unchanged. One adjustment:
-on shorter screens (height 860px or less) the Global Edge Network map and
-Node Health panel compact so both are fully visible on the first screen
-without scrolling, with no overlap or clipping; taller screens keep the
-exact design size. Sidebar navigation between the two screens uses the
+Design, fonts and colours are unchanged; sizes are compacted so the whole
+Overview fits the first screen without scrolling on laptop heights: the
+Requests, Cache HIT, Nodes and P95 Latency KPI cards, Global Edge Network
+(map zoomed to 150% by default), Node Health, Requests over time, Cache
+Performance and Top Regions are all fully visible at 1366x700 and larger
+laptop sizes, with the sidebar narrowed and no detail overlap or clipping. Sidebar navigation between the two screens uses the
 link paths already present in the supplied designs. Data shown is
 mock/demo data behind a service layer (`frontend/src/services/`, mock
 labelled in `mock.ts`); the Java control plane will serve the same shapes
@@ -36,8 +37,8 @@ from `/api/v1` later. Backend (Java 21 edge engine, Spring Boot control
 plane) comes in later units.
 
 Screenshots: `docs/unit1-overview.png`, `docs/edge-network.png`, and
-`docs/first-screen-1366x700.png` (map + Node Health fully visible on the
-first screen at laptop height).
+`docs/first-screen-1366x700.png` (all Overview sections fully visible on
+the first screen at laptop height, map at 150% zoom).
 
 Live on AWS Amplify (app root `frontend`, build `npm run build`, output
 `dist`); pushes to `main` redeploy automatically.
