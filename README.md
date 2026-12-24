@@ -17,33 +17,54 @@ global CDN.
 ## Current state
 
 The Overview and Edge Network screens are the exact supplied designs,
-shipped unchanged as static pages (`frontend/index.html` and
-`frontend/edgex-node-detail/EdgeXNodeDetail.html`). The previous React
-frontend was removed. Sidebar navigation between the two screens uses the
-link paths already present in the supplied designs. Data shown on the screen is mock/demo data. Backend (Java 21 edge
-engine, Spring Boot control plane) comes in later units.
+converted to the original frontend stack: React + Vite + TypeScript +
+Tailwind (design tokens in `frontend/tailwind.config.js`) + shadcn/ui
+(`frontend/src/components/ui/`, `components.json`) + React Router +
+TanStack Query (mock service data + throughput polling) + Zustand (shared
+UI state in `frontend/src/store/ui.ts`) + Recharts (Live Throughput
+chart) + Lucide (search icon) + React Hook Form + Zod (global search
+form validation). Every library is wired where it fits, none is dead.
+Design, spacing, sizes, fonts and colours are unchanged. One adjustment:
+on shorter screens (height 860px or less) the Global Edge Network map and
+Node Health panel compact so both are fully visible on the first screen
+without scrolling, with no overlap or clipping; taller screens keep the
+exact design size. Sidebar navigation between the two screens uses the
+link paths already present in the supplied designs. Data shown is
+mock/demo data behind a service layer (`frontend/src/services/`, mock
+labelled in `mock.ts`); the Java control plane will serve the same shapes
+from `/api/v1` later. Backend (Java 21 edge engine, Spring Boot control
+plane) comes in later units.
 
-Screenshots: `docs/unit1-overview.png` and `docs/edge-network.png`.
+Screenshots: `docs/unit1-overview.png`, `docs/edge-network.png`, and
+`docs/first-screen-1366x700.png` (map + Node Health fully visible on the
+first screen at laptop height).
 
 Live on AWS Amplify (app root `frontend`, build `npm run build`, output
-`dist`); pushes to `main` redeploy automatically. The build copies both
-screens byte for byte, so the deployed screens are exactly the supplied
-designs with no changes.
+`dist`); pushes to `main` redeploy automatically.
 
 ## Setup
 
 ```bash
 cd frontend
-npm run build    # copies both screens to dist unchanged
+npm install
+npm run dev      # local dev server
+npm run build    # typecheck + Vite build to dist
 ```
 
 ## Folder structure
 
 ```
 frontend/
-  index.html    Exact supplied Overview screen (static, self contained)
-  edgex-node-detail/EdgeXNodeDetail.html
-                Exact supplied Edge Network screen
+  index.html          Vite shell (fonts + root)
+  src/main.tsx        Router: Overview + Edge Network (+ design .html aliases)
+  src/pages/          Overview.tsx, EdgeNetwork.tsx (exact supplied designs)
+                      *-interactions.ts (design behaviour, converted)
+  src/services/       api.ts service layer, mock.ts labelled mock data
+  src/store/          Zustand UI state
+  src/components/     LiveThroughputChart (Recharts), SearchForm (RHF + Zod),
+                      ui/ shadcn/ui Button + Input
+  src/vendor/         d3-geo + topojson + Natural Earth data from the design
+  tailwind.config.js  Design tokens from the supplied screens
 docs/
   INTERVIEW-NOTES.md — decisions, call flow, Q&A per unit
   unit1-overview.png — Overview screenshot
@@ -65,7 +86,7 @@ reported as measured — never invented.
 
 ## Security
 
-No secrets in the frontend. Everything in the static page is shipped to
+No secrets in the frontend. Everything in the frontend bundle is shipped to
 the browser and is public by design, so API keys and tokens never go in
 frontend code or env vars — they live only on the backend (control plane /
 edge server) when it lands. `.env` files are gitignored and never

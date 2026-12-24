@@ -1,0 +1,17 @@
+// Mock data only. The supplied design screens show demo values; the Java
+// control plane will serve the same shapes from /api/v1 later.
+export const mockOverview = {
+  source: 'mock' as const,
+  requests: '1.24M',
+  cacheHitRatio: '94.2%',
+  nodes: '2/3',
+  p95Latency: '38ms',
+};
+
+export const mockEdgeNetwork = {
+  source: 'mock' as const,
+  node: 'us-east-1',
+  region: 'Virginia',
+};
+
+export const mockThroughputPoints = [12.1,12.8,12.4,13.0,13.5,13.2,14.1,14.6,14.2,15.0,15.4,14.9,15.8,16.2,16.9,16.4,17.3,17.8,18.9,18.1,17.6,18.0,18.2,18.4];
