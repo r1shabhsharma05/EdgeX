@@ -16,23 +16,25 @@ global CDN.
 
 ## Current state
 
-The Overview screen is the exact supplied design, shipped unchanged as a
-single static page (`frontend/index.html`). The previous React frontend was
-removed. Data shown on the screen is mock/demo data. Backend (Java 21 edge
+The Overview and Edge Network screens are the exact supplied designs,
+shipped unchanged as static pages (`frontend/index.html` and
+`frontend/edgex-node-detail/EdgeXNodeDetail.html`). The previous React
+frontend was removed. Sidebar navigation between the two screens uses the
+link paths already present in the supplied designs. Data shown on the screen is mock/demo data. Backend (Java 21 edge
 engine, Spring Boot control plane) comes in later units.
 
-Screenshot: `docs/unit1-overview.png`.
+Screenshots: `docs/unit1-overview.png` and `docs/edge-network.png`.
 
 Live on AWS Amplify (app root `frontend`, build `npm run build`, output
-`dist`); pushes to `main` redeploy automatically. The build copies
-`index.html` to `dist/index.html` byte for byte, so the deployed screen is
-exactly the supplied design with no changes.
+`dist`); pushes to `main` redeploy automatically. The build copies both
+screens byte for byte, so the deployed screens are exactly the supplied
+designs with no changes.
 
 ## Setup
 
 ```bash
 cd frontend
-npm run build    # copies index.html to dist/index.html unchanged
+npm run build    # copies both screens to dist unchanged
 ```
 
 ## Folder structure
@@ -40,14 +42,17 @@ npm run build    # copies index.html to dist/index.html unchanged
 ```
 frontend/
   index.html    Exact supplied Overview screen (static, self contained)
+  edgex-node-detail/EdgeXNodeDetail.html
+                Exact supplied Edge Network screen
 docs/
   INTERVIEW-NOTES.md — decisions, call flow, Q&A per unit
   unit1-overview.png — Overview screenshot
+  edge-network.png — Edge Network screenshot
 ```
 
 ## Roadmap
 
-1. Frontend dashboard (Overview done)
+1. Frontend dashboard (Overview and Edge Network done)
 2. Single-node CDN engine (Java 21): origin → edge → disk cache HIT/MISS/TTL
 3. Advanced cache: LRU/LFU, invalidation, request coalescing
 4. Control plane APIs (Spring Boot) + PostgreSQL
