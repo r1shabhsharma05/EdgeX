@@ -832,14 +832,14 @@ export default function Overview() {
                 <svg viewBox="0 0 100 100" width="112" height="112" style={{"width": "112px", "height": "112px", "display": "block"}} className="w-full h-full -rotate-90" aria-label="Cache performance donut chart">
                   <circle cx="50" cy="50" r="38" fill="none" stroke="#1A1E27" strokeWidth="11" />
                   
-                  <circle id="cache-donut-reval" cx="50" cy="50" r="38" fill="none" stroke="#4B5563" strokeWidth="11" strokeDasharray="4.06 238.76" strokeDashoffset="-234.70" />
+                  <circle id="cache-donut-reval" cx="50" cy="50" r="38" fill="none" stroke="#4B5563" strokeWidth="11" strokeDasharray="0 238.76" strokeDashoffset="-234.70" style={{"opacity": 0}} />
                   
-                  <circle id="cache-donut-miss" cx="50" cy="50" r="38" fill="none" stroke="#6B7280" strokeWidth="11" strokeDasharray="9.79 238.76" strokeDashoffset="-224.91" />
+                  <circle id="cache-donut-miss" cx="50" cy="50" r="38" fill="none" stroke="#6B7280" strokeWidth="11" strokeDasharray="0 238.76" strokeDashoffset="-224.91" style={{"opacity": 0}} />
                   
-                  <circle id="cache-donut-hit" cx="50" cy="50" r="38" fill="none" stroke="#E87A3E" strokeWidth="11" strokeLinecap="round" strokeDasharray="224.91 238.76" strokeDashoffset="0" />
+                  <circle id="cache-donut-hit" cx="50" cy="50" r="38" fill="none" stroke="#E87A3E" strokeWidth="11" strokeLinecap="round" strokeDasharray="0 238.76" strokeDashoffset="0" style={{"opacity": 0}} />
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span id="cache-center-pct" data-design-text-token="title-md" className="font-title text-title-md text-on-surface tabular-nums">94.2%</span>
+                  <span id="cache-center-pct" data-design-text-token="title-md" className="font-title text-title-md text-on-surface tabular-nums">0.0%</span>
                   <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">HIT</span>
                 </div>
               </div>
@@ -851,21 +851,21 @@ export default function Overview() {
                     <span className="w-2 h-2 rounded-full bg-accent shrink-0"></span>
                     <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface">HIT</span>
                   </span>
-                  <span id="cache-legend-hit" data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">94.2%</span>
+                  <span id="cache-legend-hit" data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">0.0%</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 min-w-0">
                     <span className="w-2 h-2 rounded-full bg-on-surface-variant shrink-0"></span>
                     <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">MISS</span>
                   </span>
-                  <span id="cache-legend-miss" data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.1%</span>
+                  <span id="cache-legend-miss" data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant tabular-nums">0.0%</span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 min-w-0">
                     <span className="w-2 h-2 rounded-full bg-outline shrink-0"></span>
                     <span data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">REVALIDATED</span>
                   </span>
-                  <span id="cache-legend-reval" data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant tabular-nums">1.7%</span>
+                  <span id="cache-legend-reval" data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant tabular-nums">0.0%</span>
                 </div>
 
                 <div className="pt-2 mt-1 border-t border-outline-variant grid grid-cols-2 gap-x-3 gap-y-1">
@@ -900,7 +900,7 @@ export default function Overview() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface w-20 shrink-0">India</span>
                 <div className="flex-1 min-w-0 h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div className="h-full rounded-full bg-accent" style={{"width": "78%"}}></div>
+                  <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                 </div>
                 <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">38.9%</span>
               </div>
@@ -908,7 +908,7 @@ export default function Overview() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface w-20 shrink-0">USA</span>
                 <div className="flex-1 min-w-0 h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div className="h-full rounded-full bg-accent" style={{"width": "71%"}}></div>
+                  <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                 </div>
                 <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">35.6%</span>
               </div>
@@ -916,7 +916,7 @@ export default function Overview() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface w-20 shrink-0">Europe</span>
                 <div className="flex-1 min-w-0 h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div className="h-full rounded-full bg-accent" style={{"width": "36.4%"}}></div>
+                  <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                 </div>
                 <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">18.2%</span>
               </div>
@@ -924,7 +924,7 @@ export default function Overview() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface w-20 shrink-0">Singapore</span>
                 <div className="flex-1 min-w-0 h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div className="h-full rounded-full bg-accent" style={{"width": "8.2%"}}></div>
+                  <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                 </div>
                 <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">4.1%</span>
               </div>
@@ -932,7 +932,7 @@ export default function Overview() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface w-20 shrink-0">Others</span>
                 <div className="flex-1 min-w-0 h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                  <div className="h-full rounded-full bg-accent" style={{"width": "6.4%"}}></div>
+                  <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                 </div>
                 <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">3.2%</span>
               </div>
@@ -1043,23 +1043,23 @@ export default function Overview() {
                 <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">Response state distribution · 1.24M responses</p>
               </div>
               <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" className="inline-flex items-center px-2 py-0.5 rounded bg-success text-on-success shrink-0">
-                <span data-design-text-token="label-sm" className="font-label text-label-sm">94.2% Hit Ratio</span>
+                <span data-design-text-token="label-sm" className="font-label text-label-sm">0.0% Hit Ratio</span>
               </span>
             </header>
 
             
             <div className="flex flex-col gap-2 min-w-0">
               <div className="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden flex gap-0.5">
-                <div className="h-full bg-accent" style={{"width": "89%"}} title="HIT: 89.0%"></div>
-                <div className="h-full bg-success-solid" style={{"width": "5.2%"}} title="STALE: 5.2%"></div>
-                <div className="h-full bg-on-surface-variant" style={{"width": "4.1%"}} title="MISS: 4.1%"></div>
-                <div className="h-full bg-outline" style={{"width": "1.7%"}} title="BYPASSED: 1.7%"></div>
+                <div className="h-full bg-accent" style={{"width": "0%"}} title="HIT: 89.0%"></div>
+                <div className="h-full bg-success-solid" style={{"width": "0%"}} title="STALE: 5.2%"></div>
+                <div className="h-full bg-on-surface-variant" style={{"width": "0%"}} title="MISS: 4.1%"></div>
+                <div className="h-full bg-outline" style={{"width": "0%"}} title="BYPASSED: 1.7%"></div>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 text-on-surface-variant">
-                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">HIT 1.10M</span>
-                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm tabular-nums">STALE 64K</span>
-                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm tabular-nums">MISS 51K</span>
-                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm tabular-nums">BYPASS 21K</span>
+                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">HIT 0.00M</span>
+                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm tabular-nums">STALE 0K</span>
+                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm tabular-nums">MISS 0K</span>
+                <span data-design-text-token="mono-sm" className="font-mono text-mono-sm tabular-nums">BYPASS 0K</span>
               </div>
             </div>
 
@@ -1075,41 +1075,41 @@ export default function Overview() {
                 <text x="30" y="127" textAnchor="end" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">0%</text>
 
                 
-                <rect x="46" y="34" width="22" height="90" rx="2" fill="#E87A3E" fillOpacity="0.88" />
-                <rect x="46" y="26" width="22" height="6" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="46" y="124" width="22" height="0" data-target-h="90" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.88" />
+                <rect x="46" y="32" width="22" height="0" data-target-h="6" data-base-y="32" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="86" y="32" width="22" height="92" rx="2" fill="#E87A3E" fillOpacity="0.88" />
-                <rect x="86" y="25" width="22" height="5" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="86" y="124" width="22" height="0" data-target-h="92" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.88" />
+                <rect x="86" y="30" width="22" height="0" data-target-h="5" data-base-y="30" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="126" y="36" width="22" height="88" rx="2" fill="#E87A3E" fillOpacity="0.88" />
-                <rect x="126" y="27" width="22" height="7" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="126" y="124" width="22" height="0" data-target-h="88" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.88" />
+                <rect x="126" y="34" width="22" height="0" data-target-h="7" data-base-y="34" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="166" y="30" width="22" height="94" rx="2" fill="#E87A3E" fillOpacity="0.90" />
-                <rect x="166" y="24" width="22" height="4" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="166" y="124" width="22" height="0" data-target-h="94" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.90" />
+                <rect x="166" y="28" width="22" height="0" data-target-h="4" data-base-y="28" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="206" y="28" width="22" height="96" rx="2" fill="#E87A3E" fillOpacity="0.92" />
-                <rect x="206" y="22" width="22" height="4" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="206" y="124" width="22" height="0" data-target-h="96" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.92" />
+                <rect x="206" y="26" width="22" height="0" data-target-h="4" data-base-y="26" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="246" y="31" width="22" height="93" rx="2" fill="#E87A3E" fillOpacity="0.90" />
-                <rect x="246" y="24" width="22" height="5" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="246" y="124" width="22" height="0" data-target-h="93" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.90" />
+                <rect x="246" y="29" width="22" height="0" data-target-h="5" data-base-y="29" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="286" y="35" width="22" height="89" rx="2" fill="#E87A3E" fillOpacity="0.88" />
-                <rect x="286" y="26" width="22" height="7" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="286" y="124" width="22" height="0" data-target-h="89" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.88" />
+                <rect x="286" y="33" width="22" height="0" data-target-h="7" data-base-y="33" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="326" y="30" width="22" height="94" rx="2" fill="#E87A3E" fillOpacity="0.90" />
-                <rect x="326" y="24" width="22" height="4" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="326" y="124" width="22" height="0" data-target-h="94" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.90" />
+                <rect x="326" y="28" width="22" height="0" data-target-h="4" data-base-y="28" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="366" y="27" width="22" height="97" rx="2" fill="#E87A3E" fillOpacity="0.94" />
-                <rect x="366" y="22" width="22" height="3" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="366" y="124" width="22" height="0" data-target-h="97" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.94" />
+                <rect x="366" y="25" width="22" height="0" data-target-h="3" data-base-y="25" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="406" y="29" width="22" height="95" rx="2" fill="#E87A3E" fillOpacity="0.92" />
-                <rect x="406" y="23" width="22" height="4" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="406" y="124" width="22" height="0" data-target-h="95" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.92" />
+                <rect x="406" y="27" width="22" height="0" data-target-h="4" data-base-y="27" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="446" y="28" width="22" height="96" rx="2" fill="#E87A3E" fillOpacity="0.94" />
-                <rect x="446" y="22" width="22" height="4" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="446" y="124" width="22" height="0" data-target-h="96" data-base-y="124" rx="2" fill="#E87A3E" fillOpacity="0.94" />
+                <rect x="446" y="26" width="22" height="0" data-target-h="4" data-base-y="26" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
-                <rect x="486" y="26" width="22" height="98" rx="2" fill="#E87A3E" />
-                <rect x="486" y="21" width="22" height="3" rx="1" fill="#6B7280" fillOpacity="0.7" />
+                <rect x="486" y="124" width="22" height="0" data-target-h="98" data-base-y="124" rx="2" fill="#E87A3E" />
+                <rect x="486" y="24" width="22" height="0" data-target-h="3" data-base-y="24" rx="1" fill="#6B7280" fillOpacity="0.7" />
 
                 <text x="46" y="142" textAnchor="start" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">00:00</text>
                 <text x="166" y="142" textAnchor="middle" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">06:00</text>
@@ -1142,7 +1142,7 @@ export default function Overview() {
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">
                   <div className="w-20 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div className="h-full rounded-full bg-accent" style={{"width": "82%"}}></div>
+                    <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                   </div>
                   <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-10 text-right">12ms</span>
                 </div>
@@ -1155,7 +1155,7 @@ export default function Overview() {
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">
                   <div className="w-20 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div className="h-full rounded-full bg-accent" style={{"width": "74%"}}></div>
+                    <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                   </div>
                   <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-warning tabular-nums w-10 text-right">88ms</span>
                 </div>
@@ -1168,7 +1168,7 @@ export default function Overview() {
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">
                   <div className="w-20 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div className="h-full rounded-full bg-accent" style={{"width": "58%"}}></div>
+                    <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                   </div>
                   <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-10 text-right">41ms</span>
                 </div>
@@ -1181,7 +1181,7 @@ export default function Overview() {
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">
                   <div className="w-20 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div className="h-full rounded-full bg-accent" style={{"width": "34%"}}></div>
+                    <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                   </div>
                   <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-10 text-right">24ms</span>
                 </div>
@@ -1194,7 +1194,7 @@ export default function Overview() {
                 </div>
                 <div className="flex items-center gap-2.5 shrink-0">
                   <div className="w-20 h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-                    <div className="h-full rounded-full bg-accent" style={{"width": "26%"}}></div>
+                    <div className="h-full rounded-full bg-accent" style={{"width": "0%"}}></div>
                   </div>
                   <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums w-10 text-right">31ms</span>
                 </div>

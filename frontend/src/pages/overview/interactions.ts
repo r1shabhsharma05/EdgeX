@@ -452,18 +452,137 @@ export function initOverview(): void {
         requestAnimationFrame(step);
       }
 
-      // 3. Animate Cache Donut ring
+      // 3. Fill animations: 0 se destination tak smooth (donut, bars)
+      var fillRuns = {};
+      function animateFill(key, duration, delay, onUpdate) {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var run = (fillRuns[key] || 0) + 1;
+        fillRuns[key] = run;
+        if (reduced) { onUpdate(1); return; }
+        onUpdate(0);
+        var start = performance.now() + delay;
+        function step(now) {
+          if (fillRuns[key] !== run) return;
+          var progress = Math.min(Math.max((now - start) / duration, 0), 1);
+          var eased = 1 - Math.pow(1 - progress, 5);
+          onUpdate(progress >= 1 ? 1 : eased);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // Cache Performance donut: circle 0 se destination tak, segments
+      // order me bharein (HIT fir MISS fir REVALIDATED), center count up
+      var cacheDonutTarget = { hit: 94.2, miss: 4.1, reval: 1.7 };
+      function applyCacheDonut(progress) {
+        var circumference = 238.76;
+        var hitLen = cacheDonutTarget.hit / 100 * circumference;
+        var missLen = cacheDonutTarget.miss / 100 * circumference;
+        var revalLen = cacheDonutTarget.reval / 100 * circumference;
+        var filled = progress * circumference;
+        var segments = [
+          ['cache-donut-hit', hitLen, 0, 'cache-legend-hit', cacheDonutTarget.hit],
+          ['cache-donut-miss', missLen, hitLen, 'cache-legend-miss', cacheDonutTarget.miss],
+          ['cache-donut-reval', revalLen, hitLen + missLen, 'cache-legend-reval', cacheDonutTarget.reval]
+        ];
+        for (var i = 0; i < segments.length; i++) {
+          var seg = segments[i];
+          var shown = Math.min(Math.max(filled - seg[2], 0), seg[1]);
+          var el = document.getElementById(seg[0]);
+          if (el) {
+            el.setAttribute('stroke-dasharray', shown.toFixed(2) + ' ' + circumference);
+            el.setAttribute('stroke-dashoffset', (-seg[2]).toFixed(2));
+            el.style.opacity = shown < 0.5 ? '0' : '1';
+          }
+          var legend = document.getElementById(seg[3]);
+          if (legend) legend.textContent = (seg[1] ? seg[4] * shown / seg[1] : seg[4]).toFixed(1) + '%';
+          if (i === 0) {
+            var center = document.getElementById('cache-center-pct');
+            if (center) center.textContent = (seg[1] ? seg[4] * shown / seg[1] : seg[4]).toFixed(1) + '%';
+          }
+        }
+      }
       function animateDonut() {
-        var donut = document.getElementById('cache-donut-hit');
-        if (donut) {
-          var circumference = 238.76;
-          var targetPct = 0.89;
-          donut.style.strokeDashoffset = String(circumference);
-          requestAnimationFrame(function () {
-            requestAnimationFrame(function () {
-              donut.style.strokeDashoffset = String(circumference * (1 - targetPct));
+        animateFill('cache-donut', 1500, 0, applyCacheDonut);
+      }
+
+      // Top Regions bars: 0 se destination width, percent count up
+      function animateTopRegions() {
+        var bars = document.querySelectorAll('#top-regions-list .region-bar');
+        for (var i = 0; i < bars.length; i++) {
+          (function (bar, index) {
+            var targetW = parseFloat(bar.getAttribute('data-bar-w') || '0');
+            var targetPct = parseFloat(bar.getAttribute('data-pct') || '0');
+            var row = bar.closest('div.flex');
+            var label = row ? row.querySelector('.region-pct') : null;
+            animateFill('region-' + index, 1200, index * 110, function (progress) {
+              bar.style.width = (targetW * progress).toFixed(1) + '%';
+              if (label) label.textContent = (targetPct * progress).toFixed(1) + '%';
             });
-          });
+          })(bars[i], i);
+        }
+      }
+
+      // Cache Status: stacked bar order me fill, legend count up,
+      // neeche wale column bars 0 height se destination tak
+      function animateCacheStatus() {
+        var names = ['HIT', 'STALE', 'MISS', 'BYPASSED'];
+        var segments = [];
+        var total = 0;
+        for (var i = 0; i < names.length; i++) {
+          var segEl = document.querySelector('div[title^="' + names[i] + ':"]');
+          if (!segEl) continue;
+          var pct = parseFloat((segEl.getAttribute('title') || '').split(':')[1]) || 0;
+          segments.push({ el: segEl, pct: pct, start: total });
+          total += pct;
+        }
+        var legendTargets = [
+          ['HIT', 1.10, 2, 'M'], ['STALE', 64, 0, 'K'],
+          ['MISS', 51, 0, 'K'], ['BYPASS', 21, 0, 'K']
+        ];
+        var spans = document.querySelectorAll('span');
+        var legends = legendTargets.map(function (target) {
+          for (var j = 0; j < spans.length; j++) {
+            if (spans[j].textContent.indexOf(target[0] + ' ') === 0 && spans[j].className.indexOf('tabular-nums') !== -1) return spans[j];
+          }
+          return null;
+        });
+        var badge = null;
+        for (var b = 0; b < spans.length; b++) {
+          if (spans[b].textContent.indexOf('Hit Ratio') !== -1) { badge = spans[b]; break; }
+        }
+        animateFill('cache-status-bar', 1500, 0, function (progress) {
+          var filled = progress * total;
+          for (var k = 0; k < segments.length; k++) {
+            var seg = segments[k];
+            var shown = Math.min(Math.max(filled - seg.start, 0), seg.pct);
+            seg.el.style.width = shown.toFixed(2) + '%';
+            var legend = legends[k];
+            if (legend) {
+              var t = legendTargets[k];
+              legend.textContent = t[0] + ' ' + (t[1] * (seg.pct ? shown / seg.pct : 1)).toFixed(t[2]) + t[3];
+            }
+          }
+          if (badge) badge.textContent = (94.2 * progress).toFixed(1) + '% Hit Ratio';
+        });
+        var svg = document.querySelector('svg[aria-label="Cache status breakdown chart"]');
+        if (svg) {
+          var rects = svg.querySelectorAll('rect');
+          for (var r = 0; r < rects.length; r++) {
+            (function (rect, index) {
+              if (!rect.getAttribute('data-target-h')) {
+                rect.setAttribute('data-target-h', rect.getAttribute('height') || '0');
+                rect.setAttribute('data-base-y', String(parseFloat(rect.getAttribute('y') || '0') + parseFloat(rect.getAttribute('height') || '0')));
+              }
+              var targetH = parseFloat(rect.getAttribute('data-target-h') || '0');
+              var baseY = parseFloat(rect.getAttribute('data-base-y') || '0');
+              animateFill('cache-status-col-' + index, 1100, Math.floor(index / 2) * 60, function (progress) {
+                var h = targetH * progress;
+                rect.setAttribute('height', h.toFixed(2));
+                rect.setAttribute('y', (baseY - h).toFixed(2));
+              });
+            })(rects[r], r);
+          }
         }
       }
 
@@ -556,6 +675,8 @@ export function initOverview(): void {
         refreshBtn.addEventListener('click', function () {
           animateNumbers();
           animateDonut();
+          animateTopRegions();
+          animateCacheStatus();
           var animated = document.querySelectorAll('.chart-line-draw, .chart-area-fade, .bar-fill-animate');
           for (var i = 0; i < animated.length; i++) {
             var node = animated[i];
@@ -950,53 +1071,26 @@ export function initOverview(): void {
           bypassedLabel: 'Bypassed 12K'
         };
 
-        function renderCachePerformance(data) {
+        function renderCachePerformance(data, animate) {
           var hit = Number(data.hitPct) || 0;
           var miss = Number(data.missPct) || 0;
           var reval = Number(data.revalPct) || 0;
           var total = hit + miss + reval || 100;
-          var hitNorm = (hit / total) * 100;
-          var missNorm = (miss / total) * 100;
-          var revalNorm = (reval / total) * 100;
-
-          var hitLen = (hitNorm / 100) * CIRCUMFERENCE;
-          var missLen = (missNorm / 100) * CIRCUMFERENCE;
-          var revalLen = (revalNorm / 100) * CIRCUMFERENCE;
-
-          var hitEl = document.getElementById('cache-donut-hit');
-          var missEl = document.getElementById('cache-donut-miss');
-          var revalEl = document.getElementById('cache-donut-reval');
-
-          if (hitEl) {
-            hitEl.setAttribute('stroke-dasharray', hitLen.toFixed(2) + ' ' + CIRCUMFERENCE);
-            hitEl.setAttribute('stroke-dashoffset', '0');
-          }
-          if (missEl) {
-            missEl.setAttribute('stroke-dasharray', missLen.toFixed(2) + ' ' + CIRCUMFERENCE);
-            missEl.setAttribute('stroke-dashoffset', (-hitLen).toFixed(2));
-          }
-          if (revalEl) {
-            revalEl.setAttribute('stroke-dasharray', revalLen.toFixed(2) + ' ' + CIRCUMFERENCE);
-            revalEl.setAttribute('stroke-dashoffset', (-(hitLen + missLen)).toFixed(2));
-          }
-
-          var centerEl = document.getElementById('cache-center-pct');
-          var legHit = document.getElementById('cache-legend-hit');
-          var legMiss = document.getElementById('cache-legend-miss');
-          var legReval = document.getElementById('cache-legend-reval');
+          cacheDonutTarget = {
+            hit: (hit / total) * 100,
+            miss: (miss / total) * 100,
+            reval: (reval / total) * 100
+          };
           var statHits = document.getElementById('cache-stat-hits');
           var statMisses = document.getElementById('cache-stat-misses');
           var statReval = document.getElementById('cache-stat-reval');
           var statBypassed = document.getElementById('cache-stat-bypassed');
-
-          if (centerEl) centerEl.textContent = hitNorm.toFixed(1) + '%';
-          if (legHit) legHit.textContent = hitNorm.toFixed(1) + '%';
-          if (legMiss) legMiss.textContent = missNorm.toFixed(1) + '%';
-          if (legReval) legReval.textContent = revalNorm.toFixed(1) + '%';
           if (statHits && data.hitsLabel) statHits.textContent = data.hitsLabel;
           if (statMisses && data.missesLabel) statMisses.textContent = data.missesLabel;
           if (statReval && data.revalLabel) statReval.textContent = data.revalLabel;
           if (statBypassed && data.bypassedLabel) statBypassed.textContent = data.bypassedLabel;
+          if (animate === false) applyCacheDonut(1);
+          else animateDonut();
         }
 
         var defaultRegions = [
@@ -1027,12 +1121,13 @@ export function initOverview(): void {
               '<div class="flex items-center gap-2.5 min-w-0">' +
                 '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface w-20 shrink-0">' + r.name + '</span>' +
                 '<div class="flex-1 min-w-0 h-2 rounded-full bg-surface-container-highest overflow-hidden">' +
-                  '<div class="h-full rounded-full bg-accent" style="width: ' + barW.toFixed(1) + '%;"></div>' +
+                  '<div class="region-bar h-full rounded-full bg-accent" data-bar-w="' + barW.toFixed(1) + '" data-pct="' + Number(r.pct).toFixed(1) + '" style="width: 0%;"></div>' +
                 '</div>' +
-                '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">' + Number(r.pct).toFixed(1) + '%</span>' +
+                '<span data-design-text-token="mono-sm" class="region-pct font-mono text-mono-sm text-on-surface tabular-nums w-12 text-right shrink-0">0.0%</span>' +
               '</div>';
           }
           list.innerHTML = html;
+          animateTopRegions();
         }
 
         renderCachePerformance(defaultCacheData);
@@ -1046,7 +1141,7 @@ export function initOverview(): void {
             setInterval(function () {
               fetch(endpointUrl)
                 .then(function (res) { return res.ok ? res.json() : null; })
-                .then(function (payload) { if (payload) renderCachePerformance(payload); })
+                .then(function (payload) { if (payload) renderCachePerformance(payload, false); })
                 .catch(function () {});
             }, ms);
           }
@@ -1517,5 +1612,6 @@ export function initOverview(): void {
       initKpiSparklines();
       initChartHovers();
       animateNumbers();
+      animateCacheStatus();
     
 }

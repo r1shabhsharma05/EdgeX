@@ -41,7 +41,10 @@ quick purge, and create/edit drawer from the supplied design, with KPI
 count-up and bar hover detail. On load or refresh the
 page animates in smoothly: sidebar and topbar first, then each section one
 by one (fade and slide), headings reveal, chart lines draw (including Requests over time and
-Latency percentiles, like Live Throughput), and the big KPI
+Latency percentiles, like Live Throughput), the Cache Performance
+donut fills around the circle from 0 to its destination with its
+segments in order, the Top Regions bars and the Cache Status stacked
+and column bars fill from 0 to their destinations, and the big KPI
 numbers count up to their final values. Hovering any chart shows a dark
 detail tooltip that follows the mouse: Requests over time (crosshair),
 Live Throughput, Cache Performance donut segments, KPI sparklines, latency
