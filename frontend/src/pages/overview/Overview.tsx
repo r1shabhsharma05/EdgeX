@@ -45,39 +45,39 @@ function Sidebar() {
 
         
         <nav aria-label="Primary navigation" className="px-3 flex flex-col gap-1">
-          <a href="../edgex-overview/EdgeXOverview.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded bg-nav-active text-on-nav-active border border-accent/20">
+          <a href="/" className="flex items-center gap-2.5 px-2.5 py-2 rounded bg-nav-active text-on-nav-active border border-accent/20">
             <span className="material-symbols-outlined text-[17px] text-accent" style={{"fontVariationSettings": "'FILL' 1"}} aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Overview</span>
           </a>
-          <a href="../edgex-node-detail/EdgeXNodeDetail.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edge-network/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">public</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Edge Network</span>
           </a>
-          <a href="../edgex-cache-rules/EdgeXCacheRules.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/cache-rules/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">bolt</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Cache Rules</span>
           </a>
-          <a href="../edgex-origins/EdgeXOrigins.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-origins/EdgeXOrigins.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">dns</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Origins</span>
           </a>
-          <a href="../edgex-ssl-tls/EdgeXSslTls.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-ssl-tls/EdgeXSslTls.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">verified_user</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">SSL / TLS</span>
           </a>
-          <a href="../edgex-analytics/EdgeXAnalytics.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-analytics/EdgeXAnalytics.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">bar_chart</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Analytics</span>
           </a>
-          <a href="../edgex-log-explorer/EdgeXLogExplorer.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-log-explorer/EdgeXLogExplorer.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">terminal</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Log Explorer</span>
           </a>
-          <a href="../edgex-waf-security/EdgeXWafSecurity.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-waf-security/EdgeXWafSecurity.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">shield</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">WAF &amp; Security</span>
           </a>
-          <a href="../edgex-account-settings/EdgeXAccountSettings.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/settings/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">settings</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Settings</span>
           </a>
@@ -104,7 +104,7 @@ function Sidebar() {
         </a>
 
         
-        <a href="../edgex-account-settings/EdgeXAccountSettings.html" aria-label="Open profile and account settings" className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
+        <a href="/settings/" aria-label="Open profile and account settings" className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
               <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">RS</span>
@@ -799,11 +799,11 @@ export default function Overview() {
 
                 
                 <path id="req-green-area" className="chart-area-fade" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75 L452 122 L38 122 Z" fill="url(#req-time-green-area)" />
-                <path id="req-green-line" pathLength="100" className="chart-line-draw" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75" fill="none" stroke="#22C55E" strokeWidth="1.5" strokeOpacity="0.85" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                <path id="req-green-line" pathLength="100" className="chart-line-draw" d="M38 104 L76 101 L114 98 L152 93 L190 88 L228 83 L266 86 L304 82 L342 78 L380 76 L418 79 L452 75" fill="none" stroke="#22C55E" strokeWidth="1.5" strokeOpacity="0.85" strokeLinecap="round" />
 
                 
                 <path id="req-orange-area" className="chart-area-fade" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91 L452 122 L38 122 Z" fill="url(#req-time-area)" />
-                <path id="req-orange-line" pathLength="100" className="chart-line-draw" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91" fill="none" stroke="#E87A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path id="req-orange-line" pathLength="100" className="chart-line-draw" d="M38 108 L64 106 L92 103 L120 99 L148 92 L174 72 L198 52 L222 36 L246 44 L272 62 L300 78 L330 89 L364 94 L398 90 L426 93 L452 91" fill="none" stroke="#E87A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
 
                 
                 <line id="req-crosshair" x1="222" y1="26" x2="222" y2="122" stroke="#E87A3E" strokeWidth="1.1" strokeDasharray="3 3" strokeOpacity="0.8" />
@@ -1016,14 +1016,14 @@ export default function Overview() {
 
                 
                 <path className="chart-area-fade" d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37 L512 124 L36 124 Z" fill="url(#lat-p99-grad)" />
-                <path pathLength="100" className="lat-p99-draw" d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37" fill="none" stroke="#F97316" strokeWidth="1.6" strokeDasharray="4 3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                <path pathLength="100" className="lat-p99-draw" d="M36 42 L95 45 L154 38 L213 31 L272 24 L331 35 L390 40 L449 33 L512 37" fill="none" stroke="#F97316" strokeWidth="1.6" strokeDasharray="4 3" strokeLinecap="round" />
 
                 
                 <path className="chart-area-fade" d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73 L512 124 L36 124 Z" fill="url(#lat-p95-grad)" />
-                <path pathLength="100" className="chart-line-draw" d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73" fill="none" stroke="#E87A3E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path pathLength="100" className="chart-line-draw" d="M36 74 L95 72 L154 68 L213 60 L272 56 L331 64 L390 69 L449 71 L512 73" fill="none" stroke="#E87A3E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
                 
-                <path pathLength="100" className="chart-line-draw" d="M36 105 L95 104 L154 102 L213 100 L272 99 L331 103 L390 104 L449 102 L512 103" fill="none" stroke="#22C55E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path pathLength="100" className="chart-line-draw" d="M36 105 L95 104 L154 102 L213 100 L272 99 L331 103 L390 104 L449 102 L512 103" fill="none" stroke="#22C55E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
 
                 
                 <text x="36" y="142" textAnchor="start" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">00:00</text>

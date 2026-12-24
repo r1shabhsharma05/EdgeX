@@ -22,3 +22,10 @@ export const mockSettingsProfile = {
   initials: 'RS',
   email: 'rishabh@acme.io',
 };
+
+export const mockCacheRules = {
+  source: 'mock' as const,
+  activeRules: 7,
+  hitRatio: '94.2%',
+  originOffload: '91.8%',
+};

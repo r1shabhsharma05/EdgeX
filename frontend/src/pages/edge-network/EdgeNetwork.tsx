@@ -43,39 +43,39 @@ function Sidebar() {
 
         
         <nav aria-label="Primary navigation" className="px-3 flex flex-col gap-1">
-          <a href="../edgex-overview/EdgeXOverview.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">grid_view</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Overview</span>
           </a>
-          <a href="../edgex-node-detail/EdgeXNodeDetail.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded bg-nav-active text-on-nav-active border border-accent/20">
+          <a href="/edge-network/" className="flex items-center gap-2.5 px-2.5 py-2 rounded bg-nav-active text-on-nav-active border border-accent/20">
             <span className="material-symbols-outlined text-[17px] text-accent" style={{"fontVariationSettings": "'FILL' 1"}} aria-hidden="true">public</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Edge Network</span>
           </a>
-          <a href="../edgex-cache-rules/EdgeXCacheRules.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/cache-rules/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">bolt</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Cache Rules</span>
           </a>
-          <a href="../edgex-origins/EdgeXOrigins.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-origins/EdgeXOrigins.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">dns</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Origins</span>
           </a>
-          <a href="../edgex-ssl-tls/EdgeXSslTls.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-ssl-tls/EdgeXSslTls.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">verified_user</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">SSL / TLS</span>
           </a>
-          <a href="../edgex-analytics/EdgeXAnalytics.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-analytics/EdgeXAnalytics.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">bar_chart</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Analytics</span>
           </a>
-          <a href="../edgex-log-explorer/EdgeXLogExplorer.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-log-explorer/EdgeXLogExplorer.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">terminal</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Log Explorer</span>
           </a>
-          <a href="../edgex-waf-security/EdgeXWafSecurity.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/edgex-waf-security/EdgeXWafSecurity.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">shield</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">WAF &amp; Security</span>
           </a>
-          <a href="../edgex-account-settings/EdgeXAccountSettings.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/settings/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">settings</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Settings</span>
           </a>
@@ -100,7 +100,7 @@ function Sidebar() {
           </div>
         </a>
 
-        <a href="../edgex-account-settings/EdgeXAccountSettings.html" aria-label="Open profile and account settings" className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
+        <a href="/settings/" aria-label="Open profile and account settings" className="pt-2 border-t border-outline-variant flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center shrink-0">
               <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface">RS</span>

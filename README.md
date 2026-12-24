@@ -16,7 +16,7 @@ global CDN.
 
 ## Current state
 
-The Overview, Edge Network, and Settings & Profile screens are the exact supplied designs,
+The Overview, Edge Network, Settings & Profile, and Cache Rules screens are the exact supplied designs,
 converted to the original frontend stack: React + Vite + TypeScript +
 Tailwind (design tokens in `frontend/tailwind.config.js`) + shadcn/ui
 (`frontend/src/components/ui/`, `components.json`) + React Router +
@@ -32,8 +32,13 @@ Performance and Top Regions are all fully visible at 1366x700 and larger
 laptop sizes, with the sidebar narrowed and no detail overlap or clipping.
 The first screen fills the viewport height exactly, so the sections below
 (Latency percentiles, Cache status and the rest) start below the fold and
-never peek in half-cut; scrolling brings them in whole. Sidebar navigation between the two screens uses the
-link paths already present in the supplied designs. On load or refresh the
+never peek in half-cut; scrolling brings them in whole. Sidebar and profile navigation uses clean routes (`/`, `/edge-network/`,
+`/cache-rules/`, `/settings/`); the build copies the app shell to each
+route folder (and the old design `.html` alias paths) so clicks and
+direct refresh work on Amplify static hosting without an SPA rewrite.
+Cache Rules has the rule inspector, toggles, filter tabs, URL simulator,
+quick purge, and create/edit drawer from the supplied design, with KPI
+count-up and bar hover detail. On load or refresh the
 page animates in smoothly: sidebar and topbar first, then each section one
 by one (fade and slide), headings reveal, chart lines draw (including Requests over time and
 Latency percentiles, like Live Throughput), and the big KPI
@@ -51,7 +56,7 @@ labelled in `mock.ts`); the Java control plane will serve the same shapes
 from `/api/v1` later. Backend (Java 21 edge engine, Spring Boot control
 plane) comes in later units.
 
-Screenshots: `docs/unit1-overview.png`, `docs/edge-network.png`, `docs/settings-profile.png`, and
+Screenshots: `docs/unit1-overview.png`, `docs/edge-network.png`, `docs/settings-profile.png`, `docs/cache-rules.png`, and
 `docs/first-screen-1366x700.png` (all Overview sections fully visible on
 the first screen at laptop height, map at 115% zoom).
 
@@ -80,6 +85,7 @@ frontend/
       overview/              Overview screen + uski interactions
       edge-network/          Edge Network screen + interactions
       settings-profile/      Settings & Profile screen + interactions
+      cache-rules/           Cache Rules screen + interactions
     components/              Dobara use hone wale hisse
       ui/                    shadcn/ui Button + Input
       LiveThroughputChart    Recharts live chart
@@ -99,6 +105,7 @@ docs/
   unit1-overview.png — Overview screenshot
   edge-network.png — Edge Network screenshot
   settings-profile.png — Settings & Profile screenshot
+  cache-rules.png — Cache Rules screenshot
 ```
 
 Simple shabdon me: screen ka code `pages/` me, dobara use wala hissa
@@ -108,7 +115,7 @@ ke andar Java API judegi, screen ka code same rahega.
 
 ## Roadmap
 
-1. Frontend dashboard (Overview, Edge Network, Settings & Profile done)
+1. Frontend dashboard (Overview, Edge Network, Settings & Profile, Cache Rules done)
 2. Single-node CDN engine (Java 21): origin → edge → disk cache HIT/MISS/TTL
 3. Advanced cache: LRU/LFU, invalidation, request coalescing
 4. Control plane APIs (Spring Boot) + PostgreSQL

@@ -1197,7 +1197,7 @@ export function initOverview(): void {
         var profileBtn = document.getElementById('profile-btn');
         if (profileBtn) {
           profileBtn.addEventListener('click', function () {
-            window.location.href = '../edgex-account-settings/EdgeXAccountSettings.html';
+            window.location.href = '/settings/';
           });
         }
 

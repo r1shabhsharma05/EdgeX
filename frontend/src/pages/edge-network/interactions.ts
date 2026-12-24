@@ -2,6 +2,13 @@
 // Interaction behaviour converted from the supplied design, unchanged.
 import { attachChartHover } from '../../lib/chart-hover';
 export function initEdgeNetwork(): void {
+      // Topbar profile (RS) click se Settings & Profile khule
+      var profileBtn = document.getElementById('profile-btn');
+      if (profileBtn) {
+        profileBtn.addEventListener('click', function () {
+          window.location.href = '/settings/';
+        });
+      }
 
       // CPU + Latency chart hover detail (values path ke y se, axis 0-100%)
       var nodeSvg = document.querySelector('svg[aria-label="CPU and Latency telemetry chart"]');
