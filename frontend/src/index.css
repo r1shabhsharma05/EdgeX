@@ -395,3 +395,94 @@
   #top-regions-list { gap: 3px; }
   #top-regions-list > div { line-height: 13px; }
 }
+
+/* Dropdown/popover panels hamesha cards ke upar (Rishabh fix 26 Dec):
+   load animation header aur main sections dono pe stacking context banata
+   hai, aur main DOM me baad me hai isliye uske cards topbar panels ke upar
+   paint ho jate the. Header aur sidebar ko apna upar wala layer do, taaki
+   Production, Last 24 hours, notification, help, zone aur sidebar zone
+   panels sab cards ke upar dikhen. Modal/toast z-50 isse upar rehte hain. */
+#root > div:first-child > aside,
+#root > div:first-child > div > header {
+  position: relative;
+  z-index: 40;
+}
+
+/* Search palette/modal khula ho to background scroll lock, scroll sirf
+   panel ke andar. Lenis prevent bhi modal pe laga hai (smooth-scroll.ts),
+   isliye wheel panel ke results ko scroll karta hai, page ko nahi. */
+body:has(#cmdk-modal:not(.hidden):not([hidden])),
+body:has(#deploy-modal:not(.hidden):not([hidden])),
+body:has(#rule-drawer:not(.hidden)),
+body:has(#origin-drawer:not(.hidden)) {
+  overflow: hidden;
+}
+#cmdk-results {
+  overscroll-behavior: contain;
+}
+
+/* Mobile responsive (Rishabh order 26 Dec): desktop design exact same,
+   1024 se neeche sidebar drawer ban jata hai hamburger se khulta hai,
+   topbar wrap hota hai search poori width leta hai, panels screen ke
+   andar rehte hain, tables apne andar scroll hoti hain, horizontal
+   overflow kabhi nahi. */
+#mobile-nav-btn { display: none; }
+#mobile-nav-backdrop { display: none; }
+@media (max-width: 1023px) {
+  html, body { overflow-x: hidden; }
+  #root > div:first-child { min-height: 0 !important; }
+  #root > div:first-child > aside {
+    display: flex !important;
+    position: fixed; left: 0; top: 0; bottom: 0;
+    width: min(280px, 86vw) !important;
+    min-height: 0 !important; height: 100dvh;
+    overflow-y: auto; z-index: 70;
+    transform: translateX(-105%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: none;
+  }
+  body.mobile-nav-open #root > div:first-child > aside { transform: none; }
+  #mobile-nav-backdrop {
+    position: fixed; inset: 0; z-index: 65;
+    background: rgba(5, 6, 8, 0.72); backdrop-filter: blur(2px);
+  }
+  body.mobile-nav-open #mobile-nav-backdrop { display: block; }
+  body.mobile-nav-open { overflow: hidden; }
+  #mobile-nav-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; flex: none; border-radius: 8px;
+    background: #13161C; border: 1px solid #1F242E; color: #F3F4F6;
+  }
+  #root > div:first-child > div > header {
+    height: auto !important; min-height: 52px;
+    flex-wrap: wrap; padding: 8px 12px !important; row-gap: 8px;
+  }
+  #root > div:first-child > div > header > div { min-width: 0; }
+  #root > div:first-child > div > header > div:has(> #global-search-trigger) {
+    order: 3; flex: 1 1 100%; max-width: none;
+  }
+  #root main { padding: 12px !important; }
+  #root main section, #root main article, #root main div { min-width: 0; }
+  #root main .flex { flex-wrap: wrap; }
+  #root main table {
+    display: block; max-width: 100%; overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #root main thead, #root main tbody { display: table; width: max-content; min-width: 100%; }
+  #zone-dropdown-menu, #env-dropdown-menu, #global-time-menu,
+  #notifications-popover, #help-popover {
+    max-width: calc(100vw - 24px);
+  }
+  #notifications-popover { right: -64px; }
+  #cmdk-modal, #deploy-modal { padding-top: 16px !important; }
+  #cmdk-results { max-height: 55dvh; }
+  .overview-first-screen { display: flex; flex-direction: column; gap: 14px; }
+  #map-container-box { min-height: 260px !important; }
+  #root main h1 { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 480px) {
+  #env-dropdown-btn, #global-time-btn { padding-left: 8px; padding-right: 8px; }
+  #global-time-label { display: none; }
+  #deploy-btn { padding-left: 8px; padding-right: 8px; }
+  #root main .text-display-lg { font-size: 24px; line-height: 30px; }
+}

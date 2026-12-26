@@ -101,6 +101,7 @@ export function initEdgeNetwork(): void {
       var sideBtns = document.querySelectorAll('aside button');
       for (var s = 0; s < sideBtns.length; s++) {
         sideBtns[s].addEventListener('click', function () {
+          if (this.id === 'sidebar-zone-btn' || this.classList.contains('sidebar-zone-option')) return;
           var label = this.getAttribute('aria-label') || (this.textContent || '').trim().replace(/\s+/g, ' ');
           showToast(label ? label + ' selected' : 'Workspace menu toggled');
         });

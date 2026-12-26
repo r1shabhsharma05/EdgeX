@@ -30,17 +30,22 @@ function Sidebar() {
         </div>
 
         
-        <div className="px-3 py-3">
-          <button type="button" className="w-full flex items-center justify-between px-2.5 py-2 rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+        <div className="px-3 py-3 relative">
+          <button id="sidebar-zone-btn" type="button" aria-expanded="false" aria-haspopup="menu" className="w-full flex items-center justify-between px-2.5 py-2 rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
             <span className="flex items-center gap-gutter-sm min-w-0">
               <span className="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">language</span>
-              <span data-design-text-token="label-md" className="font-label text-label-md text-on-surface truncate">acme-platform</span>
+              <span id="sidebar-zone-label" data-design-text-token="label-md" className="font-label text-label-md text-on-surface truncate">acme-platform</span>
             </span>
             <span className="flex items-center gap-1.5 shrink-0">
               <span className="w-2 h-2 rounded-full bg-success-solid"></span>
               <span className="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">keyboard_arrow_down</span>
             </span>
           </button>
+          <div id="sidebar-zone-menu" className="hidden absolute left-3 right-3 top-full -mt-1 rounded-md bg-surface-container-high border border-outline-variant py-1 z-40">
+            <button type="button" data-sidebar-zone="acme-platform" className="sidebar-zone-option w-full text-left px-3 py-1.5 font-body text-body-sm text-on-surface bg-nav-active">acme-platform</button>
+            <button type="button" data-sidebar-zone="api.acme.io" className="sidebar-zone-option w-full text-left px-3 py-1.5 font-body text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest">api.acme.io</button>
+            <button type="button" data-sidebar-zone="cdn.acme.io" className="sidebar-zone-option w-full text-left px-3 py-1.5 font-body text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest">cdn.acme.io</button>
+          </div>
         </div>
 
         
@@ -57,23 +62,23 @@ function Sidebar() {
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">bolt</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Cache Rules</span>
           </a>
-          <a href="/edgex-origins/EdgeXOrigins.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/origins/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">dns</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Origins</span>
           </a>
-          <a href="/edgex-ssl-tls/EdgeXSslTls.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/ssl-tls/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">verified_user</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">SSL / TLS</span>
           </a>
-          <a href="/edgex-analytics/EdgeXAnalytics.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/analytics/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">bar_chart</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Analytics</span>
           </a>
-          <a href="/edgex-log-explorer/EdgeXLogExplorer.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/log-explorer/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">terminal</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">Log Explorer</span>
           </a>
-          <a href="/edgex-waf-security/EdgeXWafSecurity.html" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <a href="/waf/" className="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
             <span className="material-symbols-outlined text-[17px]" aria-hidden="true">shield</span>
             <span data-design-text-token="label-lg" className="font-label text-label-lg">WAF &amp; Security</span>
           </a>

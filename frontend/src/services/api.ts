@@ -1,4 +1,4 @@
-import { mockEdgeNetwork, mockOverview, mockSettingsProfile, mockCacheRules } from './mock';
+import { mockEdgeNetwork, mockOverview, mockSettingsProfile, mockCacheRules, mockOrigins, mockSslTls, mockLogExplorer, mockAnalytics, mockWaf } from './mock';
 
 // Service layer: pages call these functions, never mock data directly.
 // Backend unit me sirf andar fetch('/api/v1/...') lagega, UI same rahegi.
@@ -16,6 +16,26 @@ export async function getSettingsProfile() {
 
 export async function getCacheRules() {
   return mockCacheRules;
+}
+
+export async function getOrigins() {
+  return mockOrigins;
+}
+
+export async function getSslTls() {
+  return mockSslTls;
+}
+
+export async function getLogExplorer() {
+  return mockLogExplorer;
+}
+
+export async function getAnalytics() {
+  return mockAnalytics;
+}
+
+export async function getWaf() {
+  return mockWaf;
 }
 
 let lastThroughput = 18.4;

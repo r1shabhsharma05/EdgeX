@@ -16,7 +16,7 @@ global CDN.
 
 ## Current state
 
-The Overview, Edge Network, Settings & Profile, and Cache Rules screens are the exact supplied designs,
+The Overview, Edge Network, Cache Rules, Origins, SSL / TLS, Analytics, Log Explorer, WAF & Security, and Settings & Profile screens (all nine) are the exact supplied designs,
 converted to the original frontend stack: React + Vite + TypeScript +
 Tailwind (design tokens in `frontend/tailwind.config.js`) + shadcn/ui
 (`frontend/src/components/ui/`, `components.json`) + React Router +
@@ -33,14 +33,28 @@ laptop sizes, with the sidebar narrowed and no detail overlap or clipping.
 The first screen fills the viewport height exactly, so the sections below
 (Latency percentiles, Cache status and the rest) start below the fold and
 never peek in half-cut; scrolling brings them in whole. Sidebar and profile navigation uses clean routes (`/`, `/edge-network/`,
-`/cache-rules/`, `/settings/`) and every screen can reach every other
+`/cache-rules/`, `/origins/`, `/ssl-tls/`, `/analytics/`, `/log-explorer/`,
+`/waf/`, `/settings/`) and every screen can reach every other
 screen from its sidebar or profile, with the active item highlighted;
 the build copies the app shell to each
 route folder (and the old design `.html` alias paths) so clicks and
 direct refresh work on Amplify static hosting without an SPA rewrite.
 Cache Rules has the rule inspector, toggles, filter tabs, URL simulator,
 quick purge, and create/edit drawer from the supplied design, with KPI
-count-up and bar hover detail. On load or refresh the
+count-up and bar hover detail. Origins has the pool table, inspector,
+health probe and add origin drawer. SSL / TLS has encryption mode,
+certificate table and issue/upload flows. Analytics has traffic and
+latency charts with count-up KPIs. Log Explorer has the live event
+table with filters. WAF has the rule simulator, toggles and managed
+rulesets. Every screen shares the same topbar: zone, environment and
+time dropdowns, notifications and help panels always paint above the
+cards, the sidebar zone selector switches acme-platform / api.acme.io /
+cdn.acme.io on every screen, and the Cmd+K search palette scrolls
+inside its own panel while the background stays locked. The whole
+dashboard is mobile responsive: below 1024px the sidebar becomes a
+hamburger drawer, the topbar wraps with full width search, panels stay
+inside the viewport, and tables scroll within their cards with no
+horizontal page overflow; the desktop design is unchanged. On load or refresh the
 page animates in smoothly: sidebar and topbar first, then each section one
 by one (fade and slide), headings reveal, chart lines draw (including Requests over time and
 Latency percentiles, like Live Throughput), the Cache Performance
@@ -91,6 +105,11 @@ frontend/
       edge-network/          Edge Network screen + interactions
       settings-profile/      Settings & Profile screen + interactions
       cache-rules/           Cache Rules screen + interactions
+      origins/               Origins screen + interactions
+      ssl-tls/               SSL / TLS screen + interactions
+      analytics/             Analytics screen + interactions
+      log-explorer/          Log Explorer screen + interactions
+      waf/                   WAF & Security screen + interactions
     components/              Dobara use hone wale hisse
       ui/                    shadcn/ui Button + Input
       LiveThroughputChart    Recharts live chart
@@ -120,7 +139,7 @@ ke andar Java API judegi, screen ka code same rahega.
 
 ## Roadmap
 
-1. Frontend dashboard (Overview, Edge Network, Settings & Profile, Cache Rules done)
+1. Frontend dashboard (all nine screens done: Overview, Edge Network, Cache Rules, Origins, SSL / TLS, Analytics, Log Explorer, WAF & Security, Settings & Profile)
 2. Single-node CDN engine (Java 21): origin → edge → disk cache HIT/MISS/TTL
 3. Advanced cache: LRU/LFU, invalidation, request coalescing
 4. Control plane APIs (Spring Boot) + PostgreSQL

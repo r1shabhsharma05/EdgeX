@@ -29,3 +29,33 @@ export const mockCacheRules = {
   hitRatio: '94.2%',
   originOffload: '91.8%',
 };
+
+export const mockOrigins = {
+  source: 'mock' as const,
+  configuredOrigins: 4,
+  avgTtfb: '84ms',
+};
+
+export const mockSslTls = {
+  source: 'mock' as const,
+  activeCertificates: 6,
+  tls13Share: '98.4%',
+};
+
+export const mockLogExplorer = {
+  source: 'mock' as const,
+  eventsIndexed: '1.24M',
+  successRate: '97.8%',
+};
+
+export const mockAnalytics = {
+  source: 'mock' as const,
+  totalRequests: '1.24M',
+  cacheEfficiency: '94.2%',
+};
+
+export const mockWaf = {
+  source: 'mock' as const,
+  mitigatedThreats: '42.8K',
+  blockedBotTraffic: '18.4%',
+};

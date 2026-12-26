@@ -342,6 +342,7 @@ export function initCacheRules(): void {
         el.addEventListener('click', (e) => {
           const href = el.getAttribute('href');
           if (href && !href.startsWith('#')) return;
+          if (el.id === 'sidebar-zone-btn' || el.classList.contains('sidebar-zone-option')) return;
           if (href) e.preventDefault();
           const label = (el.textContent || el.getAttribute('aria-label') || 'Action').trim().replace(/\s+/g, ' ');
           showToast('Navigated: ' + label.slice(0, 36));

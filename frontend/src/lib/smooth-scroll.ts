@@ -11,6 +11,7 @@ export function initSmoothScroll(): void {
     lerp: 0.09,
     smoothWheel: true,
     respectReducedMotion: true,
-    prevent: (node) => node.closest('#map-container-box') !== null,
+    prevent: (node) =>
+      node.closest('#map-container-box, #cmdk-modal, #deploy-modal, #rule-drawer, #origin-drawer') !== null,
   });
 }
