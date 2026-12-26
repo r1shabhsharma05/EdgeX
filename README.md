@@ -39,7 +39,7 @@ screen from its sidebar or profile, with the active item highlighted;
 the build copies the app shell to each
 route folder (and the old design `.html` alias paths) so clicks and
 direct refresh work on Amplify static hosting without an SPA rewrite.
-Cache Rules has the rule inspector, toggles, filter tabs, URL simulator,
+Edge Network has a node selector with six mock nodes (Mumbai, Delhi, Singapore, Frankfurt, London, Virginia) served by the mock service layer; selecting a node updates the title, health, latency, requests, CPU, cache, chart and events, Overview node health rows open the same node via `/edge-network/?node=<id>`, and the selector is keyboard accessible and mobile responsive. Cache Rules has the rule inspector, toggles, filter tabs, URL simulator,
 quick purge, and create/edit drawer from the supplied design, with KPI
 count-up and bar hover detail. Origins has the pool table, inspector,
 health probe and add origin drawer. SSL / TLS has encryption mode,

@@ -602,7 +602,7 @@ export default function Overview() {
 
             <div className="flex flex-col gap-3">
               
-              <div className="pb-3 border-b border-outline-variant flex flex-col gap-2">
+              <div data-node-link="mumbai" className="pb-3 border-b border-outline-variant flex flex-col gap-2 cursor-pointer">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-success-solid"></span>
@@ -637,7 +637,7 @@ export default function Overview() {
               </div>
 
               
-              <div className="pb-3 border-b border-outline-variant flex flex-col gap-2">
+              <div data-node-link="frankfurt" className="pb-3 border-b border-outline-variant flex flex-col gap-2 cursor-pointer">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-success-solid"></span>
@@ -672,7 +672,7 @@ export default function Overview() {
               </div>
 
               
-              <div className="pb-3 border-b border-outline-variant flex flex-col gap-2">
+              <div data-node-link="virginia" className="pb-3 border-b border-outline-variant flex flex-col gap-2 cursor-pointer">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-warning-solid"></span>

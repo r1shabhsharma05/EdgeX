@@ -93,6 +93,22 @@ function initLiveRegions() {
     .forEach((el) => { el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); });
 }
 
+function initNodeLinks() {
+  document.querySelectorAll('[data-node-link]').forEach((node) => {
+    const el = node as HTMLElement;
+    if (el.dataset.nodeReady) return;
+    el.dataset.nodeReady = '1';
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'link');
+    el.setAttribute('aria-label', `Open ${el.dataset.nodeLink} node detail`);
+    const go = () => { window.location.href = `/edge-network/?node=${el.dataset.nodeLink}`; };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  });
+}
+
 function initToggle() {
   if (document.getElementById('theme-toggle-btn')) return true;
   const header = document.querySelector('#root > div:first-child > div > header');
@@ -142,13 +158,13 @@ export function initHig() {
     }
   }, true);
 
-  const ready = () => { initToggle(); initCharts(); initLiveRegions(); };
+  const ready = () => { initToggle(); initCharts(); initLiveRegions(); initNodeLinks(); };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(ready, 300));
   } else {
     setTimeout(ready, 300);
   }
   // Route change pe nayi screen ke chart/toggle bhi ready hon
-  new MutationObserver(() => { initToggle(); initCharts(); initLiveRegions(); })
+  new MutationObserver(() => { initToggle(); initCharts(); initLiveRegions(); initNodeLinks(); })
     .observe(document.getElementById('root') || document.body, { childList: true, subtree: false });
 }

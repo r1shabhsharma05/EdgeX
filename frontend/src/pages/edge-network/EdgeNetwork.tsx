@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { initEdgeNetwork } from './interactions';
 import { useQuery } from '@tanstack/react-query';
-import { getEdgeNetwork } from '../../services/api';
+import { getEdgeNetwork, getEdgeNodes } from '../../services/api';
 import { useUiStore } from '../../store/ui';
 
 function Sidebar() {
@@ -133,14 +133,31 @@ export default function EdgeNetwork() {
   const started = useRef(false);
   const setScreen = useUiStore((state) => state.setScreen);
   const { data } = useQuery({ queryKey: ['edge-network'], queryFn: getEdgeNetwork });
+  const { data: nodes } = useQuery({ queryKey: ['edge-nodes'], queryFn: getEdgeNodes });
+  const initial = new URLSearchParams(window.location.search).get('node') || 'virginia';
+  const [selectedId, setSelectedId] = useState(initial);
+  const node = (nodes || []).find((n) => n.id === selectedId) || (nodes || [])[5] || {
+    id: 'virginia', city: 'Virginia', region: 'us-east-1', health: 'Degraded · High CPU',
+    p95: 88, p95Delta: '+24ms', requestsK: 442, trafficShare: '35.6% of global edge traffic',
+    cpu: 78, cpuLabel: 'High Load', uptime: '99.92%', workers: '12 edge workers · anycast v4/v6',
+    pop: 'iad-04', vip: '198.51.100.14', origin: 'origin-us-01.acme.io', cacheHit: '91.4% (local SSD)',
+    cpuSeries: [52,55,58,62,66,70,74,76,78,79,78], latSeries: [48,52,55,60,64,68,72,76,80,84,88],
+    events: [['CPU threshold (75%) exceeded','4m ago'],['Auto-scaled +4 edge workers','11m ago'],['BGP anycast route converged','1h ago']],
+  };
+  const toPath = (series: number[], max: number) =>
+    series.map((v, i) => `${i === 0 ? 'M' : 'L'}${36 + i * 51.4} ${164 - (v / max) * 140}`).join(' ');
+  const cpuPath = toPath(node.cpuSeries, 100);
+  const cpuArea = cpuPath + ' L550 164 L36 164 Z';
+  const latPath = toPath(node.latSeries, 100);
+  const cpuEndY = 164 - (node.cpuSeries[node.cpuSeries.length - 1] / 100) * 140;
   useEffect(() => {
-    document.title = 'EdgeX — Node Detail (us-east-1)';
+    document.title = `EdgeX — Node Detail (${node.region})`;
     document.body.className = 'bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary';
     setScreen('edge-network');
     if (!data || started.current) return;
     started.current = true;
     initEdgeNetwork();
-  }, [data, setScreen]);
+  }, [data, setScreen, node.region]);
   return (
     <>
     <div className="min-h-[1024px] w-full flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -159,9 +176,9 @@ export default function EdgeNetwork() {
           <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">/</span>
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-2.5 h-2.5 rounded-full bg-warning-solid shrink-0"></span>
-            <h1 data-design-text-token="title-md" className="font-title text-title-md text-on-surface truncate">Virginia · us-east-1</h1>
+            <h1 data-design-text-token="title-md" className="font-title text-title-md text-on-surface truncate">{node.city + ' · ' + node.region}</h1>
             <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" className="inline-flex items-center px-2 py-0.5 rounded bg-warning text-on-warning shrink-0">
-              <span data-design-text-token="label-sm" className="font-label text-label-sm">Degraded · High CPU</span>
+              <span data-design-text-token="label-sm" className="font-label text-label-sm">{node.health}</span>
             </span>
           </div>
         </div>
@@ -182,15 +199,35 @@ export default function EdgeNetwork() {
       <main className="p-gutter-lg flex flex-col gap-gutter-md">
 
         
+        <section aria-label="Edge node selector" className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-title text-title-md text-on-surface">Edge Nodes</h2>
+            <span className="font-body text-body-sm text-on-surface-variant">{(nodes || []).length} nodes · mock data</span>
+          </div>
+          <div role="listbox" aria-label="Select edge node" className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2">
+            {(nodes || []).map((n) => (
+              <button key={n.id} type="button" role="option" aria-selected={n.id === node.id}
+                onClick={() => { setSelectedId(n.id); window.history.replaceState(null, '', `/edge-network/?node=${n.id}`); }}
+                className={`min-h-[44px] text-left px-3 py-2 rounded border transition-colors duration-state-change ${n.id === node.id ? 'bg-nav-active border-accent/50 text-on-surface' : 'bg-surface-container-high border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest'}`}>
+                <span className="flex items-center gap-1.5 font-label text-label-md">
+                  <span className={`w-2 h-2 rounded-full shrink-0 ${n.health.startsWith('Degraded') ? 'bg-warning-solid' : 'bg-success-solid'}`}></span>
+                  {n.city}
+                </span>
+                <span className="block font-body text-body-sm">{n.region} · {n.p95}ms</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
         <section aria-label="Node key telemetry" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span data-design-text-token="title-sm" className="font-title text-title-sm text-on-surface-variant">P95 Latency</span>
               <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" className="inline-flex items-center px-2 py-0.5 rounded bg-warning text-on-warning tabular-nums">
-                <span data-design-text-token="label-sm" className="font-label text-label-sm">+24ms</span>
+                <span data-design-text-token="label-sm" className="font-label text-label-sm">{node.p95Delta}</span>
               </span>
             </div>
-            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums count-up" data-target="88" data-decimals="0" data-suffix="ms">0ms</p>
+            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums count-up" data-target={node.p95} data-decimals="0" data-suffix="ms">{node.p95 + ("ms")}</p>
             <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant mt-auto">Target SLA &lt; 65ms · TTFB</p>
           </article>
 
@@ -201,20 +238,20 @@ export default function EdgeNetwork() {
                 <span data-design-text-token="label-sm" className="font-label text-label-sm">+18.2%</span>
               </span>
             </div>
-            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums count-up" data-target="442" data-decimals="0" data-suffix="K">0K</p>
-            <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant mt-auto">35.6% of global edge traffic</p>
+            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums count-up" data-target={node.requestsK} data-decimals="0" data-suffix="K">{node.requestsK + ("K")}</p>
+            <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant mt-auto">{node.trafficShare}</p>
           </article>
 
           <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <span data-design-text-token="title-sm" className="font-title text-title-sm text-on-surface-variant">CPU Utilization</span>
               <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" className="inline-flex items-center px-2 py-0.5 rounded bg-warning text-on-warning tabular-nums">
-                <span data-design-text-token="label-sm" className="font-label text-label-sm">High Load</span>
+                <span data-design-text-token="label-sm" className="font-label text-label-sm">{node.cpuLabel}</span>
               </span>
             </div>
-            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums count-up" data-target="78" data-decimals="0" data-suffix="%">0%</p>
+            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums count-up" data-target={node.cpu} data-decimals="0" data-suffix="%">{node.cpu + ("%")}</p>
             <div className="mt-auto w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
-              <div className="h-full w-[78%] rounded-full bg-accent bar-fill-animate"></div>
+              <div className="h-full rounded-full bg-accent bar-fill-animate" style={{ width: node.cpu + '%' }}></div>
             </div>
           </article>
 
@@ -225,8 +262,8 @@ export default function EdgeNetwork() {
                 <span data-design-text-token="label-sm" className="font-label text-label-sm">Nominal</span>
               </span>
             </div>
-            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums">99.92%</p>
-            <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant mt-auto">12 edge workers · anycast v4/v6</p>
+            <p data-design-text-token="display-lg" className="font-display text-display-lg text-on-surface tabular-nums">{node.uptime}</p>
+            <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant mt-auto">{node.workers}</p>
           </article>
         </section>
 
@@ -234,7 +271,7 @@ export default function EdgeNetwork() {
         <section aria-label="Node control actions" className="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <h2 data-design-text-token="title-md" className="font-title text-title-md text-on-surface">Node Operations &amp; Mitigation</h2>
-            <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">Execute live traffic shifting, worker restarts, or cache invalidation on us-east-1</p>
+            <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">{'Execute live traffic shifting, worker restarts, or cache invalidation on ' + node.region}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <button type="button" data-action-msg="Diagnostics passed: 12/12 workers healthy" className="node-action-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
@@ -260,7 +297,7 @@ export default function EdgeNetwork() {
             <header className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 id="node-chart-heading" data-design-text-token="title-md" className="font-title text-title-md text-on-surface">CPU Load &amp; P95 Latency</h2>
-                <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">us-east-1 · 5-minute intervals (Last 24h)</p>
+                <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">{node.region + ' · 5-minute intervals (Last 24h)'}</p>
               </div>
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center gap-1.5">
@@ -299,14 +336,14 @@ export default function EdgeNetwork() {
                 <line x1="36" y1="74" x2="550" y2="74" stroke="#FB923C" strokeWidth="1" strokeDasharray="4 4" strokeOpacity="0.55" />
 
                 
-                <path pathLength="100" className="chart-line-draw" d="M36 132 L88 128 L140 124 L192 118 L244 108 L296 96 L348 88 L400 84 L452 78 L504 72 L550 68" fill="none" stroke="#22C55E" strokeWidth="1.7" strokeLinecap="round" />
+                <path pathLength="100" className="chart-line-draw" d={latPath} fill="none" stroke="#22C55E" strokeWidth="1.7" strokeLinecap="round" />
 
                 
-                <path className="chart-area-fade" d="M36 138 L88 134 L140 126 L192 114 L244 98 L296 76 L348 62 L400 54 L452 58 L504 52 L550 48 L550 164 L36 164 Z" fill="url(#node-cpu-area)" />
-                <path pathLength="100" className="chart-line-draw" d="M36 138 L88 134 L140 126 L192 114 L244 98 L296 76 L348 62 L400 54 L452 58 L504 52 L550 48" fill="none" stroke="#E87A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path className="chart-area-fade" d={cpuArea} fill="url(#node-cpu-area)" />
+                <path pathLength="100" className="chart-line-draw" d={cpuPath} fill="none" stroke="#E87A3E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
 
                 
-                <circle cx="550" cy="48" r="4.5" fill="#E87A3E" stroke="#13161C" strokeWidth="2" />
+                <circle cx="550" cy={cpuEndY} r="4.5" fill="#E87A3E" stroke="#13161C" strokeWidth="2" />
 
                 
                 <text x="36" y="182" textAnchor="start" fill="#9CA3AF" fontSize="10" fontFamily="JetBrains Mono, monospace">00:00</text>
@@ -325,21 +362,21 @@ export default function EdgeNetwork() {
                 <h2 id="node-events-heading" data-design-text-token="title-md" className="font-title text-title-md text-on-surface">Cluster Specs &amp; Events</h2>
                 <p data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface-variant">PoP hardware &amp; recent state transitions</p>
               </div>
-              <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant">iad-04</span>
+              <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant">{node.pop}</span>
             </header>
 
             <div className="grid grid-cols-2 gap-3 p-3 rounded bg-surface-container-low border border-outline-variant">
               <div>
                 <p data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">Anycast VIP</p>
-                <p data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">198.51.100.14</p>
+                <p data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">{node.vip}</p>
               </div>
               <div>
                 <p data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">Origin Target</p>
-                <p data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface truncate">origin-us-01.acme.io</p>
+                <p data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface truncate">{node.origin}</p>
               </div>
               <div>
                 <p data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">Cache Hit Ratio</p>
-                <p data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">91.4% (local SSD)</p>
+                <p data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface tabular-nums">{node.cacheHit}</p>
               </div>
               <div>
                 <p data-design-text-token="label-sm" className="font-label text-label-sm text-on-surface-variant">TLS Protocol</p>
@@ -353,23 +390,23 @@ export default function EdgeNetwork() {
                 <div className="px-3 py-2 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-warning-solid shrink-0"></span>
-                    <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface truncate">CPU threshold (75%) exceeded</span>
+                    <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface truncate">{node.events[0][0]}</span>
                   </span>
-                  <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant shrink-0">4m ago</span>
+                  <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant shrink-0">{node.events[0][1]}</span>
                 </div>
                 <div className="px-3 py-2 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-success-solid shrink-0"></span>
-                    <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface truncate">Auto-scaled +4 edge workers</span>
+                    <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface truncate">{node.events[1][0]}</span>
                   </span>
-                  <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant shrink-0">11m ago</span>
+                  <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant shrink-0">{node.events[1][1]}</span>
                 </div>
                 <div className="px-3 py-2 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2 min-w-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-success-solid shrink-0"></span>
-                    <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface truncate">BGP anycast route converged</span>
+                    <span data-design-text-token="body-sm" className="font-body text-body-sm text-on-surface truncate">{node.events[2][0]}</span>
                   </span>
-                  <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant shrink-0">1h ago</span>
+                  <span data-design-text-token="mono-sm" className="font-mono text-mono-sm text-on-surface-variant shrink-0">{node.events[2][1]}</span>
                 </div>
               </div>
             </div>
