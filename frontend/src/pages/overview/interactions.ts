@@ -260,6 +260,21 @@ export function initOverview(): void {
         var gridLayer = document.getElementById('map-grid-layer');
 
         if (!box || !stage) return;
+        box.setAttribute('tabindex', '0');
+        box.setAttribute('role', 'application');
+        box.setAttribute('aria-label', 'Global edge network map. Arrow keys pan, plus and minus zoom, 0 or R resets the view.');
+        box.addEventListener('keydown', function (e) {
+          var handled = true;
+          if (e.key === 'ArrowLeft') panX += 40;
+          else if (e.key === 'ArrowRight') panX -= 40;
+          else if (e.key === 'ArrowUp') panY += 40;
+          else if (e.key === 'ArrowDown') panY -= 40;
+          else if (e.key === '+' || e.key === '=') zoom = Math.min(MAX_ZOOM, zoom + STEP);
+          else if (e.key === '-' || e.key === '_') zoom = Math.max(MIN_ZOOM, zoom - STEP);
+          else if (e.key === '0' || e.key.toLowerCase() === 'r') { zoom = DEFAULT_ZOOM; panX = 0; panY = 0; }
+          else handled = false;
+          if (handled) { e.preventDefault(); applyTransform(); }
+        });
 
         var DEFAULT_ZOOM = 1.15;
         var zoom = DEFAULT_ZOOM;

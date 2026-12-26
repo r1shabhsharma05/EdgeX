@@ -14,6 +14,7 @@ import Waf from './pages/waf/Waf';
 import { useScrollReveal } from './hooks/use-scroll-reveal';
 import { initSmoothScroll } from './lib/smooth-scroll';
 import { initZoneMenu } from './lib/zone-menu';
+import { initHig } from './lib/hig';
 import './index.css';
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const queryClient = new QueryClient();
 // Lenis Smooth: smooth wheel scroll (Reveal hook ke saath sirf ye do effect)
 initSmoothScroll();
 initZoneMenu();
+initHig();
 
 function RevealOnScroll() {
   useScrollReveal();

@@ -54,7 +54,19 @@ inside its own panel while the background stays locked. The whole
 dashboard is mobile responsive: below 1024px the sidebar becomes a
 hamburger drawer, the topbar wraps with full width search, panels stay
 inside the viewport, and tables scroll within their cards with no
-horizontal page overflow; the desktop design is unchanged. On load or refresh the
+horizontal page overflow; the desktop design is unchanged. An Apple
+Human Interface Guidelines pass keeps the dark design exact while fixing
+accessibility on all nine screens: small gray text passes 4.5:1 contrast
+(#9CA3AF on #13161C is 7.14:1 in dark, #4B5563 on white is 7.56:1 in
+light), mobile touch targets are at least 44x44px with the same visual
+size, a light appearance follows the system setting with a topbar toggle
+(semantic colour tokens in `frontend/src/index.css`, behaviour in
+`frontend/src/lib/hig.ts`), every chart is keyboard focusable with a
+screen reader summary, the map pans with arrow keys and zooms with plus
+and minus (0 or R resets), live polling numbers are not announced by
+screen readers (only toasts are polite live regions), count-up and chart
+drawing run only on first load and refresh updates numbers directly,
+and mobile body text is 15px while desktop stays 13px. On load or refresh the
 page animates in smoothly: sidebar and topbar first, then each section one
 by one (fade and slide), headings reveal, chart lines draw (including Requests over time and
 Latency percentiles, like Live Throughput), the Cache Performance
